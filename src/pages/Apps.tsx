@@ -53,7 +53,7 @@ export function Apps() {
                 </a>
               </div>
 
-              <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
                 <div>
                   <p className="label-mono text-muted-foreground">
                     The problem
@@ -74,7 +74,7 @@ export function Apps() {
                   </ul>
                 </div>
 
-                <div className="sm:col-span-2">
+                <div className="md:col-span-2">
                   <p className="label-mono text-muted-foreground">
                     Built with
                   </p>
