@@ -15,17 +15,12 @@ export function Apps() {
       </header>
 
       <section className="mt-10" aria-labelledby="available-apps-heading">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2
-            id="available-apps-heading"
-            className="text-lg font-medium text-foreground"
-          >
-            Available now
-          </h2>
-          <p className="label-mono text-muted-foreground">
-            {apps.length.toString().padStart(2, "0")} products
-          </p>
-        </div>
+        <h2
+          id="available-apps-heading"
+          className="text-lg font-medium text-foreground"
+        >
+          Available now
+        </h2>
 
         <div className="mt-4 border-t border-border">
           {apps.map((app) => (
