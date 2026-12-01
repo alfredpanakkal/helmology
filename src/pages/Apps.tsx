@@ -1,65 +1,10 @@
-import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
-import type { HelmApp } from "@/data/apps";
 import { apps, seriesNames } from "@/data/apps";
-
-function AppDetail({ app }: { app: HelmApp }) {
-  return (
-    <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-medium text-foreground sm:text-2xl">
-          {app.name}
-        </h2>
-        <span className="label-mono rounded-full border border-accent-foreground/40 px-2.5 py-1 text-accent-foreground">
-          {app.status}
-        </span>
-      </div>
-
-      <div className="mt-4 space-y-4">
-        <div>
-          <p className="label-mono text-muted-foreground">The problem</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-            {app.problem}
-          </p>
-        </div>
-        <div>
-          <p className="label-mono text-muted-foreground">What it does</p>
-          <ul className="mt-1.5 space-y-1.5">
-            {app.features.map((feature) => (
-              <li
-                key={feature}
-                className="flex gap-2 text-sm leading-relaxed text-muted-foreground"
-              >
-                <span
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-foreground"
-                  aria-hidden="true"
-                />
-                {feature}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="label-mono text-muted-foreground">Stack</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-            {app.stack}
-          </p>
-        </div>
-        <Button asChild className="cursor-pointer">
-          <a href={app.href} target="_blank" rel="noreferrer">
-            Open {app.name}
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </a>
-        </Button>
-      </div>
-    </section>
-  );
-}
 
 export function Apps() {
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-      <div className="max-w-3xl">
+      <header className="max-w-3xl">
         <h1 className="text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
           The apps
         </h1>
@@ -67,21 +12,102 @@ export function Apps() {
           Each Helm app solves a problem the author met on watch. Live links
           point to the deployed apps.
         </p>
-      </div>
+      </header>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        {apps.map((app) => (
-          <AppDetail key={app.id} app={app} />
-        ))}
-      </div>
+      <section className="mt-10" aria-labelledby="available-apps-heading">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2
+            id="available-apps-heading"
+            className="text-lg font-medium text-foreground"
+          >
+            Available now
+          </h2>
+          <p className="label-mono text-muted-foreground">
+            {apps.length.toString().padStart(2, "0")} products
+          </p>
+        </div>
 
-      <div className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-6">
-        <p className="label-mono text-muted-foreground">In the series</p>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-          {seriesNames.join(", ")} are part of the Helm series. They will be
-          linked here as each goes live.
+        <div className="mt-4 border-t border-border">
+          {apps.map((app) => (
+            <article
+              key={app.id}
+              className="grid gap-6 border-b border-border py-7 sm:py-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10"
+              aria-labelledby={`app-${app.id}-heading`}
+            >
+              <div className="flex flex-col items-start">
+                <p className="label-mono text-accent-foreground">
+                  {app.status}
+                </p>
+                <h3
+                  id={`app-${app.id}-heading`}
+                  className="mt-2 text-2xl font-medium tracking-tight text-foreground sm:text-3xl"
+                >
+                  {app.name}
+                </h3>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  {app.summary}
+                </p>
+                <a
+                  href={app.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-accent-foreground/40 text-sm font-medium text-accent-foreground transition-colors hover:border-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
+                  Open {app.name}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </a>
+              </div>
+
+              <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+                <div>
+                  <p className="label-mono text-muted-foreground">
+                    The problem
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/85">
+                    {app.problem}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="label-mono text-muted-foreground">
+                    What it does
+                  </p>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-foreground/85 marker:text-accent-foreground">
+                    {app.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <p className="label-mono text-muted-foreground">
+                    Built with
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {app.stack}
+                  </p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        className="mt-10 border-t border-border pt-6"
+        aria-labelledby="series-heading"
+      >
+        <h2
+          id="series-heading"
+          className="text-base font-medium text-foreground"
+        >
+          Other names in the series
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {seriesNames.join(" · ")}. Project pages will be added as each becomes
+          available.
         </p>
-      </div>
+      </section>
     </section>
   );
 }
