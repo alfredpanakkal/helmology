@@ -62,6 +62,7 @@ export const apps: readonly HelmApp[] = [
 
 export const seriesNames = [
   "Helm.Almanac",
+  "Helm.Distance",
   "Helm.Productivity",
   "Helm.Bond",
   "Helm.Fasting",
