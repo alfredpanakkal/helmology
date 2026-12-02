@@ -134,7 +134,7 @@ The official Taste Skill moment catalog was inspected. The `word-highlight` trea
 ## Performance budget and measurement
 
 - `npm run check:bundle` enforces 150KB JavaScript gzip, 30KB CSS gzip and 150KB raw font budgets.
-- Latest verified build: JavaScript 98.15KB gzip, CSS 8.00KB gzip, bundled fonts 0KB.
+- Latest verified build: JavaScript 97.79KB gzip, CSS 8.00KB gzip, bundled fonts 0KB.
 - No external font downloads are required; the existing Inter/Roboto/system font stack is used.
 - Preconnect hints are limited to the NAVAREA image origin and Helm.Ports iframe origin on the homepage and Apps entry point.
 - The hero image remains the verified remote PNG from the live Helm.Warning application; no local WebP/AVIF derivative was added.
