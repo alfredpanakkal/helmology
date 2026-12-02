@@ -54,7 +54,7 @@ html {
 
 :root {
   /* Moss palette: warm off-white paper + one pale mint accent.
-     Key text and focus pairs are checked against WCAG AA contrast. */
+     Key text and focus pairs are checked by scripts/check-contrast.mjs. */
   /* Declared so mobile browsers (Android Chrome auto-dark, Edge forced dark)
      treat the page as dark-aware and do NOT apply their own fading filter. */
   color-scheme: light;
@@ -132,7 +132,7 @@ html {
 
 .dark {
   /* Moss dark: near-black with mint at low opacity.
-     Verified pairs in src/lib/contrast.test.ts. */
+     Key text and focus pairs are checked by scripts/check-contrast.mjs. */
   color-scheme: dark;
   --background: #0E1210;
   --foreground: #E9EDE9;
