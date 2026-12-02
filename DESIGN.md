@@ -122,7 +122,7 @@ The official Taste Skill moment catalog was inspected. The `word-highlight` trea
 - The fixed 64px header is offset by the main-content top padding.
 - Desktop navigation starts at the `lg` breakpoint; smaller widths use the existing Radix Sheet menu.
 - The menu and information dialog expose `aria-controls`, `aria-expanded`, dialog titles and labelled close buttons.
-- A keyboard skip link targets the main landmark.
+- A keyboard skip link targets the main landmark; root scroll padding keeps focused content clear of the fixed header.
 - Icon-only controls have accessible names; decorative SVG icons are hidden from assistive technology.
 - Images have descriptive alt text; embedded application previews have iframe titles and lazy loading.
 - Interactive controls use 44px minimum targets; navigation rows are 56px and profile rows 64px.
