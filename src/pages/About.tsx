@@ -56,7 +56,7 @@ export function About() {
             </h2>
           </div>
 
-          <div className="reading-measure space-y-5">
+          <div className="reading-measure space-y-6">
             <p className="text-base leading-relaxed text-foreground">
               Helm.Warning began with the work of checking navigational
               warnings across separate national sources. Helm.Ports began with
@@ -76,7 +76,7 @@ export function About() {
         <header className="mb-8 max-w-2xl">
           <p className="eyebrow">Professional profiles</p>
           <h2 className="mt-3 text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
-            Work, projects and contact.
+            Professional profiles and projects.
           </h2>
         </header>
 
