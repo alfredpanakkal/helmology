@@ -28,10 +28,10 @@ export function Home() {
         <div aria-hidden className="hero-spotlight" />
         <div className="site-container relative z-10 grid min-h-[calc(100svh_-_4rem)] items-center gap-10 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.75fr)] lg:gap-16">
           <div className="max-w-3xl">
-            <p className="eyebrow" data-enter="1">Maritime software for seafarers</p>
+            <p className="eyebrow" data-enter="1">The Helm series</p>
             <h1 className="mt-6 max-w-[12ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
               data-enter="2">
-              Practical tools for the work at sea.
+              Maritime software for working seafarers.
             </h1>
             <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground"
               data-enter="3">
