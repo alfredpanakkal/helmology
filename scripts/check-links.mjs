@@ -109,7 +109,7 @@ const momentPages = [
 for (const [htmlFile, sourceFile, moment, marker] of momentPages) {
   const html = readFileSync(htmlFile, "utf8");
   const source = readFileSync(sourceFile, "utf8");
-  if (!/<html\\b[^>]*\\bdata-type="software"/.test(html)) {
+  if (!/<html\b[^>]*\bdata-type="software"/.test(html)) {
     failures.push(`${htmlFile}: missing Taste Skill data-type metadata`);
   }
   if (!html.includes('<meta name="page-type" content="software" />')) {
