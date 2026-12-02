@@ -30,7 +30,7 @@ const failures = [];
 
 for (const file of sourceFiles) {
   const source = readFileSync(file, "utf8");
-  for (const match of source.matchAll(/href=["'](\/[^"']*)["']/g)) {
+  for (const match of source.matchAll(/href=["'](\/(?!\/)[^"']*)["']/g)) {
     const href = match[1].split(/[?#]/, 1)[0].replace(/\/$/, "") || "/";
     const target = routes.get(href);
     if (!target) {
