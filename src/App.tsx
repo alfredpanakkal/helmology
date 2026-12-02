@@ -55,7 +55,7 @@ function BrandMark() {
   return (
     <a
       href="/"
-      className="flex shrink-0 items-center gap-3"
+      className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       aria-label="Helmology home"
     >
       <svg
@@ -90,13 +90,13 @@ function Shell({ page }: { page: Page }) {
         className={
           mobile
             ? [
-                "flex min-h-14 items-center justify-between border-b border-border px-1 text-base transition-colors",
+                "flex min-h-14 items-center justify-between border-b border-border px-1 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
                 page === key
                   ? "font-medium text-foreground"
                   : "text-muted-foreground hover:text-foreground",
               ].join(" ")
             : [
-                "inline-flex min-h-11 items-center rounded-md px-3 text-sm transition-colors",
+                "inline-flex min-h-11 items-center rounded-md px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
                 page === key
                   ? "bg-accent text-accent-foreground font-medium"
                   : "text-muted-foreground hover:text-foreground hover:bg-accent/50",
@@ -196,7 +196,7 @@ function Shell({ page }: { page: Page }) {
             Situational awareness only — always consult official notices.{" "}
             <a
               href="/disclaimer"
-              className="font-medium text-accent-foreground underline underline-offset-2 hover:text-foreground"
+              className="font-medium text-accent-foreground underline underline-offset-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               Full disclaimer
             </a>
