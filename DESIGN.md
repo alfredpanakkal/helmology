@@ -91,15 +91,16 @@ The implementation uses the software-site rules: the real product interface is t
 
 | Page | Moment | Implementation |
 |---|---|---|
-| Home | `cursor-spotlight` | Pointer-led Moss light over the existing chart grid; disabled on touch-sized screens and for reduced motion |
+| Home | `chart-grid` | Static maritime chart-grid ground behind the product-led hero |
 | Apps | `word-highlight` | Scroll-led statement highlight with a single accent phrase |
 | About | `word-highlight` | Scroll-led statement about practical needs from life at sea |
-| Disclaimer | `word-highlight` | Scroll-led emphasis on the official-information verification warning |
+| Disclaimer | `safety-callout` | Static typographic callout for the official-information verification warning |
 
 - Hero copy enters with a short stagger; the hero product visual settles from 1.05 scale to its resting size.
 - Word highlighting uses a passive scroll listener throttled by `requestAnimationFrame`; it runs in both scroll directions.
 - The word moment has a fully inked static fallback. Reduced-motion users see the fully inked statement without the scroll effect.
-- The cursor spotlight is CSS-only, uses no WebGL context and is disabled on mobile and for reduced motion.
+- The homepage keeps the chart-grid visual static; no pointer-tracking spotlight was retained.
+- The disclaimer warning is static by design so legal copy never depends on scrolling or animation.
 - No shaders, 3D scenes, carousels, auto-rotating tabs, scroll-jacking or decorative loops were added.
 - Product visuals have no visible captions; descriptive accessible names remain available to assistive technology.
 
