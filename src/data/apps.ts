@@ -5,7 +5,6 @@ export interface HelmApp {
   href: string;
   summary: string;
   metadataPrimary: string;
-  metadataSecondary: string;
   problem: string;
   features: readonly string[];
   stack: string;
@@ -26,7 +25,6 @@ export const apps: readonly HelmApp[] = [
     summary:
       "Live NAVAREA navigational warnings on an interactive world map. All 21 NAVAREA regions, ingested daily from official hydrographic sources.",
     metadataPrimary: "21 regions",
-    metadataSecondary: "daily ingestion",
     problem:
       "NAVAREA navigational warnings are published by 21 separate regional coordinators, each on its own national website, in different formats and update cycles. Getting the full picture means visiting dozens of sources.",
     features: [
@@ -46,7 +44,6 @@ export const apps: readonly HelmApp[] = [
     summary:
       "A free world port directory built on the NGA Publication 150 World Port Index. Search, filter and explore ports with tide, weather and sun-moon data.",
     metadataPrimary: "NGA Pub 150",
-    metadataSecondary: "free directory",
     problem:
       "The NGA World Port Index is a dense publication that is hard to search, filter or connect to live context like tides and weather.",
     features: [
