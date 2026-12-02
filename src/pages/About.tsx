@@ -74,7 +74,7 @@ export function About() {
 
       <section className="site-container py-[var(--section-space)]">
         <header className="mb-8 max-w-2xl">
-          <p className="eyebrow">Professional profiles</p>
+          <p className="eyebrow">Find the work</p>
           <h2 className="mt-3 text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
             Professional profiles and projects.
           </h2>
