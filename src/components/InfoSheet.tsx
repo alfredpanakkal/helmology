@@ -66,7 +66,7 @@ export function InfoSheet({
         <div className="space-y-6 px-4 pb-8">
           <Section title="Theme">
             <ThemeSwitcher />
-            <p className="text-sm text-muted-foreground/70">
+            <p className="text-sm text-muted-foreground">
               Light, dark or follow your device setting.
             </p>
           </Section>
@@ -114,7 +114,7 @@ export function InfoSheet({
             </div>
           </Section>
 
-          <p className="border-t border-border pt-4 text-sm text-muted-foreground/70">
+          <p className="border-t border-border pt-4 text-sm text-muted-foreground">
             Situational awareness only — always consult official notices.
           </p>
         </div>
