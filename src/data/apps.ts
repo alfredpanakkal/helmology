@@ -13,6 +13,12 @@ export interface HelmApp {
   featured: boolean;
 }
 
+export interface HelmSeriesProject {
+  id: string;
+  name: string;
+  status: "Coming soon";
+}
+
 export const apps: readonly HelmApp[] = [
   {
     id: "warning",
@@ -60,11 +66,11 @@ export const apps: readonly HelmApp[] = [
   },
 ];
 
-export const seriesNames = [
-  "Helm.Almanac",
-  "Helm.Distance",
-  "Helm.Productivity",
-  "Helm.Bond",
-  "Helm.Fasting",
-  "Helm.NRI",
-] as const;
+export const seriesProjects: readonly HelmSeriesProject[] = [
+  { id: "almanac", name: "Helm.Almanac", status: "Coming soon" },
+  { id: "distance", name: "Helm.Distance", status: "Coming soon" },
+  { id: "productivity", name: "Helm.Productivity", status: "Coming soon" },
+  { id: "bond", name: "Helm.Bond", status: "Coming soon" },
+  { id: "fasting", name: "Helm.Fasting", status: "Coming soon" },
+  { id: "nri", name: "Helm.NRI", status: "Coming soon" },
+];
