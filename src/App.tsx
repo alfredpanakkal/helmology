@@ -69,7 +69,7 @@ function BrandMark() {
       >
         <circle cx="12" cy="12" r="8" />
         <circle cx="12" cy="12" r="2.4" />
-        <path d="M12 2v3.6M12 18.4V22M2 12h3.6M18.4 12H22M4.9 4.9l2.6 2.6M16.5 16.5l2.6 2.6M19.1 4.9l-2.6 2.6M7.5 16.5l-2.6-2.6" />
+        <path d="M12 2v3.6M12 18.4V22M2 12h3.6M18.4 12H22M4.9 4.9l2.6 2.6M16.5 16.5l2.6 2.6M19.1 4.9l-2.6 2.6M7.5 16.5l-2.6 2.6" />
       </svg>
       <span className="label-mono text-foreground">HELMOLOGY</span>
     </a>
