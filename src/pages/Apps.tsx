@@ -1,10 +1,17 @@
 import { ArrowUpRight } from "lucide-react";
+import { WordHighlight } from "@/components/WordHighlight";
 import { apps, seriesProjects } from "@/data/apps";
 
 function ProductVisual({ id, name, href }: { id: string; name: string; href: string }) {
   if (id === "warning") {
     return (
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={"Open " + name}
+        className="product-visual focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      >
         <img
           src="https://navarea.helmology.com/og-preview.png"
           alt="Preview of Helm.Warning’s NAVAREA navigational warnings map"
@@ -12,9 +19,9 @@ function ProductVisual({ id, name, href }: { id: string; name: string; href: str
           height="630"
           loading="lazy"
           decoding="async"
-          className="block aspect-[16/9] h-auto w-full object-cover"
+          className="aspect-[16/9] object-cover"
         />
-      </div>
+      </a>
     );
   }
 
@@ -39,10 +46,13 @@ export function Apps() {
       <section className="site-container py-[var(--section-space)]">
         <header className="max-w-3xl">
           <p className="eyebrow">The Helm series · Live applications</p>
-          <h1 className="mt-4 text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
+          <h1
+            className="mt-4 text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
+            data-enter="1"
+          >
             Maritime tools for the work on board.
           </h1>
-          <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground">
+          <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground" data-enter="2">
             Explore practical software for navigational warnings and port
             information, built around the needs of working seafarers.
           </p>
@@ -60,6 +70,9 @@ export function Apps() {
           >
             Available now
           </h2>
+          <WordHighlight className="mt-4 max-w-2xl text-[length:var(--type-lead)] leading-relaxed">
+            Two live tools bring <span className="word-highlight__accent">navigational warnings</span> and port information into practical, searchable interfaces for working seafarers.
+          </WordHighlight>
           <p className="eyebrow">{apps.length} live tools</p>
         </div>
 
