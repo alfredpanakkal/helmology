@@ -26,7 +26,7 @@ function ThemeSwitcher() {
           aria-checked={theme === value}
           onClick={() => setTheme(value)}
           className={[
-            "flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors cursor-pointer",
+            "flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm transition-colors cursor-pointer",
             theme === value
               ? "border-accent-foreground/60 bg-accent-foreground/10 font-medium text-accent-foreground"
               : "border-border bg-card text-muted-foreground hover:text-foreground hover:border-accent-foreground/30",
@@ -103,7 +103,7 @@ export function InfoSheet({
                 href="https://alfred-panakkal.vercel.app"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:border-accent-foreground/30 hover:text-foreground"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 text-sm text-muted-foreground transition-colors hover:border-accent-foreground/30 hover:text-foreground"
               >
                 <Globe className="h-4 w-4" aria-hidden />
                 Portfolio
@@ -112,7 +112,7 @@ export function InfoSheet({
                 href="https://www.linkedin.com/in/alfredpanakkal/"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-sm text-muted-foreground transition-colors hover:border-accent-foreground/30 hover:text-foreground"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 text-sm text-muted-foreground transition-colors hover:border-accent-foreground/30 hover:text-foreground"
               >
                 <Linkedin className="h-4 w-4" aria-hidden />
                 LinkedIn

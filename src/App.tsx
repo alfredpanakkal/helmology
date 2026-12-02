@@ -29,7 +29,7 @@ function ThemeToggle() {
     <Button
       variant="outline"
       size="icon"
-      className="h-9 w-9 relative cursor-pointer"
+      className="h-11 w-11 relative cursor-pointer"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label="Toggle dark mode"
     >
@@ -81,7 +81,7 @@ function Shell({ page }: { page: Page }) {
                   href={href}
                   aria-current={page === key ? "page" : undefined}
                   className={[
-                    "rounded-md px-2.5 py-1.5 text-xs sm:text-sm transition-colors",
+                    "inline-flex min-h-11 items-center rounded-md px-2.5 text-xs sm:text-sm transition-colors",
                     page === key
                       ? "bg-accent text-accent-foreground font-medium"
                       : "text-muted-foreground hover:text-foreground hover:bg-accent/50",
@@ -94,7 +94,7 @@ function Shell({ page }: { page: Page }) {
             <Button
               variant="outline"
               size="icon"
-              className="h-9 w-9 cursor-pointer"
+              className="h-11 w-11 cursor-pointer"
               onClick={() => setInfoOpen(true)}
               aria-label="About, credits and theme"
             >
