@@ -1,9 +1,9 @@
 export function Disclaimer() {
   return (
-    <section className="site-container grid gap-10 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+    <section className="site-container grid gap-10 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
       <header>
         <p className="eyebrow">Operational limitations</p>
-        <h1 className="mt-4 max-w-[13ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground" data-enter="1">
+        <h1 className="mt-4 max-w-[16ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground" data-enter="1">
           Maritime safety disclaimer
         </h1>
         <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground"
