@@ -63,18 +63,20 @@ export function Apps() {
         className="site-container"
         aria-labelledby="available-apps-heading"
       >
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
-          <h2
-            id="available-apps-heading"
-            className="text-[length:var(--type-h2)] font-medium tracking-tight text-foreground"
-          >
-            Available now
-          </h2>
+        <header className="mb-8 border-b border-border pb-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2
+              id="available-apps-heading"
+              className="text-[length:var(--type-h2)] font-medium tracking-tight text-foreground"
+            >
+              Available now
+            </h2>
+            <p className="eyebrow">{apps.length} live tools</p>
+          </div>
           <WordHighlight className="mt-4 max-w-2xl text-[length:var(--type-lead)] leading-relaxed">
             Two live tools bring <span className="word-highlight__accent">navigational warnings</span> and port information into practical, searchable interfaces for working seafarers.
           </WordHighlight>
-          <p className="eyebrow">{apps.length} live tools</p>
-        </div>
+        </header>
 
         <div className="divide-y divide-border">
           {apps.map((app) => (
