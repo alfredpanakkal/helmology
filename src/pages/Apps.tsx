@@ -1,119 +1,163 @@
 import { ArrowUpRight } from "lucide-react";
 import { apps, seriesProjects } from "@/data/apps";
 
+function ProductVisual({ id, name, href }: { id: string; name: string; href: string }) {
+  if (id === "warning") {
+    return (
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
+        <img
+          src="https://navarea.helmology.com/og-preview.png"
+          alt="Helm.Warning live NAVAREA navigational warnings map"
+          width="1200"
+          height="630"
+          loading="lazy"
+          decoding="async"
+          className="block aspect-[16/9] h-auto w-full object-cover"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <iframe
+        src={href}
+        title={`Live ${name} product interface preview`}
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        className="h-[22rem] w-full border-0 bg-background sm:h-[27rem]"
+      />
+    </div>
+  );
+}
+
 export function Apps() {
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-      <header className="max-w-3xl">
-        <h1 className="text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-          The apps
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Explore the Helm series. Live links are shown only for publicly
-          accessible deployments that have been verified.
-        </p>
-      </header>
+    <>
+      <section className="site-container py-16 sm:py-20">
+        <header className="max-w-3xl">
+          <p className="eyebrow">The Helm series · Live applications</p>
+          <h1 className="mt-4 text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
+            Maritime tools for the work on board.
+          </h1>
+          <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground">
+            Explore practical software for navigational warnings and port
+            information, built around the needs of working seafarers.
+          </p>
+        </header>
+      </section>
 
-      <section className="mt-10" aria-labelledby="available-apps-heading">
-        <h2
-          id="available-apps-heading"
-          className="text-lg font-medium text-foreground"
-        >
-          Available now
-        </h2>
+      <section
+        className="site-container"
+        aria-labelledby="available-apps-heading"
+      >
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
+          <h2
+            id="available-apps-heading"
+            className="text-[length:var(--type-h2)] font-medium tracking-tight text-foreground"
+          >
+            Available now
+          </h2>
+          <p className="eyebrow">{apps.length} live tools</p>
+        </div>
 
-        <div className="mt-4 border-t border-border">
+        <div className="divide-y divide-border">
           {apps.map((app) => (
             <article
               key={app.id}
-              className="grid gap-6 border-b border-border py-7 sm:py-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10"
+              className="grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:py-16"
               aria-labelledby={`app-${app.id}-heading`}
             >
-              <div className="flex flex-col items-start">
-                <p className="label-mono text-accent-foreground">
-                  {app.status}
-                </p>
+              <div className="min-w-0">
+                <p className="eyebrow">{app.status} · {app.metadataPrimary}</p>
                 <h3
                   id={`app-${app.id}-heading`}
-                  className="mt-2 text-2xl font-medium tracking-tight text-foreground sm:text-3xl"
+                  className="mt-3 text-[length:var(--type-h2)] font-medium tracking-tight text-foreground"
                 >
                   {app.name}
                 </h3>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
                   {app.summary}
                 </p>
+
                 <a
                   href={app.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-accent-foreground/40 text-sm font-medium text-accent-foreground transition-colors hover:border-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                   Open {app.name}
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  <ArrowUpRight aria-hidden className="h-4 w-4" />
                 </a>
-              </div>
 
-              <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
-                <div>
-                  <p className="label-mono text-muted-foreground">
-                    The problem
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground/85">
+                <div className="mt-9 border-t border-border pt-6">
+                  <p className="eyebrow">The problem it addresses</p>
+                  <p className="mt-3 text-base leading-relaxed text-foreground">
                     {app.problem}
                   </p>
                 </div>
 
-                <div>
-                  <p className="label-mono text-muted-foreground">
-                    What it does
-                  </p>
-                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-foreground/85 marker:text-accent-foreground">
+                <div className="mt-8">
+                  <p className="eyebrow">What it does</p>
+                  <ul className="mt-3 space-y-3">
                     {app.features.map((feature) => (
-                      <li key={feature}>{feature}</li>
+                      <li
+                        key={feature}
+                        className="text-base leading-relaxed text-muted-foreground"
+                      >
+                        {feature}
+                      </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="md:col-span-2">
-                  <p className="label-mono text-muted-foreground">
-                    Built with
-                  </p>
+                <div className="mt-8 border-t border-border pt-5">
+                  <p className="eyebrow">Technology</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {app.stack}
                   </p>
                 </div>
+
+                {app.id === "warning" && (
+                  <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                    Situational awareness only. Always verify navigational
+                    information against current official notices and onboard
+                    publications.
+                  </p>
+                )}
+              </div>
+
+              <div className="min-w-0 lg:pt-2">
+                <ProductVisual id={app.id} name={app.name} href={app.href} />
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section
-        className="mt-10 border-t border-border pt-6"
-        aria-labelledby="series-heading"
-      >
-        <h2
-          id="series-heading"
-          className="text-base font-medium text-foreground"
-        >
-          Coming soon
-        </h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {seriesProjects.map((project) => (
-            <li
-              key={project.id}
-              className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3"
-            >
-              <span className="text-sm font-medium text-foreground">
-                {project.name}
-              </span>
-              <span className="label-mono shrink-0 text-muted-foreground">
-                {project.status}
-              </span>
-            </li>
-          ))}
-        </ul>
+      <section className="border-t border-border bg-secondary/50">
+        <div className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          <div>
+            <p className="eyebrow">In development</p>
+            <h2 className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
+              More tools for the Helm series.
+            </h2>
+          </div>
+          <ul className="divide-y divide-border border-y border-border">
+            {seriesProjects.map((project) => (
+              <li
+                key={project.id}
+                className="flex min-h-14 items-center justify-between gap-4 py-4"
+              >
+                <span className="text-base font-medium text-foreground">
+                  {project.name}
+                </span>
+                <span className="eyebrow shrink-0">{project.status}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
-    </section>
+    </>
   );
 }
