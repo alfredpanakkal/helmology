@@ -145,3 +145,11 @@ The official moment assets are used verbatim and the selected moment IDs are rec
 - Unthrottled browser measurements on the last successful preview (commit `52f3d70`) recorded LCP below 350ms and CLS 0 on Home, Apps, About and Disclaimer. INP was not reported. These are preview observations, not Lighthouse scores or field Core Web Vitals.
 - The Google PageSpeed Insights API quota was exhausted, so Lighthouse category scores were not obtained.
 - The last successful Vercel preview is commit `52f3d70`, not the latest branch head. A manual preview creation attempt returned HTTP 402 `api-deployments-free-per-day` with a 24-hour retry window. No billing or deployment settings were changed.
+
+## Phase 10 visual review
+
+- Before/after captures for the homepage and after captures for all four pages are stored in `docs/review/phase10/`.
+- Final title and column proportions: Home H1 16ch; Apps header 64rem; About 1fr/1fr columns with an 18ch H1; Disclaimer 0.9fr/1.1fr columns with a 16ch H1.
+- Internal visual assessment: 9/10 for each page's marketing-site composition and mobile presentation. This is a design-review judgement, not an independent third-party score.
+- Captures use the last successful preview with final typography/column values applied in-browser; the review README records this provenance and the preview limitation.
+- The external Helm.Ports iframe remains an out-of-scope accessibility boundary: its tab semantics, unnamed control and contrast findings belong to that separate application.
