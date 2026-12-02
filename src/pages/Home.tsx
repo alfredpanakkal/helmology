@@ -54,14 +54,14 @@ export function Home() {
 
           <div className="overflow-hidden rounded-xl border border-border bg-card">
             <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3">
-              <span className="eyebrow">Helm.Warning · Live NAVAREA map</span>
+              <span className="eyebrow">Helm.Warning · Product preview</span>
               <span className="text-sm text-muted-foreground">
-                {warning.metadataPrimary}
+                {warning.status}
               </span>
             </div>
             <img
               src="https://navarea.helmology.com/og-preview.png"
-              alt="Helm.Warning live NAVAREA navigational warnings map"
+              alt="Preview of Helm.Warning’s NAVAREA navigational warnings map"
               width="1200"
               height="630"
               fetchPriority="high"
@@ -83,7 +83,7 @@ export function Home() {
             id="products-heading"
             className="mt-3 text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
           >
-            Two tools. One maritime focus.
+            What you can use today.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             Open the live tools directly, or explore what each one is built to
@@ -96,7 +96,7 @@ export function Home() {
             <div className="flex items-center justify-between gap-3">
               <p className="eyebrow">{warning.status}</p>
               <span className="text-sm text-muted-foreground">
-                {warning.metadataPrimary} · {warning.metadataSecondary}
+                {warning.metadataSecondary}
               </span>
             </div>
             <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground">
@@ -115,11 +115,7 @@ export function Home() {
               <ArrowUpRight aria-hidden className="h-4 w-4" />
             </a>
             <ul className="mt-7 space-y-3 border-t border-border pt-5">
-              {[
-                "All 21 NAVAREA regions plus AUSCOAST coastal warnings.",
-                "Daily ingestion from official hydrographic sources.",
-                "Ambiguous coordinates flagged for human review.",
-              ].map((feature) => (
+              {warning.features.slice(2).map((feature) => (
                 <li
                   key={feature}
                   className="text-base leading-relaxed text-muted-foreground"
