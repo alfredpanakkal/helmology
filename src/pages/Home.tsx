@@ -10,7 +10,7 @@ export function Home() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-border bg-background">
+      <section className="relative isolate overflow-hidden border-b border-border bg-background" data-moment="chart-grid">
         <div aria-hidden className="pointer-events-none absolute inset-0 hero-grid" />
         <div className="site-container relative z-10 grid min-h-[calc(100svh_-_4rem)] items-center gap-10 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.75fr)] lg:gap-16">
           <div className="max-w-3xl">
