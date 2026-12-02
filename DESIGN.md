@@ -1,6 +1,6 @@
 # Helmology design system
 
-**Status:** Phases 1–8 implemented in the premium website redesign branch  
+**Status:** Phases 1–9 implemented in the premium website redesign branch  
 **Product category:** Maritime software for seafarers  
 **Site kind:** Software  
 **Source:** [Helmology](https://helmology.com) (live capture, 2 December 2026)  
