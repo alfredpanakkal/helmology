@@ -382,7 +382,7 @@
   }
 }
 
-@media (max-width: 639px) {
+@media (hover: none), (max-width: 639px) {
   .hero-spotlight {
     display: none;
   }
