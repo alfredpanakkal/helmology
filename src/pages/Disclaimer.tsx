@@ -4,14 +4,21 @@ export function Disclaimer() {
       <section className="site-container grid gap-10 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <header>
           <p className="eyebrow">Operational limitations</p>
-          <h1 className="mt-4 max-w-[16ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground" data-enter="1">
+          <h1
+            className="mt-4 max-w-[16ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
+            data-enter="1"
+          >
             Maritime safety disclaimer
           </h1>
-          <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground" data-enter="2">
+          <p
+            className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground"
+            data-enter="2"
+          >
             This notice sets out the intended use, operational limits and
             liability terms for the Helmology applications.
           </p>
         </header>
+
         <div className="reading-measure self-center">
           <div className="border-l-2 border-accent-foreground pl-5 sm:pl-6">
             <p className="eyebrow">Official information first</p>
@@ -28,11 +35,17 @@ export function Disclaimer() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-secondary/50" aria-labelledby="official-heading">
+      <section
+        className="border-y border-border bg-secondary/50"
+        aria-labelledby="official-heading"
+      >
         <div className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
           <div>
             <p className="eyebrow">01 · Source of truth</p>
-            <h2 id="official-heading" className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
+            <h2
+              id="official-heading"
+              className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
+            >
               Official notices first.
             </h2>
           </div>
@@ -48,10 +61,16 @@ export function Disclaimer() {
         </div>
       </section>
 
-      <section className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16" aria-labelledby="use-heading">
+      <section
+        className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16"
+        aria-labelledby="use-heading"
+      >
         <div>
           <p className="eyebrow">02 · Operational use</p>
-          <h2 id="use-heading" className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
+          <h2
+            id="use-heading"
+            className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
+          >
             A supporting reference, not a replacement.
           </h2>
         </div>
@@ -65,11 +84,17 @@ export function Disclaimer() {
         </div>
       </section>
 
-      <section className="border-t border-border" aria-labelledby="liability-heading">
+      <section
+        className="border-t border-border"
+        aria-labelledby="liability-heading"
+      >
         <div className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
           <div>
             <p className="eyebrow">03 · Warranty and liability</p>
-            <h2 id="liability-heading" className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
+            <h2
+              id="liability-heading"
+              className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
+            >
               Warranty and liability.
             </h2>
           </div>
