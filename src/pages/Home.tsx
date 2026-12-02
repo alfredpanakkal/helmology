@@ -42,7 +42,7 @@ export function Home() {
               <Button asChild>
                 <a href={warning.href} target="_blank" rel="noreferrer">
                   Open Helm.Warning
-                  <ArrowUpRight aria-hidden className="h-4 w-4" />
+                  <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
                 </a>
               </Button>
               <Button asChild variant="outline">
@@ -127,7 +127,7 @@ export function Home() {
               className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               Open Helm.Warning
-              <ArrowUpRight aria-hidden className="h-4 w-4" />
+              <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
             </a>
             <ul className="mt-7 space-y-3 border-t border-border pt-5">
               {warning.features.slice(2).map((feature) => (
@@ -156,7 +156,7 @@ export function Home() {
               className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               Open Helm.Ports
-              <ArrowUpRight aria-hidden className="h-4 w-4" />
+              <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
             </a>
             <div className="mt-7 overflow-hidden rounded-xl border border-border bg-card">
               <iframe
@@ -192,7 +192,7 @@ export function Home() {
               className="mt-6 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               About the developer
-              <ArrowUpRight aria-hidden className="h-4 w-4" />
+              <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
             </a>
           </div>
         </div>
