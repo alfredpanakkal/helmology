@@ -55,7 +55,7 @@ export function Home() {
           <div className="overflow-hidden rounded-xl border border-border bg-card">
             <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3">
               <span className="eyebrow">Helm.Warning · Live NAVAREA map</span>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-sm text-muted-foreground">
                 {warning.metadataPrimary}
               </span>
             </div>
@@ -95,7 +95,7 @@ export function Home() {
           <article className="min-w-0">
             <div className="flex items-center justify-between gap-3">
               <p className="eyebrow">{warning.status}</p>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-sm text-muted-foreground">
                 {warning.metadataPrimary} · {warning.metadataSecondary}
               </span>
             </div>
@@ -109,16 +109,20 @@ export function Home() {
               href={warning.href}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               Open Helm.Warning
               <ArrowUpRight aria-hidden className="h-4 w-4" />
             </a>
             <ul className="mt-7 space-y-3 border-t border-border pt-5">
-              {warning.features.slice(0, 3).map((feature) => (
+              {[
+                "All 21 NAVAREA regions plus AUSCOAST coastal warnings.",
+                "Daily ingestion from official hydrographic sources.",
+                "Ambiguous coordinates flagged for human review.",
+              ].map((feature) => (
                 <li
                   key={feature}
-                  className="text-sm leading-relaxed text-muted-foreground"
+                  className="text-base leading-relaxed text-muted-foreground"
                 >
                   {feature}
                 </li>
@@ -129,7 +133,7 @@ export function Home() {
           <article className="min-w-0">
             <div className="flex items-center justify-between gap-3">
               <p className="eyebrow">{ports.status}</p>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-sm text-muted-foreground">
                 {ports.metadataPrimary} · {ports.metadataSecondary}
               </span>
             </div>
@@ -143,7 +147,7 @@ export function Home() {
               href={ports.href}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               Open Helm.Ports
               <ArrowUpRight aria-hidden className="h-4 w-4" />
@@ -179,7 +183,7 @@ export function Home() {
             </p>
             <a
               href="/about"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="mt-6 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
             >
               About the developer
               <ArrowUpRight aria-hidden className="h-4 w-4" />
