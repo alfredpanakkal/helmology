@@ -264,46 +264,20 @@
   }
 
   .word-highlight {
-    --moment-progress: 100%;
     color: var(--foreground);
   }
 
-  .word-highlight__accent {
+  .word-highlight__word {
+    color: var(--muted-foreground);
+    transition: color 120ms linear;
+  }
+
+  .word-highlight__word.is-lit {
+    color: var(--foreground);
+  }
+
+  .word-highlight__word--accent.is-lit {
     color: var(--accent-foreground);
-  }
-}
-
-@supports (-webkit-background-clip: text) or (background-clip: text) {
-  .word-highlight {
-    background-image: linear-gradient(
-      90deg,
-      var(--foreground) 0,
-      var(--foreground) var(--moment-progress),
-      var(--muted-foreground) var(--moment-progress),
-      var(--muted-foreground) 100%
-    );
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .word-highlight__accent {
-    background-image: linear-gradient(
-      90deg,
-      var(--accent-foreground) 0,
-      var(--accent-foreground) var(--moment-progress),
-      var(--muted-foreground) var(--moment-progress),
-      var(--muted-foreground) 100%
-    );
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
   }
 }
 
@@ -426,20 +400,14 @@
     transition: none;
   }
 
-  .word-highlight,
-  .word-highlight__accent {
-    background: none;
-    color: var(--foreground);
-    -webkit-text-fill-color: currentColor;
-  }
-
-  .word-highlight__accent {
-    color: var(--accent-foreground);
+  .word-highlight__word {
+    transition: none;
   }
 
   .product-visual,
   .product-visual img,
   .nav-link::after,
+  .word-highlight__word,
   [data-arrow] {
     transition: none;
   }
