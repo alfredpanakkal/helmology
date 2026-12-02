@@ -17,13 +17,12 @@ const THEME_OPTIONS = [
 function ThemeSwitcher() {
   const { theme, setTheme } = useTheme();
   return (
-    <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Color theme">
+    <div className="grid grid-cols-3 gap-2" role="group" aria-label="Color theme">
       {THEME_OPTIONS.map(({ value, label, icon: Icon }) => (
         <button
           key={value}
           type="button"
-          role="radio"
-          aria-checked={theme === value}
+          aria-pressed={theme === value}
           onClick={() => setTheme(value)}
           className={[
             "flex min-h-11 items-center justify-center gap-2 rounded-lg border px-3 text-sm transition-colors cursor-pointer",
@@ -43,7 +42,7 @@ function ThemeSwitcher() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2">
-      <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <h3 className="eyebrow">
         {title}
       </h3>
       {children}
@@ -67,13 +66,13 @@ export function InfoSheet({
         <div className="space-y-6 px-4 pb-8">
           <Section title="Theme">
             <ThemeSwitcher />
-            <p className="text-xs text-muted-foreground/70">
+            <p className="text-sm text-muted-foreground/70">
               Light, dark or follow your device setting.
             </p>
           </Section>
 
           <Section title="About">
-            <p className="text-sm leading-relaxed text-muted-foreground">
+            <p className="text-base leading-relaxed text-muted-foreground">
               Helmology is the home of the Helm series — maritime-first tools
               built by a serving seafarer. Helm.Warning plots live NAVAREA
               navigational warnings from all 21 regions; Helm.Ports is a free
@@ -89,11 +88,11 @@ export function InfoSheet({
                 <Ship className="h-5 w-5" aria-hidden />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-medium text-foreground">Alfred Jose</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-base font-medium text-foreground">Alfred Jose</p>
+                <p className="text-sm text-muted-foreground">
                   Third Officer on ocean-going tankers &middot; Full-Stack Developer
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground/70">
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground/70">
                   Builds software for real-world problems — at sea and beyond.
                 </p>
               </div>
@@ -103,7 +102,7 @@ export function InfoSheet({
                 href="https://alfred-panakkal.vercel.app"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 text-sm text-muted-foreground transition-colors hover:border-accent-foreground/30 hover:text-foreground"
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border bg-card px-3 text-sm text-muted-foreground transition-colors hover:border-accent-foreground/30 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <Globe className="h-4 w-4" aria-hidden />
                 Portfolio
@@ -120,7 +119,7 @@ export function InfoSheet({
             </div>
           </Section>
 
-          <p className="border-t border-border pt-4 text-xs text-muted-foreground/70">
+          <p className="border-t border-border pt-4 text-sm text-muted-foreground/70">
             Situational awareness only — always consult official notices.
           </p>
         </div>
