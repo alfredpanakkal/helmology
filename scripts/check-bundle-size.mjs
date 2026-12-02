@@ -1,4 +1,4 @@
-import { readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
@@ -24,7 +24,7 @@ function formatSize(bytes) {
   return `${(bytes / 1024).toFixed(2)} KB`;
 }
 
-if (!statSync("dist").isDirectory() || !statSync(assetsDirectory).isDirectory()) {
+if (!existsSync(assetsDirectory) || !statSync(assetsDirectory).isDirectory()) {
   throw new Error("Production build output is missing. Run npm run build first.");
 }
 
@@ -34,16 +34,13 @@ const stylesheets = files.filter((file) => file.endsWith(".css"));
 const fonts = files.filter((file) => /\.(woff2?|ttf|otf)$/i.test(file));
 
 const javascriptGzip = totalSize(javascript, (file) =>
-  gzipSync(Buffer.from(awaitlessRead(file))).byteLength,
+  gzipSync(readFileSync(file)).byteLength,
 );
 const cssGzip = totalSize(stylesheets, (file) =>
   gzipSync(Buffer.from(awaitlessRead(file))).byteLength,
 );
 const fontsRaw = totalSize(fonts, (file) => statSync(file).size);
 
-function awaitlessRead(file) {
-  return readFileSync(file);
-}
 
 console.log(`JavaScript (gzip): ${formatSize(javascriptGzip)} / ${formatSize(budgets.javascriptGzip)}`);
 console.log(`CSS (gzip): ${formatSize(cssGzip)} / ${formatSize(budgets.cssGzip)}`);
