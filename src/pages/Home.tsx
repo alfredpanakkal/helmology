@@ -35,7 +35,7 @@ export function Home() {
             <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-border pt-6">
               <div>
                 <p className="text-3xl font-medium tracking-tight text-foreground">
-                  21
+                  {warning.metadataPrimary.split(" ")[0]}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   NAVAREA regions in Helm.Warning
@@ -43,7 +43,7 @@ export function Home() {
               </div>
               <div>
                 <p className="text-3xl font-medium tracking-tight text-foreground">
-                  2
+                  {apps.length}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Live maritime tools
@@ -55,7 +55,9 @@ export function Home() {
           <div className="overflow-hidden rounded-xl border border-border bg-card">
             <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3">
               <span className="eyebrow">Helm.Warning · Live NAVAREA map</span>
-              <span className="text-xs text-muted-foreground">21 regions</span>
+              <span className="text-xs text-muted-foreground">
+                {warning.metadataPrimary}
+              </span>
             </div>
             <img
               src="https://navarea.helmology.com/og-preview.png"
