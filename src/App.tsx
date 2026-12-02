@@ -158,6 +158,12 @@ function Shell({ page }: { page: Page }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background selection:bg-accent">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-background focus:px-4 focus:py-3 focus:text-foreground focus:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        Skip to main content
+      </a>
       <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background">
         <div className="site-container flex h-16 items-center justify-between gap-4">
           <BrandMark />
@@ -236,7 +242,7 @@ function Shell({ page }: { page: Page }) {
         </SheetContent>
       </Sheet>
 
-      <main className="flex-1 pt-16">
+      <main id="main-content" tabIndex={-1} className="flex-1 pt-16">
         {page === "home" && <Home />}
         {page === "apps" && <Apps />}
         {page === "about" && <About />}
