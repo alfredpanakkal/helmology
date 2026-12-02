@@ -126,6 +126,7 @@ function Shell({ page }: { page: Page }) {
               className="h-11 w-11"
               onClick={() => setInfoOpen(true)}
               aria-label="About, credits and theme"
+              aria-haspopup="dialog"
             >
               <Info className="h-4 w-4" aria-hidden />
             </Button>
@@ -140,8 +141,8 @@ function Shell({ page }: { page: Page }) {
               className="h-11 w-11"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
+              aria-haspopup="dialog"
               aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-navigation-panel"
             >
               <Menu className="h-4 w-4" aria-hidden />
             </Button>
@@ -151,7 +152,6 @@ function Shell({ page }: { page: Page }) {
 
       <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <SheetContent
-          id="mobile-navigation-panel"
           side="right"
           className="w-full max-w-none gap-0 overflow-y-auto p-0 sm:max-w-md"
         >
@@ -170,6 +170,7 @@ function Shell({ page }: { page: Page }) {
             <Button
               variant="outline"
               className="h-11 w-full justify-start"
+              aria-haspopup="dialog"
               onClick={() => {
                 setMobileMenuOpen(false);
                 setInfoOpen(true);
