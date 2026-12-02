@@ -1,13 +1,24 @@
 /**
- * Helmology — the Helm series hub. UI cloned from Helm.Ports
- * (header, theme system, hero-grid, cards, footer) with
- * Helmology content only.
+ * Helmology — the Helm series hub.
+ * Shared navigation, theme controls and page shell.
  */
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ThemeProvider, useTheme } from "@/components/theme-provider";
-import { Info, Sun, Moon } from "lucide-react";
+import {
+  Info,
+  Menu,
+  Sun,
+  Moon,
+  ArrowUpRight,
+} from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { InfoSheet } from "@/components/InfoSheet";
 import { Home } from "@/pages/Home";
 import { Apps } from "@/pages/Apps";
@@ -25,13 +36,14 @@ const NAV: { page: Page; label: string; href: string }[] = [
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+
   return (
     <Button
       variant="outline"
       size="icon"
-      className="h-11 w-11 relative cursor-pointer"
+      className="relative h-11 w-11"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      aria-label="Toggle dark mode"
+      aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`}
     >
       <Sun className="h-4 w-4 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0 text-muted-foreground" />
       <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100 text-accent-foreground" />
@@ -39,62 +51,79 @@ function ThemeToggle() {
   );
 }
 
+function BrandMark() {
+  return (
+    <a
+      href="/"
+      className="flex shrink-0 items-center gap-3"
+      aria-label="Helmology home"
+    >
+      <svg
+        className="block h-6 w-6 shrink-0 text-foreground"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="2.4" />
+        <path d="M12 2v3.6M12 18.4V22M2 12h3.6M18.4 12H22M4.9 4.9l2.6 2.6M16.5 16.5l2.6 2.6M19.1 4.9l-2.6 2.6M7.5 16.5l-2.6-2.6" />
+      </svg>
+      <span className="label-mono text-foreground">HELMOLOGY</span>
+    </a>
+  );
+}
+
 function Shell({ page }: { page: Page }) {
   const [infoOpen, setInfoOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navigationLinks = (mobile = false) =>
+    NAV.map(({ page: key, label, href }) => (
+      <a
+        key={key}
+        href={href}
+        aria-current={page === key ? "page" : undefined}
+        onClick={() => mobile && setMobileMenuOpen(false)}
+        className={
+          mobile
+            ? [
+                "flex min-h-14 items-center justify-between border-b border-border px-1 text-base transition-colors",
+                page === key
+                  ? "font-medium text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
+              ].join(" ")
+            : [
+                "inline-flex min-h-11 items-center rounded-md px-3 text-sm transition-colors",
+                page === key
+                  ? "bg-accent text-accent-foreground font-medium"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent/50",
+              ].join(" ")
+        }
+      >
+        {label}
+        {mobile && page === key && (
+          <span className="eyebrow text-accent-foreground">Current page</span>
+        )}
+      </a>
+    ));
 
   return (
     <div className="flex min-h-screen flex-col bg-background selection:bg-accent">
-      {/* Header — same chrome as Helm.Ports, with nav links */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <a href="/" className="shrink-0" aria-label="Helmology home">
-              <svg
-                className="h-6 w-6 shrink-0 block text-foreground"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <circle cx="12" cy="12" r="8" />
-                <circle cx="12" cy="12" r="2.4" />
-                <path d="M12 2v3.6M12 18.4V22M2 12h3.6M18.4 12H22M4.9 4.9l2.6 2.6M16.5 16.5l2.6 2.6M19.1 4.9l-2.6 2.6M7.5 16.5l-2.6 2.6" />
-              </svg>
-            </a>
-            <div>
-              <p className="label-mono hidden text-foreground sm:block">
-                HELMOLOGY
-              </p>
-            </div>
-          </div>
+      <header className="sticky top-0 z-40 border-b border-border bg-background">
+        <div className="site-container flex h-16 items-center justify-between gap-4">
+          <BrandMark />
 
-          <div className="flex items-center gap-2">
-            <nav
-              className="flex items-center gap-1 mr-1"
-              aria-label="Main navigation"
-            >
-              {NAV.map(({ page: key, label, href }) => (
-                <a
-                  key={key}
-                  href={href}
-                  aria-current={page === key ? "page" : undefined}
-                  className={[
-                    "inline-flex min-h-11 items-center rounded-md px-2.5 text-xs sm:text-sm transition-colors",
-                    page === key
-                      ? "bg-accent text-accent-foreground font-medium"
-                      : "text-muted-foreground hover:text-foreground hover:bg-accent/50",
-                  ].join(" ")}
-                >
-                  {label}
-                </a>
-              ))}
+          <div className="hidden items-center gap-2 lg:flex">
+            <nav className="mr-1 flex items-center gap-1" aria-label="Main navigation">
+              {navigationLinks()}
             </nav>
             <Button
               variant="outline"
               size="icon"
-              className="h-11 w-11 cursor-pointer"
+              className="h-11 w-11"
               onClick={() => setInfoOpen(true)}
               aria-label="About, credits and theme"
             >
@@ -102,8 +131,57 @@ function Shell({ page }: { page: Page }) {
             </Button>
             <ThemeToggle />
           </div>
+
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
+            <Button
+              variant="outline"
+              size="icon"
+              className="h-11 w-11"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation-panel"
+            >
+              <Menu className="h-4 w-4" aria-hidden />
+            </Button>
+          </div>
         </div>
       </header>
+
+      <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+        <SheetContent
+          id="mobile-navigation-panel"
+          side="right"
+          className="w-full max-w-none gap-0 overflow-y-auto p-0 sm:max-w-md"
+        >
+          <SheetHeader className="border-b border-border px-6 py-6">
+            <SheetTitle className="text-lg">Navigation</SheetTitle>
+          </SheetHeader>
+
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-col px-6 py-4"
+          >
+            {navigationLinks(true)}
+          </nav>
+
+          <div className="mt-auto border-t border-border px-6 py-6">
+            <Button
+              variant="outline"
+              className="h-11 w-full justify-start"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setInfoOpen(true);
+              }}
+            >
+              <Info className="h-4 w-4" aria-hidden />
+              About, credits and theme
+              <ArrowUpRight className="ml-auto h-4 w-4" aria-hidden />
+            </Button>
+          </div>
+        </SheetContent>
+      </Sheet>
 
       <main className="flex-1">
         {page === "home" && <Home />}
@@ -112,24 +190,20 @@ function Shell({ page }: { page: Page }) {
         {page === "disclaimer" && <Disclaimer />}
       </main>
 
-      {/* Footer — same pattern as Helm.Ports */}
       <footer className="mt-auto border-t border-border bg-card">
-        <div className="mx-auto max-w-7xl px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-            <p className="text-xs text-muted-foreground/70">
-              Situational awareness only — always consult official notices.{" "}
-              <a
-                href="/disclaimer"
-                className="underline underline-offset-2 hover:text-foreground"
-              >
-                Full disclaimer
-              </a>
-            </p>
-          </div>
+        <div className="site-container py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Situational awareness only — always consult official notices.{" "}
+            <a
+              href="/disclaimer"
+              className="font-medium text-accent-foreground underline underline-offset-2 hover:text-foreground"
+            >
+              Full disclaimer
+            </a>
+          </p>
         </div>
       </footer>
 
-      {/* About / credits / theme panel */}
       <InfoSheet open={infoOpen} onOpenChange={setInfoOpen} />
     </div>
   );
