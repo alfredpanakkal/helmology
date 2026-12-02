@@ -90,16 +90,16 @@ function Shell({ page }: { page: Page }) {
         className={
           mobile
             ? [
-                "flex min-h-14 items-center justify-between border-b border-border px-1 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+                "nav-link flex min-h-14 items-center justify-between border-b border-border px-1 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
                 page === key
                   ? "font-medium text-foreground"
                   : "text-muted-foreground hover:text-foreground",
               ].join(" ")
             : [
-                "inline-flex min-h-11 items-center rounded-md px-3 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+                "nav-link inline-flex min-h-11 items-center px-3 text-[0.9375rem] transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
                 page === key
-                  ? "bg-accent text-accent-foreground font-medium"
-                  : "text-muted-foreground hover:text-foreground hover:bg-accent/50",
+                  ? "font-medium text-foreground"
+                  : "text-muted-foreground hover:text-foreground",
               ].join(" ")
         }
       >
@@ -112,7 +112,7 @@ function Shell({ page }: { page: Page }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background selection:bg-accent">
-      <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-background">
         <div className="site-container flex h-16 items-center justify-between gap-4">
           <BrandMark />
 
@@ -183,7 +183,7 @@ function Shell({ page }: { page: Page }) {
         </SheetContent>
       </Sheet>
 
-      <main className="flex-1">
+      <main className="flex-1 pt-16">
         {page === "home" && <Home />}
         {page === "apps" && <Apps />}
         {page === "about" && <About />}
