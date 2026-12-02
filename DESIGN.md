@@ -71,7 +71,7 @@ The existing `.label-mono` class is retained for compatibility during the staged
 
 ## Implementation notes
 
-- Token values are implemented in `src/index.css`; no new runtime dependency or component abstraction is introduced.
+- Existing theme token values are preserved in `src/index.css`; no npm dependency was added. The official Taste Skill moment runtime is served as small static assets under `public/assets/moments/`.
 - Shared button sizing and feedback are implemented in `src/components/ui/button.tsx`.
 - Page-level adoption is implemented in the homepage, Apps, About and Disclaimer pages.
 - The shared header uses a fixed, opaque surface with plain navigation links and an active underline; mobile navigation uses the existing Radix Sheet.
