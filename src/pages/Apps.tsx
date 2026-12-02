@@ -104,7 +104,7 @@ export function Apps() {
                   className="mt-6 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                 >
                   Open {app.name}
-                  <ArrowUpRight aria-hidden className="h-4 w-4" />
+                  <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
                 </a>
               </div>
 
