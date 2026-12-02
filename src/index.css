@@ -439,8 +439,19 @@
 
   .product-visual,
   .product-visual img,
-  .nav-link::after {
+  .nav-link::after,
+  [data-arrow] {
     transition: none;
+  }
+
+  .product-visual:hover img,
+  [data-slot="button"]:hover,
+  [data-slot="button"]:active,
+  a:hover [data-arrow],
+  a:focus-visible [data-arrow],
+  button:hover [data-arrow],
+  button:focus-visible [data-arrow] {
+    transform: none !important;
   }
 }
 
