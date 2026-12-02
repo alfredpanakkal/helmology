@@ -98,7 +98,8 @@ export function About() {
                 </span>
                 <ArrowUpRight
                   aria-hidden
-                  className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  data-arrow
+                  className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-[3px]"
                 />
               </a>
             </li>
