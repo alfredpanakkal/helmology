@@ -89,6 +89,41 @@
   --sidebar-border: rgb(0 0 0 / 10%);
   --sidebar-ring: #2F6B4F;
   --dot-none: #8A9188;
+
+  /* Shared editorial layout and rhythm tokens (4px-based scale). */
+  --content-width: 80rem;
+  --reading-width: 44rem;
+  --page-gutter: clamp(1rem, 4vw, 2rem);
+  --section-space: clamp(4rem, 8vw, 7.5rem);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* One typography scale; page-specific compositions can use these tokens. */
+  --type-display: clamp(2.5rem, 5vw, 4.5rem);
+  --type-h1: clamp(2.25rem, 4vw, 3.5rem);
+  --type-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --type-h3: 1.375rem;
+  --type-lead: 1.125rem;
+  --type-body: 1rem;
+  --type-small: 0.875rem;
+  --type-label: 0.8125rem;
+  --line-heading: 1.12;
+  --line-body: 1.65;
+  --text-measure: 62ch;
+
+  /* Shared control and surface rules. */
+  --control-height: 2.75rem;
+  --radius-control: var(--radius-md);
+  --radius-surface: var(--radius);
+  --hairline: var(--border);
 }
 
 .dark {
@@ -137,6 +172,28 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-size: var(--type-body);
+    line-height: var(--line-body);
+  }
+}
+
+@layer components {
+  .site-container {
+    width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
+    margin-inline: auto;
+  }
+
+  .reading-measure {
+    max-width: var(--reading-width);
+  }
+
+  .eyebrow {
+    color: var(--muted-foreground);
+    font-size: var(--type-label);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 }
 
@@ -159,5 +216,16 @@
     font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
