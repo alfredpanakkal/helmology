@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, TriangleAlert } from "lucide-react";
-import { apps, seriesNames } from "@/data/apps";
+import { apps, seriesProjects } from "@/data/apps";
 
 export function Home() {
   return (
@@ -68,10 +68,6 @@ export function Home() {
               </div>
             ))}
           </div>
-
-          <p className="label-mono mt-6 text-muted-foreground/70">
-            Also in the series: {seriesNames.join(" · ")}
-          </p>
         </div>
       </section>
 
@@ -130,6 +126,19 @@ export function Home() {
             </a>
           </div>
         </div>
+        <section className="mt-10 border-t border-border pt-6" aria-labelledby="series-projects-heading">
+          <h2 id="series-projects-heading" className="text-base font-medium text-foreground">
+            Also in the series
+          </h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {seriesProjects.map((project) => (
+              <li key={project.id} className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3">
+                <span className="text-sm font-medium text-foreground">{project.name}</span>
+                <span className="label-mono shrink-0 text-muted-foreground">{project.status}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       </section>
     </>
   );
