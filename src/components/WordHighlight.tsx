@@ -13,10 +13,10 @@ export function WordHighlight({ children, className = "" }: WordHighlightProps) 
     if (!element) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
+    let frame: number | null = null;
 
     const update = () => {
-      frame = 0;
+      frame = null;
       if (reducedMotion.matches) {
         element.style.setProperty("--moment-progress", "100%");
         return;
@@ -38,7 +38,7 @@ export function WordHighlight({ children, className = "" }: WordHighlightProps) 
     };
 
     const scheduleUpdate = () => {
-      if (frame === 0) frame = window.requestAnimationFrame(update);
+      if (frame === null) frame = window.requestAnimationFrame(update);
     };
 
     update();
@@ -50,7 +50,7 @@ export function WordHighlight({ children, className = "" }: WordHighlightProps) 
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
       reducedMotion.removeEventListener("change", scheduleUpdate);
-      if (frame !== 0) window.cancelAnimationFrame(frame);
+      if (frame !== null) window.cancelAnimationFrame(frame);
     };
   }, []);
 
