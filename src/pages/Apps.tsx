@@ -7,7 +7,7 @@ function ProductVisual({ id, name, href }: { id: string; name: string; href: str
       <div className="overflow-hidden rounded-xl border border-border bg-card">
         <img
           src="https://navarea.helmology.com/og-preview.png"
-          alt="Helm.Warning live NAVAREA navigational warnings map"
+          alt="Preview of Helm.Warning’s NAVAREA navigational warnings map"
           width="1200"
           height="630"
           loading="lazy"
@@ -91,8 +91,14 @@ export function Apps() {
                   Open {app.name}
                   <ArrowUpRight aria-hidden className="h-4 w-4" />
                 </a>
+              </div>
 
-                <div className="mt-8 border-t border-border pt-6">
+              <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+                <ProductVisual id={app.id} name={app.name} href={app.href} />
+              </div>
+
+              <div className="min-w-0">
+                <div className="border-t border-border pt-6">
                   <p className="eyebrow">The problem it addresses</p>
                   <p className="mt-3 text-base leading-relaxed text-foreground">
                     {app.problem}
@@ -101,7 +107,7 @@ export function Apps() {
 
                 <div className="mt-8">
                   <p className="eyebrow">What it does</p>
-                  <ul className="mt-3 space-y-3">
+                  <ul className="mt-3 list-disc space-y-2 pl-4 marker:text-accent-foreground">
                     {app.features.map((feature) => (
                       <li
                         key={feature}
@@ -127,10 +133,6 @@ export function Apps() {
                     publications.
                   </p>
                 )}
-              </div>
-
-              <div className="min-w-0 lg:pt-2">
-                <ProductVisual id={app.id} name={app.name} href={app.href} />
               </div>
             </article>
           ))}
