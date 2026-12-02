@@ -50,10 +50,10 @@ export function Apps() {
             className="mt-4 text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
             data-enter="1"
           >
-            Tools for navigational warnings and port information.
+            Maritime tools for navigational warnings and port information.
           </h1>
           <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground" data-enter="2">
-            Helm.Warning maps all 21 NAVAREA regions. Helm.Ports makes the NGA World Port Index searchable.
+            Helm.Warning maps all 21 NAVAREA regions; Helm.Ports makes the NGA World Port Index searchable for working seafarers.
           </p>
         </header>
       </section>
