@@ -39,7 +39,7 @@ export function WordHighlight({
       const end = viewportHeight * 0.3;
       const progress = reducedMotion.matches
         ? 1
-        : Math.min(1, Math.max(0, (start - top) / (start - end)));
+        : 0.5 + 0.5 * Math.min(1, Math.max(0, (start - top) / (start - end)));
       const litCount = Math.ceil(progress * words.length);
 
       words.forEach((word, index) => {
@@ -62,7 +62,7 @@ export function WordHighlight({
       reducedMotion.removeEventListener("change", scheduleUpdate);
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [accent, text]);
 
   return (
     <p
