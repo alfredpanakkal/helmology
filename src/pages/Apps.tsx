@@ -44,7 +44,7 @@ export function Apps() {
   return (
     <>
       <section className="site-container py-[var(--section-space)]">
-        <header className="max-w-3xl">
+        <header className="max-w-4xl">
           <p className="eyebrow">The Helm series · Live applications</p>
           <h1
             className="mt-4 text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
