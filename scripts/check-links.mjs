@@ -9,10 +9,12 @@ const routes = new Map([
   ["/manifest.webmanifest", "manifest.webmanifest"],
   ["/robots.txt", "public/robots.txt"],
   ["/sitemap.xml", "public/sitemap.xml"],
+  ["/og-image.png", "public/og-image.png"],
 ]);
 
 const sourceFiles = [
   "src/App.tsx",
+  "src/components/InfoSheet.tsx",
   "src/pages/Home.tsx",
   "src/pages/Apps.tsx",
   "src/pages/About.tsx",
@@ -54,9 +56,51 @@ for (const match of catalogue.matchAll(/href:\s*"([^"]+)"/g)) {
   }
 }
 
+const expectedImage = "https://helmology.com/og-image.png";
+const indexablePages = [
+  ["index.html", "https://helmology.com/"],
+  ["apps.html", "https://helmology.com/apps"],
+  ["about.html", "https://helmology.com/about"],
+];
+
+for (const [file, canonical] of indexablePages) {
+  const html = readFileSync(file, "utf8");
+  if (!html.includes(`<link rel="canonical" href="${canonical}" />`)) {
+    failures.push(`${file}: missing or incorrect canonical URL`);
+  }
+  if (!html.includes(`<meta property="og:image" content="${expectedImage}" />`)) {
+    failures.push(`${file}: missing Open Graph image`);
+  }
+  if (!html.includes(`<meta name="twitter:image" content="${expectedImage}" />`)) {
+    failures.push(`${file}: missing Twitter image`);
+  }
+}
+
+const image = readFileSync("public/og-image.png");
+const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+if (!image.subarray(0, 8).equals(pngSignature)) {
+  failures.push("public/og-image.png: invalid PNG signature");
+} else {
+  const width = image.readUInt32BE(16);
+  const height = image.readUInt32BE(20);
+  if (width !== 1200 || height !== 630) {
+    failures.push(`public/og-image.png: expected 1200x630, received ${width}x${height}`);
+  }
+}
+
+const robots = readFileSync("public/robots.txt", "utf8");
+if (!robots.includes("Sitemap: https://helmology.com/sitemap.xml")) {
+  failures.push("public/robots.txt: sitemap declaration is missing");
+}
+
+const sitemap = readFileSync("public/sitemap.xml", "utf8");
+if (sitemap.includes("https://helmology.com/disclaimer")) {
+  failures.push("public/sitemap.xml: noindex Disclaimer must not be listed");
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);
 }
 
-console.log("Internal route targets and application HTTPS URLs are valid.");
+console.log("Internal routes, application URLs, SEO metadata, social image and sitemap policy are valid.");
