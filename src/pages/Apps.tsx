@@ -18,6 +18,8 @@ function ProductVisual({ id, name, href }: { id: string; name: string; href: str
     );
   }
 
+  if (id !== "ports") return null;
+
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card">
       <iframe
@@ -34,7 +36,7 @@ function ProductVisual({ id, name, href }: { id: string; name: string; href: str
 export function Apps() {
   return (
     <>
-      <section className="site-container py-16 sm:py-20">
+      <section className="site-container py-[var(--section-space)]">
         <header className="max-w-3xl">
           <p className="eyebrow">The Helm series · Live applications</p>
           <h1 className="mt-4 text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
@@ -65,7 +67,7 @@ export function Apps() {
           {apps.map((app) => (
             <article
               key={app.id}
-              className="grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14 lg:py-16"
+              className="grid gap-8 py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12 lg:py-16"
               aria-labelledby={`app-${app.id}-heading`}
             >
               <div className="min-w-0">
@@ -90,7 +92,7 @@ export function Apps() {
                   <ArrowUpRight aria-hidden className="h-4 w-4" />
                 </a>
 
-                <div className="mt-9 border-t border-border pt-6">
+                <div className="mt-8 border-t border-border pt-6">
                   <p className="eyebrow">The problem it addresses</p>
                   <p className="mt-3 text-base leading-relaxed text-foreground">
                     {app.problem}
