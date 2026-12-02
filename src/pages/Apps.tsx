@@ -112,14 +112,14 @@ export function Apps() {
 
               <div className="min-w-0">
                 <div className="border-t border-border pt-6">
-                  <p className="eyebrow">The problem it addresses</p>
+                  <h4 className="eyebrow">The problem it addresses</h4>
                   <p className="mt-3 text-base leading-relaxed text-foreground">
                     {app.problem}
                   </p>
                 </div>
 
                 <div className="mt-8">
-                  <p className="eyebrow">What it does</p>
+                  <h4 className="eyebrow">What it does</h4>
                   <ul className="mt-3 list-disc space-y-2 pl-4 marker:text-accent-foreground">
                     {app.features.map((feature) => (
                       <li
@@ -133,7 +133,7 @@ export function Apps() {
                 </div>
 
                 <div className="mt-8 border-t border-border pt-5">
-                  <p className="eyebrow">Technology</p>
+                  <h4 className="eyebrow">Technology</h4>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {app.stack}
                   </p>
