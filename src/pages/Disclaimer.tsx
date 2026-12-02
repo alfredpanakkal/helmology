@@ -1,5 +1,3 @@
-import { WordHighlight } from "@/components/WordHighlight";
-
 export function Disclaimer() {
   return (
     <section className="site-container grid gap-10 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
@@ -34,11 +32,11 @@ export function Disclaimer() {
             Mariners, NAVTEX, SafetyNET, ECDIS updates and the relevant national
             hydrographic offices.
           </p>
-          <WordHighlight
-            text="Warnings displayed by these apps may be incomplete, delayed or out of date. Always verify against official publications before making any operational decision."
-            accent="official publications"
-            className="mt-5 text-[length:var(--type-lead)] leading-relaxed"
-          />
+          <p className="mt-5 border-l-2 border-accent-foreground pl-4 text-[length:var(--type-lead)] leading-relaxed text-foreground">
+            Warnings displayed by these apps may be incomplete, delayed or out
+            of date. Always verify against official publications before making
+            any operational decision.
+          </p>
         </section>
 
         <section className="border-t border-border pt-6">
