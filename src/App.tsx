@@ -3,7 +3,7 @@
  * Shared navigation, theme controls and page shell.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ThemeProvider, useTheme } from "@/components/theme-provider";
 import {
@@ -106,6 +106,9 @@ function BrandMark() {
 function Shell({ page }: { page: Page }) {
   const [infoOpen, setInfoOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const desktopInfoTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const infoReturnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const metadata = PAGE_META[page];
@@ -176,7 +179,11 @@ function Shell({ page }: { page: Page }) {
               variant="outline"
               size="icon"
               className="h-11 w-11"
-              onClick={() => setInfoOpen(true)}
+              ref={desktopInfoTriggerRef}
+              onClick={() => {
+                infoReturnFocusRef.current = desktopInfoTriggerRef.current;
+                setInfoOpen(true);
+              }}
               aria-label="About, credits and theme"
               aria-haspopup="dialog"
               aria-expanded={infoOpen}
@@ -192,6 +199,7 @@ function Shell({ page }: { page: Page }) {
               variant="outline"
               size="icon"
               className="h-11 w-11"
+              ref={mobileMenuTriggerRef}
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-haspopup="dialog"
@@ -207,6 +215,10 @@ function Shell({ page }: { page: Page }) {
         <SheetContent
           side="right"
           className="w-full max-w-none gap-0 overflow-y-auto p-0 sm:max-w-md"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            if (!infoOpen) mobileMenuTriggerRef.current?.focus();
+          }}
         >
           <SheetHeader className="border-b border-border px-6 py-6">
             <SheetTitle className="text-lg">Navigation</SheetTitle>
@@ -225,8 +237,8 @@ function Shell({ page }: { page: Page }) {
               className="h-11 w-full justify-start"
               aria-haspopup="dialog"
               aria-expanded={infoOpen}
-              aria-controls="info-panel"
               onClick={() => {
+                infoReturnFocusRef.current = mobileMenuTriggerRef.current;
                 setMobileMenuOpen(false);
                 setInfoOpen(true);
               }}
@@ -260,7 +272,20 @@ function Shell({ page }: { page: Page }) {
         </div>
       </footer>
 
-      <InfoSheet open={infoOpen} onOpenChange={setInfoOpen} />
+      <InfoSheet
+        open={infoOpen}
+        onOpenChange={setInfoOpen}
+        returnFocus={() => {
+          const target = infoReturnFocusRef.current;
+          if (target?.isConnected && target.getClientRects().length > 0) {
+            target.focus();
+          } else if (desktopInfoTriggerRef.current?.getClientRects().length) {
+            desktopInfoTriggerRef.current.focus();
+          } else {
+            mobileMenuTriggerRef.current?.focus();
+          }
+        }}
+      />
     </div>
   );
 }
