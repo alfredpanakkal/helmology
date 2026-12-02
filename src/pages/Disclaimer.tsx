@@ -34,9 +34,11 @@ export function Disclaimer() {
             Mariners, NAVTEX, SafetyNET, ECDIS updates and the relevant national
             hydrographic offices.
           </p>
-          <WordHighlight className="mt-5 text-[length:var(--type-lead)] leading-relaxed">
-            Warnings displayed by these apps may be incomplete, delayed or out of date. Always verify against <span className="word-highlight__accent">official publications</span> before making any operational decision.
-          </WordHighlight>
+          <WordHighlight
+            text="Warnings displayed by these apps may be incomplete, delayed or out of date. Always verify against official publications before making any operational decision."
+            accent="official publications"
+            className="mt-5 text-[length:var(--type-lead)] leading-relaxed"
+          />
         </section>
 
         <section className="border-t border-border pt-6">
