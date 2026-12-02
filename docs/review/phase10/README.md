@@ -27,3 +27,30 @@ The latest branch contains these values in source. The remaining changes since t
 A fresh Vercel preview for the latest branch head remains outstanding because Vercel reports `build-rate-limit`. These captures are visual review evidence, not a substitute for final browser verification against the latest deployed commit.
 
 JPEG captures are intentionally compact for pull-request review.
+
+## Browser verification observations
+
+The browser review was run against the preview deployment above, with the final headline and column values applied in-browser where noted.
+
+- No horizontal overflow at 1440×900, 1024×768, 820×1180, 768×1024, 390×844 or 320×800.
+- Mobile navigation opens and closes with Escape.
+- The mobile Info/Credits panel opens from the menu.
+- Theme selection persists after reload.
+- The keyboard skip link receives focus on the first Tab.
+- Axe-core reported zero violations on Home, Apps, About, Disclaimer and the open Info/Credits dialog after excluding the cross-origin Helm.Ports iframe and applying the current branch's removal of invalid `aria-controls` references.
+- Axe reported incomplete contrast checks for the homepage chart-grid gradient and Radix modal focus guards, not confirmed violations. Token contrast is separately checked by CI.
+- The external Helm.Ports iframe has its own internal accessibility findings (tab ARIA relationships, an unnamed control and a contrast warning). It is a separate application and is intentionally not modified in this website-only PR.
+- The Vercel toolbar button visible in preview captures is injected by the preview environment, not part of Helmology.
+
+### Unthrottled preview vitals
+
+| Page / viewport | FCP | LCP | CLS | TTFB |
+|---|---:|---:|---:|---:|
+| Home desktop | 236ms | 344ms | 0 | 48ms |
+| Home mobile | 260ms | 284ms | 0 | 9ms |
+| Apps desktop | 224ms | 224ms | 0 | 5ms |
+| Apps mobile | 208ms | 208ms | 0 | 6ms |
+| About desktop | 188ms | 188ms | 0 | 5ms |
+| Disclaimer desktop | 216ms | 216ms | 0 | 5ms |
+
+INP was not reported by the browser measurement. These are unthrottled preview observations, not Lighthouse scores or field Core Web Vitals. A fresh latest-head preview and throttled Lighthouse run remain outstanding.
