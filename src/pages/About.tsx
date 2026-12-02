@@ -1,4 +1,4 @@
-import { Globe, Linkedin, Ship } from "lucide-react";
+import { Github, Globe, Linkedin, Ship } from "lucide-react";
 
 export function About() {
   return (
@@ -73,6 +73,34 @@ export function About() {
               <p className="text-sm font-medium text-foreground">LinkedIn</p>
               <p className="text-xs text-muted-foreground">
                 linkedin.com/in/alfredpanakkal
+              </p>
+            </div>
+          </a>
+          <a
+            href="https://github.com/alfredpanakkal"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent-foreground/30"
+          >
+            <Github className="h-5 w-5 shrink-0 text-accent-foreground" aria-hidden />
+            <div>
+              <p className="text-sm font-medium text-foreground">GitHub profile</p>
+              <p className="text-xs text-muted-foreground">
+                github.com/alfredpanakkal
+              </p>
+            </div>
+          </a>
+          <a
+            href="https://github.com/alfredpanakkal/helmology"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent-foreground/30"
+          >
+            <Github className="h-5 w-5 shrink-0 text-accent-foreground" aria-hidden />
+            <div>
+              <p className="text-sm font-medium text-foreground">Helmology source</p>
+              <p className="text-xs text-muted-foreground">
+                github.com/alfredpanakkal/helmology
               </p>
             </div>
           </a>

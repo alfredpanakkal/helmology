@@ -1,0 +1,106 @@
+import { readFileSync } from "node:fs";
+
+const routes = new Map([
+  ["/", "index.html"],
+  ["/apps", "apps.html"],
+  ["/about", "about.html"],
+  ["/disclaimer", "disclaimer.html"],
+  ["/favicon.svg", "favicon.svg"],
+  ["/manifest.webmanifest", "manifest.webmanifest"],
+  ["/robots.txt", "public/robots.txt"],
+  ["/sitemap.xml", "public/sitemap.xml"],
+  ["/og-image.png", "public/og-image.png"],
+]);
+
+const sourceFiles = [
+  "src/App.tsx",
+  "src/components/InfoSheet.tsx",
+  "src/pages/Home.tsx",
+  "src/pages/Apps.tsx",
+  "src/pages/About.tsx",
+  "src/pages/Disclaimer.tsx",
+  "index.html",
+  "apps.html",
+  "about.html",
+  "disclaimer.html",
+  "public/404.html",
+];
+
+const failures = [];
+
+for (const file of sourceFiles) {
+  const source = readFileSync(file, "utf8");
+  for (const match of source.matchAll(/href=["'](\/[^"']*)["']/g)) {
+    const href = match[1].split(/[?#]/, 1)[0].replace(/\/$/, "") || "/";
+    const target = routes.get(href);
+    if (!target) {
+      failures.push(`${file}: unmapped internal link ${match[1]}`);
+      continue;
+    }
+    try {
+      readFileSync(target);
+    } catch {
+      failures.push(`${file}: missing target ${target} for ${match[1]}`);
+    }
+  }
+}
+
+const catalogue = readFileSync("src/data/apps.ts", "utf8");
+for (const match of catalogue.matchAll(/href:\s*"([^"]+)"/g)) {
+  try {
+    if (new URL(match[1]).protocol !== "https:") {
+      failures.push(`Application URL must use HTTPS: ${match[1]}`);
+    }
+  } catch {
+    failures.push(`Invalid application URL: ${match[1]}`);
+  }
+}
+
+const expectedImage = "https://helmology.com/og-image.png";
+const indexablePages = [
+  ["index.html", "https://helmology.com/"],
+  ["apps.html", "https://helmology.com/apps"],
+  ["about.html", "https://helmology.com/about"],
+];
+
+for (const [file, canonical] of indexablePages) {
+  const html = readFileSync(file, "utf8");
+  if (!html.includes(`<link rel="canonical" href="${canonical}" />`)) {
+    failures.push(`${file}: missing or incorrect canonical URL`);
+  }
+  if (!html.includes(`<meta property="og:image" content="${expectedImage}" />`)) {
+    failures.push(`${file}: missing Open Graph image`);
+  }
+  if (!html.includes(`<meta name="twitter:image" content="${expectedImage}" />`)) {
+    failures.push(`${file}: missing Twitter image`);
+  }
+}
+
+const image = readFileSync("public/og-image.png");
+const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+if (!image.subarray(0, 8).equals(pngSignature)) {
+  failures.push("public/og-image.png: invalid PNG signature");
+} else {
+  const width = image.readUInt32BE(16);
+  const height = image.readUInt32BE(20);
+  if (width !== 1200 || height !== 630) {
+    failures.push(`public/og-image.png: expected 1200x630, received ${width}x${height}`);
+  }
+}
+
+const robots = readFileSync("public/robots.txt", "utf8");
+if (!robots.includes("Sitemap: https://helmology.com/sitemap.xml")) {
+  failures.push("public/robots.txt: sitemap declaration is missing");
+}
+
+const sitemap = readFileSync("public/sitemap.xml", "utf8");
+if (sitemap.includes("https://helmology.com/disclaimer")) {
+  failures.push("public/sitemap.xml: noindex Disclaimer must not be listed");
+}
+
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}
+
+console.log("Internal routes, application URLs, SEO metadata, social image and sitemap policy are valid.");
