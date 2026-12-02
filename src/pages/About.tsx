@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { WordHighlight } from "@/components/WordHighlight";
 
 const profiles = [
   {
@@ -29,7 +30,7 @@ export function About() {
       <section className="site-container grid gap-10 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
         <div>
           <p className="eyebrow">About the developer</p>
-          <h1 className="mt-4 max-w-[11ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
+          <h1 className="mt-4 max-w-[11ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground" data-enter="1">
             A seafarer’s perspective on maritime software.
           </h1>
         </div>
@@ -57,16 +58,14 @@ export function About() {
           </div>
 
           <div className="reading-measure space-y-6">
+            <WordHighlight className="text-[length:var(--type-lead)] leading-relaxed">
+              Each application starts with a <span className="word-highlight__accent">practical need</span> from life at sea and becomes a tool that a watchkeeper can use directly.
+            </WordHighlight>
             <p className="text-base leading-relaxed text-foreground">
               Helm.Warning began with the work of checking navigational
               warnings across separate national sources. Helm.Ports began with
               the need to make the NGA World Port Index easier to search,
               filter and connect with useful port context.
-            </p>
-            <p className="text-base leading-relaxed text-muted-foreground">
-              Each application starts with a practical need, then is developed
-              into a tool that seafarers can open and use directly. The guiding
-              principle is simple: build for the watchkeeper first.
             </p>
           </div>
         </div>
