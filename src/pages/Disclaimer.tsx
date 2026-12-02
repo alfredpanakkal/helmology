@@ -4,11 +4,10 @@ export function Disclaimer() {
       <header>
         <p className="eyebrow">Operational limitations</p>
         <h1 className="mt-4 max-w-[10ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
-          Maritime safety disclaimer.
+          Maritime safety disclaimer
         </h1>
         <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground">
-          The Helmology applications support situational awareness. They do
-          not replace official maritime safety information.
+          This notice sets out the intended use, operational limits and liability terms for the Helmology applications.
         </p>
       </header>
 
