@@ -1,6 +1,6 @@
 # Helmology design system
 
-**Status:** Phases 1–6 implemented in the premium website redesign branch  
+**Status:** Phases 1–7 implemented in the premium website redesign branch  
 **Product category:** Maritime software for seafarers  
 **Site kind:** Software  
 **Source:** [Helmology](https://helmology.com) (live capture, 2 December 2026)  
@@ -104,3 +104,13 @@ The implementation uses the software-site rules: the real product interface is t
 - Product visuals have no visible captions; descriptive accessible names remain available to assistive technology.
 
 The official Taste Skill moment catalog was inspected. The executable dealer/checker/gate was not available in the working environment, so the catalog moments were applied manually; no automated Taste Skill gate pass is claimed.
+
+## Copy and route metadata
+
+- Homepage H1 names the category and audience: maritime software for working seafarers.
+- The first screen uses catalogue-backed facts: 21 NAVAREA regions and the current live-app count.
+- Product descriptions and capabilities are sourced from `src/data/apps.ts`; no testimonials, customer counts or unsupported performance claims are added.
+- About copy uses the existing developer biography and product-origin information.
+- The original maritime disclaimer clauses are retained; the verification warning is emphasised without changing its meaning.
+- `index.html` provides the homepage title, description and social metadata. `src/App.tsx` updates the title, description, canonical URL and Open Graph/Twitter descriptions for each route.
+- A manual copy review checked audience clarity, specific headings, action labels, repeated wording and factual claims. The Taste Skill copy-lint executable was not available, so no automated copy-lint pass is claimed.
