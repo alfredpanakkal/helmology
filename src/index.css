@@ -48,9 +48,13 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
+html {
+  scroll-padding-top: 4rem;
+}
+
 :root {
   /* Moss palette: warm off-white paper + one pale mint accent.
-     Every text pair verified in src/lib/contrast.test.ts. */
+     Key text and focus pairs are checked against WCAG AA contrast. */
   /* Declared so mobile browsers (Android Chrome auto-dark, Edge forced dark)
      treat the page as dark-aware and do NOT apply their own fading filter. */
   color-scheme: light;
