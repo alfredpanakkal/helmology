@@ -1,38 +1,116 @@
 # Helmology
 
-Static hub site for the Helm series — maritime-first tools by Alfred Panakkal Jose. UI cloned from Helm.Ports (moss palette, header, theme system, cards).
+Helmology is the public directory for the Helm series: maritime-first software built by Alfred Panakkal Jose. The site introduces the projects, links to verified live applications, and provides developer and safety information.
 
-## Pages
+**Website:** https://helmology.com  
+**Repository:** https://github.com/alfredpanakkal/helmology
 
-- `/` — hero + app grid (Helm.Warning featured, Helm.Ports)
-- `/apps` — per-app sections: problem, features, stack, live link
-- `/about` — developer bio, portfolio + LinkedIn
-- `/disclaimer` — maritime safety disclaimer (noindex; linked from footer)
+## Applications
 
-## Stack
+### Available now
 
-React 19 + Vite 8 + Tailwind CSS v4 (moss palette from Helm.Ports, `src/index.css`). Multi-page build: four HTML entries (`index.html`, `apps.html`, `about.html`, `disclaimer.html`), no client-side router, so every URL is a real file and no SPA fallback is needed.
+| Application | Purpose | Website |
+| --- | --- | --- |
+| Helm.Warning | Interactive map of NAVAREA navigational warnings | https://navarea.helmology.com/ |
+| Helm.Ports | Searchable world port directory based on NGA Publication 150 | https://ports.helmology.com/ |
 
-- `src/App.tsx` — shell: header (nav + info + theme toggle), footer, page switch
-- `src/pages/` — Home, Apps, About, Disclaimer
-- `src/components/theme-provider.tsx` — light/dark/system, storage key `helmology-theme`
-- `src/components/InfoSheet.tsx` — about/theme slide-over (same pattern as Helm.Ports)
-- `src/components/ui/` — button + sheet (copied from Helm.Ports)
-- SEO pack: `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, `favicon.svg`, canonical + OG tags per page
+### Coming soon
 
-## Development
+The directory also lists Helm.Almanac, Helm.Distance, Helm.Productivity, Helm.Bond, Helm.Fasting and Helm.NRI as upcoming series projects. They do not have public launch links in the directory yet.
+
+The directory intentionally lists only verified live links. Mudhra Converter is not part of the Helmology series catalogue.
+
+## Site pages
+
+- `/` — overview, live applications and upcoming projects.
+- `/apps` — application descriptions, features, technology summaries and availability.
+- `/about` — developer background and profile links.
+- `/disclaimer` — maritime safety disclaimer. This page is marked `noindex` and intentionally omitted from the sitemap.
+- Unknown paths — static branded 404 page with links back to Home and Apps.
+
+## Technology
+
+- React 19 and TypeScript
+- Vite 8 multi-page build
+- Tailwind CSS v4
+- Radix UI dialog primitives
+- Lucide icons
+
+This is a static, multi-page site. Each public page has its own HTML entry point; the project does not use a client-side router or require an SPA fallback.
+
+## Project structure
+
+```text
+.
+├── index.html                 # Home entry point
+├── apps.html                  # Apps entry point
+├── about.html                 # About entry point
+├── disclaimer.html            # Disclaimer entry point
+├── public/
+│   ├── 404.html               # Static not-found page
+│   ├── favicon.svg
+│   ├── manifest.webmanifest
+│   ├── og-image.png
+│   ├── robots.txt
+│   └── sitemap.xml
+├── scripts/                   # Link, contrast and bundle checks
+├── src/
+│   ├── components/
+│   ├── data/apps.ts           # Live apps and upcoming series catalogue
+│   ├── pages/
+│   ├── App.tsx                # Shared site shell and page selection
+│   ├── index.css
+│   └── main.tsx
+├── docs/
+│   └── architecture.md
+├── AGENTS.md
+├── CONTRIBUTING.md
+├── package.json
+└── vite.config.ts
+```
+
+## Local development
+
+**Requirements:** Node.js 22 or newer and npm.
 
 ```sh
 npm install
-npm run dev     # vite dev server
-npm run lint    # tsc --noEmit
-npm run build   # vite build -> dist/
+npm run dev
 ```
 
-## Deploy (Cloudflare)
+Vite prints the local development URL in the terminal.
 
-Build command: `npm run build`. Output directory: `dist`. Custom domain `helmology.com` (DNS already on Cloudflare). No placeholder GSC token — add the real one via Search Console later.
+## Validation
 
-## Conventions
+Run the repository's checks before opening a pull request:
 
-Same as the rest of the Helm repos: branch, PR, maintainer merges. One H1 per page; moss palette only (mint accent #2F6B4F); touch targets 44px minimum.
+```sh
+npm run lint          # TypeScript check (tsc --noEmit)
+npm run check:contrast
+npm run check:links
+npm run build         # Production build into dist/
+npm run check:bundle  # Bundle-size budget
+npm run preview       # Serve the built output locally
+```
+
+GitHub Actions runs the TypeScript, contrast, link, production-build and bundle-budget checks for pull requests targeting `main` and pushes to `main`.
+
+There is currently no separate unit-test framework or `npm test` script. Do not describe the checks above as unit tests.
+
+## Deployment and previews
+
+- Pull requests use the connected Vercel integration to generate preview deployments when the integration is available and configured.
+- `vercel.json` enables clean URLs and disables trailing slashes.
+- A successful preview does not, by itself, establish which provider serves the production apex domain. Confirm the active production hosting configuration before making deployment changes.
+
+Do not change production domains, DNS, deployment settings, secrets or hosting configuration as part of an ordinary code change.
+
+## Project conventions
+
+- Keep the site static and multi-page unless a demonstrated requirement justifies changing the architecture.
+- Keep the application catalogue in `src/data/apps.ts`; do not duplicate app metadata in page components.
+- Publish an application link only after its public deployment has been checked.
+- Preserve the maritime safety disclaimer and its `noindex` status.
+- Keep internal navigation links aligned with the HTML entry points and Vercel clean-URL behavior.
+- Maintain accessible navigation, visible keyboard focus and touch targets of at least 44px.
+- Follow `AGENTS.md` and `CONTRIBUTING.md` for code changes and review.
