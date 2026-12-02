@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { apps, seriesNames } from "@/data/apps";
+import { apps, seriesProjects } from "@/data/apps";
 
 export function Apps() {
   return (
@@ -9,8 +9,8 @@ export function Apps() {
           The apps
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Each Helm app solves a problem the author met on watch. Live links
-          point to the deployed apps.
+          Explore the Helm series. Live links are shown only for publicly
+          accessible deployments that have been verified.
         </p>
       </header>
 
@@ -96,12 +96,23 @@ export function Apps() {
           id="series-heading"
           className="text-base font-medium text-foreground"
         >
-          Other names in the series
+          In development
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {seriesNames.join(" · ")}. Project pages will be added as each becomes
-          available.
-        </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {seriesProjects.map((project) => (
+            <li
+              key={project.id}
+              className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3"
+            >
+              <span className="text-sm font-medium text-foreground">
+                {project.name}
+              </span>
+              <span className="label-mono shrink-0 text-muted-foreground">
+                {project.status}
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
     </section>
   );
