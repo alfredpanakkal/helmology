@@ -93,12 +93,7 @@ export function Home() {
 
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-10">
           <article className="min-w-0">
-            <div className="flex items-center justify-between gap-3">
-              <p className="eyebrow">{warning.status}</p>
-              <span className="text-sm text-muted-foreground">
-                {warning.metadataSecondary}
-              </span>
-            </div>
+            <p className="eyebrow">{warning.status}</p>
             <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground">
               {warning.name}
             </h3>
@@ -127,12 +122,7 @@ export function Home() {
           </article>
 
           <article className="min-w-0">
-            <div className="flex items-center justify-between gap-3">
-              <p className="eyebrow">{ports.status}</p>
-              <span className="text-sm text-muted-foreground">
-                {ports.metadataPrimary} · {ports.metadataSecondary}
-              </span>
-            </div>
+            <p className="eyebrow">{ports.status}</p>
             <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground">
               {ports.name}
             </h3>
