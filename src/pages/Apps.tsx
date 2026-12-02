@@ -1,78 +1,10 @@
-import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
-import type { ReactNode } from "react";
-
-function AppDetail({
-  name,
-  status,
-  problem,
-  features,
-  stack,
-  href,
-}: {
-  name: string;
-  status: string;
-  problem: string;
-  features: string[];
-  stack: string;
-  href: string;
-}) {
-  return (
-    <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-medium text-foreground sm:text-2xl">
-          {name}
-        </h2>
-        <span className="label-mono rounded-full border border-accent-foreground/40 px-2.5 py-1 text-accent-foreground">
-          {status}
-        </span>
-      </div>
-
-      <div className="mt-4 space-y-4">
-        <div>
-          <p className="label-mono text-muted-foreground">The problem</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-            {problem}
-          </p>
-        </div>
-        <div>
-          <p className="label-mono text-muted-foreground">What it does</p>
-          <ul className="mt-1.5 space-y-1.5">
-            {features.map((f) => (
-              <li
-                key={f}
-                className="flex gap-2 text-sm leading-relaxed text-muted-foreground"
-              >
-                <span
-                  className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-foreground"
-                  aria-hidden="true"
-                />
-                {f}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="label-mono text-muted-foreground">Stack</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-            {stack}
-          </p>
-        </div>
-        <Button asChild className="cursor-pointer">
-          <a href={href} target="_blank" rel="noreferrer">
-            Open {name}
-            <ArrowUpRight className="h-4 w-4" aria-hidden />
-          </a>
-        </Button>
-      </div>
-    </section>
-  );
-}
+import { apps, seriesNames } from "@/data/apps";
 
 export function Apps() {
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-      <div className="max-w-3xl">
+      <header className="max-w-3xl">
         <h1 className="text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
           The apps
         </h1>
@@ -80,45 +12,97 @@ export function Apps() {
           Each Helm app solves a problem the author met on watch. Live links
           point to the deployed apps.
         </p>
-      </div>
+      </header>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <AppDetail
-          name="Helm.Warning"
-          status="Live"
-          problem="NAVAREA navigational warnings are published by 21 separate regional coordinators, each on its own national website, in different formats and update cycles. Getting the full picture means visiting dozens of sources."
-          features={[
-            "Plots in-force NAVAREA warnings on an interactive world map, updated daily by automated ingestion pipelines.",
-            "Covers all 21 NAVAREA regions plus AUSCOAST coastal warnings, with a per-region source registry.",
-            "Preserves full warning lifecycle: active, cancelled, expired and superseded warnings keep their audit trail.",
-            "Never guesses ambiguous coordinates — they are flagged for human review instead of being plotted.",
-          ]}
-          stack="Vanilla JS public portal, React admin console, Supabase (PostGIS), Python ingestion pipelines on GitHub Actions, deployed on Vercel."
-          href="https://navarea.helmology.com/"
-        />
-        <AppDetail
-          name="Helm.Ports"
-          status="Live"
-          problem="The NGA World Port Index is a dense publication that is hard to search, filter or connect to live context like tides and weather."
-          features={[
-            "Free port directory and interactive map built on NGA Publication 150 data.",
-            "Search and filter by name, country, size and facilities, with alternate port names matched.",
-            "Port detail sheets include weather, tides, and sun-moon data for passage planning.",
-            "Shows the full original NGA record for every port — nothing is hidden behind the UI.",
-          ]}
-          stack="React 19, Vite, MapLibre GL, Express/Vercel serverless functions. Data from NGA Publication 150."
-          href="https://ports.helmology.com/"
-        />
-      </div>
+      <section className="mt-10" aria-labelledby="available-apps-heading">
+        <h2
+          id="available-apps-heading"
+          className="text-lg font-medium text-foreground"
+        >
+          Available now
+        </h2>
 
-      <div className="mt-6 rounded-xl border border-border bg-card p-4 sm:p-6">
-        <p className="label-mono text-muted-foreground">In the series</p>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-          Helm.Almanac, Helm.Productivity, Helm.Bond, Helm.Fasting and Helm.NRI
-          are part of the Helm series. They will be linked here as each goes
-          live.
+        <div className="mt-4 border-t border-border">
+          {apps.map((app) => (
+            <article
+              key={app.id}
+              className="grid gap-6 border-b border-border py-7 sm:py-9 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10"
+              aria-labelledby={`app-${app.id}-heading`}
+            >
+              <div className="flex flex-col items-start">
+                <p className="label-mono text-accent-foreground">
+                  {app.status}
+                </p>
+                <h3
+                  id={`app-${app.id}-heading`}
+                  className="mt-2 text-2xl font-medium tracking-tight text-foreground sm:text-3xl"
+                >
+                  {app.name}
+                </h3>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  {app.summary}
+                </p>
+                <a
+                  href={app.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-accent-foreground/40 text-sm font-medium text-accent-foreground transition-colors hover:border-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                >
+                  Open {app.name}
+                  <ArrowUpRight className="h-4 w-4" aria-hidden />
+                </a>
+              </div>
+
+              <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
+                <div>
+                  <p className="label-mono text-muted-foreground">
+                    The problem
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/85">
+                    {app.problem}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="label-mono text-muted-foreground">
+                    What it does
+                  </p>
+                  <ul className="mt-2 list-disc space-y-1.5 pl-4 text-sm leading-relaxed text-foreground/85 marker:text-accent-foreground">
+                    {app.features.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="md:col-span-2">
+                  <p className="label-mono text-muted-foreground">
+                    Built with
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {app.stack}
+                  </p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        className="mt-10 border-t border-border pt-6"
+        aria-labelledby="series-heading"
+      >
+        <h2
+          id="series-heading"
+          className="text-base font-medium text-foreground"
+        >
+          Other names in the series
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {seriesNames.join(" · ")}. Project pages will be added as each becomes
+          available.
         </p>
-      </div>
+      </section>
     </section>
   );
 }
