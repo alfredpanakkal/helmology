@@ -50,9 +50,9 @@ export function About() {
       <section className="border-y border-border bg-secondary/50">
         <div className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
           <div>
-            <p className="eyebrow">Why the Helm series exists</p>
+            <p className="eyebrow">Origins</p>
             <h2 className="mt-3 max-w-[11ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
-              Real problems first.
+              Why the Helm series exists.
             </h2>
           </div>
 
