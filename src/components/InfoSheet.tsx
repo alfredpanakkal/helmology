@@ -88,7 +88,7 @@ export function InfoSheet({
                 <Ship className="h-5 w-5" aria-hidden />
               </div>
               <div className="min-w-0">
-                <p className="text-base font-medium text-foreground">Alfred Jose</p>
+                <p className="text-base font-medium text-foreground">Alfred Panakkal Jose</p>
                 <p className="text-sm text-muted-foreground">
                   Third Officer on ocean-going tankers &middot; Full-Stack Developer
                 </p>
