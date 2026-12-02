@@ -66,7 +66,7 @@ export function Home() {
               decoding="async"
               className="block aspect-[16/9] h-auto w-full object-cover"
             />
-          </div>>
+          </div>
         </div>
       </section>
 
