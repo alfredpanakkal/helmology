@@ -1,6 +1,6 @@
 # Helmology design system
 
-**Status:** Phases 1–8 implemented; Phase 9 final review in progress (automated finish gate pending local browser execution)
+**Status:** Phases 1–10 implemented; latest-head Vercel preview and Lighthouse/INP verification remain blocked by the team's free deployment quota
 **Product category:** Maritime software for seafarers  
 **Site kind:** Software  
 **Source:** [Helmology](https://helmology.com) (live capture, 2 December 2026)  
@@ -82,8 +82,9 @@ The existing `.label-mono` class is retained for compatibility during the staged
 - Live brand extraction confirmed Inter, `#FAFAF7`, `#2F6B4F`, `#DDEFE0`, a shadcn/Tailwind implementation and the existing compass mark.
 - Source inspection confirmed the same Moss palette and a functioning semantic light/dark token system.
 - The Taste Skill 2.5.1 system reference informs spacing, typography, restrained colour, consistent components, 44px controls and reduced-motion handling.
-- The skill's executable dealer/checker/gate has not been run in this environment; do not report a Taste Skill gate pass until it is run against a browser build.
-- Key light/dark text and focus-ring colour pairs were calculated directly; all checked text pairs exceed 4.5:1. An automated axe/WCAG browser scan remains outstanding.
+- The skill's executable dealer/checker/finish gate has not been run in this environment; no automated Taste Skill finish-gate pass is claimed.
+- Key light/dark text and focus-ring colour pairs were calculated directly; all checked text pairs exceed 4.5:1. The CI contrast check passes 24/24 pairs.
+- Browser axe-core review reported zero violations on the four Helmology marketing pages and open Info/Credits dialog after excluding the cross-origin Helm.Ports iframe. The iframe has separate application-level findings documented in the review README.
 
 ## Taste Skill 2.5.1 — creative layer
 
@@ -130,7 +131,9 @@ The official moment assets are used verbatim and the selected moment IDs are rec
 - Key light/dark text, muted text, accent and focus-ring pairs were calculated and exceed WCAG AA's 4.5:1 text contrast threshold.
 - The official word-highlight moment uses its catalogue-defined readable half-ink state (about 4:1) only within its statement; all static body text and checked semantic token pairs meet the automated contrast thresholds.
 - Reduced-motion preferences disable entrance, hover, press, arrow and word-highlight movement.
-- Viewport layout was checked at source level against 1440, 1024, 820, 768, 390 and 320px widths. A fresh Vercel browser preview is blocked by the platform build-rate limit; visual browser confirmation remains outstanding.
+- Browser viewport checks reported no horizontal overflow at 1440×900, 1024×768, 820×1180, 768×1024, 390×844 or 320×800.
+- Mobile navigation opens and closes with Escape; the Info/Credits panel opens from the mobile menu; theme selection persists after reload; the skip link receives focus on the first Tab.
+- Focus restoration for the mobile menu and Info/Credits dialog is implemented in the current source. It has not been re-tested on the latest branch preview because the available Vercel deployment predates that change.
 
 ## Performance budget and measurement
 
@@ -139,4 +142,6 @@ The official moment assets are used verbatim and the selected moment IDs are rec
 - No external font downloads are required; the existing Inter/Roboto/system font stack is used.
 - Preconnect hints are limited to the NAVAREA image origin and Helm.Ports iframe origin on the homepage and Apps entry point.
 - The hero image remains the verified remote PNG from the live Helm.Warning application; no local WebP/AVIF derivative was added.
-- Lighthouse scores and real-browser LCP/CLS/INP measurements remain unverified because Vercel preview deployments are currently blocked by the platform build-rate limit. No performance score is claimed.
+- Unthrottled browser measurements on the last successful preview (commit `52f3d70`) recorded LCP below 350ms and CLS 0 on Home, Apps, About and Disclaimer. INP was not reported. These are preview observations, not Lighthouse scores or field Core Web Vitals.
+- The Google PageSpeed Insights API quota was exhausted, so Lighthouse category scores were not obtained.
+- The last successful Vercel preview is commit `52f3d70`, not the latest branch head. A manual preview creation attempt returned HTTP 402 `api-deployments-free-per-day` with a 24-hour retry window. No billing or deployment settings were changed.
