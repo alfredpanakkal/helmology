@@ -113,7 +113,7 @@ The official Taste Skill moment catalog was inspected. The `word-highlight` trea
 - Product descriptions and capabilities are sourced from `src/data/apps.ts`; no testimonials, customer counts or unsupported performance claims are added.
 - About copy uses the existing developer biography and product-origin information.
 - The original maritime disclaimer clauses are retained; the verification warning is emphasised without changing its meaning.
-- `index.html` provides the homepage title, description and social metadata. `src/App.tsx` updates the title, description, canonical URL and Open Graph/Twitter descriptions for each route.
+- Each Vite HTML entry point (`index.html`, `apps.html`, `about.html`, `disclaimer.html`) carries route-specific title, description, canonical URL and social metadata. Metadata is available before JavaScript runs.
 - A manual copy review checked audience clarity, specific headings, action labels, repeated wording and factual claims. The Taste Skill copy-lint executable was not available, so no automated copy-lint pass is claimed.
 
 ## Responsive and accessibility verification
@@ -130,3 +130,12 @@ The official Taste Skill moment catalog was inspected. The `word-highlight` trea
 - No low-opacity text treatments remain in the reviewed pages.
 - Reduced-motion preferences disable entrance, hover, press, arrow and word-highlight movement.
 - Viewport layout was checked at source level against 1440, 1024, 820, 768, 390 and 320px widths. A fresh Vercel browser preview is blocked by the platform build-rate limit; visual browser confirmation remains outstanding.
+
+## Performance budget and measurement
+
+- `npm run check:bundle` enforces 150KB JavaScript gzip, 30KB CSS gzip and 150KB raw font budgets.
+- Latest verified build: JavaScript 98.15KB gzip, CSS 8.00KB gzip, bundled fonts 0KB.
+- No external font downloads are required; the existing Inter/Roboto/system font stack is used.
+- Preconnect hints are limited to the NAVAREA image origin and Helm.Ports iframe origin on the homepage and Apps entry point.
+- The hero image remains the verified remote PNG from the live Helm.Warning application; no local WebP/AVIF derivative was added.
+- Lighthouse scores and real-browser LCP/CLS/INP measurements remain unverified because Vercel preview deployments are currently blocked by the platform build-rate limit. No performance score is claimed.
