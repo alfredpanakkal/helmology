@@ -29,3 +29,5 @@ jobs:
         run: npm run check:links
       - name: Production build
         run: npm run build
+      - name: Bundle size budget
+        run: npm run check:bundle
