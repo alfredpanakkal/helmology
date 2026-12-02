@@ -73,9 +73,11 @@ export function Apps() {
             </h2>
             <p className="eyebrow">{apps.length} live tools</p>
           </div>
-          <WordHighlight className="mt-4 max-w-2xl text-[length:var(--type-lead)] leading-relaxed">
-            Choose the tool for the task: check <span className="word-highlight__accent">navigational warnings</span> on the map, or search port information for the next call.
-          </WordHighlight>
+          <WordHighlight
+            text="Choose the tool for the task: check navigational warnings on the map, or search port information for the next call."
+            accent="navigational warnings"
+            className="mt-4 max-w-2xl text-[length:var(--type-lead)] leading-relaxed"
+          />
         </header>
 
         <div className="divide-y divide-border">
