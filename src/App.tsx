@@ -177,7 +177,7 @@ function Shell({ page }: { page: Page }) {
             >
               <Info className="h-4 w-4" aria-hidden />
               About, credits and theme
-              <ArrowUpRight className="ml-auto h-4 w-4" aria-hidden />
+              <ArrowUpRight className="ml-auto h-4 w-4" aria-hidden data-arrow />
             </Button>
           </div>
         </SheetContent>
