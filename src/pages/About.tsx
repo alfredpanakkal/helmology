@@ -114,7 +114,7 @@ export function About() {
                   <span className="block text-base font-medium text-foreground">
                     {profile.label}
                   </span>
-                  <span className="mt-1 block break-all text-sm text-muted-foreground">
+                  <span className="mt-1 block break-words text-sm text-muted-foreground">
                     {profile.detail}
                   </span>
                 </span>
