@@ -129,4 +129,4 @@ The official Taste Skill moment catalog was inspected. The `word-highlight` trea
 - Key light/dark text, muted text, accent and focus-ring pairs were calculated and exceed WCAG AA's 4.5:1 text contrast threshold.
 - No low-opacity text treatments remain in the reviewed pages.
 - Reduced-motion preferences disable entrance, hover, press, arrow and word-highlight movement.
-- Viewport layout was checked statically against 1440, 1024, 820, 768, 390 and 320px widths. A fresh Vercel browser preview is still blocked by the platform build-rate limit; visual browser confirmation remains outstanding.
+- Viewport layout was checked at source level against 1440, 1024, 820, 768, 390 and 320px widths. A fresh Vercel browser preview is blocked by the platform build-rate limit; visual browser confirmation remains outstanding.
