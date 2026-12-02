@@ -121,7 +121,7 @@
 
   /* Shared control and surface rules. */
   --control-height: 2.75rem;
-  --radius-control: var(--radius-md);
+  --radius-control: calc(var(--radius) - 2px);
   --radius-surface: var(--radius);
   --hairline: var(--border);
 }
@@ -179,8 +179,9 @@
 
 @layer components {
   .site-container {
-    width: min(calc(100% - 2 * var(--page-gutter)), var(--content-width));
+    width: min(100%, var(--content-width));
     margin-inline: auto;
+    padding-inline: var(--page-gutter);
   }
 
   .reading-measure {
