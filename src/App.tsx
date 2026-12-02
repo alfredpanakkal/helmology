@@ -82,7 +82,7 @@ function BrandMark() {
   return (
     <a
       href="/"
-      className="flex shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+      className="flex min-h-11 shrink-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
       aria-label="Helmology home"
     >
       <svg
@@ -238,16 +238,16 @@ function Shell({ page }: { page: Page }) {
       </main>
 
       <footer className="mt-auto border-t border-border bg-card">
-        <div className="site-container py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <div className="site-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
           <p className="text-sm leading-relaxed text-muted-foreground">
-            Situational awareness only — always consult official notices.{" "}
-            <a
-              href="/disclaimer"
-              className="font-medium text-accent-foreground underline underline-offset-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-            >
-              Full disclaimer
-            </a>
+            Situational awareness only — always consult official notices.
           </p>
+          <a
+            href="/disclaimer"
+            className="inline-flex min-h-11 items-center font-medium text-accent-foreground underline underline-offset-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          >
+            Full disclaimer
+          </a>
         </div>
       </footer>
 
