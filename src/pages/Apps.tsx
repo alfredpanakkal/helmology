@@ -74,7 +74,7 @@ export function Apps() {
             <p className="eyebrow">{apps.length} live tools</p>
           </div>
           <WordHighlight className="mt-4 max-w-2xl text-[length:var(--type-lead)] leading-relaxed">
-            Two live tools bring <span className="word-highlight__accent">navigational warnings</span> and port information into practical, searchable interfaces for working seafarers.
+            Choose the tool for the task: check <span className="word-highlight__accent">navigational warnings</span> on the map, or search port information for the next call.
           </WordHighlight>
         </header>
 
