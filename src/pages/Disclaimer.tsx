@@ -32,7 +32,8 @@ export function Disclaimer() {
             Mariners, NAVTEX, SafetyNET, ECDIS updates and the relevant national
             hydrographic offices.
           </p>
-          <p className="mt-5 border-l-2 border-accent-foreground pl-4 text-[length:var(--type-lead)] leading-relaxed text-foreground">
+          <p className="mt-5 border-l-2 border-accent-foreground pl-4 text-[length:var(--type-lead)] leading-relaxed text-foreground"
+            data-moment="safety-callout">
             Warnings displayed by these apps may be incomplete, delayed or out
             of date. Always verify against official publications before making
             any operational decision.
