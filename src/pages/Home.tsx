@@ -10,22 +10,8 @@ export function Home() {
 
   return (
     <>
-      <section
-        className="relative isolate overflow-hidden border-b border-border bg-background"
-        data-moment="cursor-spotlight"
-        onPointerMove={(event) => {
-          if (event.pointerType !== "mouse") return;
-          const bounds = event.currentTarget.getBoundingClientRect();
-          event.currentTarget.style.setProperty("--spot-x", String(event.clientX - bounds.left) + "px");
-          event.currentTarget.style.setProperty("--spot-y", String(event.clientY - bounds.top) + "px");
-        }}
-        onPointerLeave={(event) => {
-          event.currentTarget.style.setProperty("--spot-x", "50vw");
-          event.currentTarget.style.setProperty("--spot-y", "25vh");
-        }}
-      >
+      <section className="relative isolate overflow-hidden border-b border-border bg-background">
         <div aria-hidden className="pointer-events-none absolute inset-0 hero-grid" />
-        <div aria-hidden className="hero-spotlight" />
         <div className="site-container relative z-10 grid min-h-[calc(100svh_-_4rem)] items-center gap-10 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.75fr)] lg:gap-16">
           <div className="max-w-3xl">
             <p className="eyebrow" data-enter="1">The Helm series</p>
