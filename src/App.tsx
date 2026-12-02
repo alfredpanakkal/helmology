@@ -72,8 +72,8 @@ function ThemeToggle() {
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme`}
     >
-      <Sun className="h-4 w-4 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0 text-muted-foreground" />
-      <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100 text-accent-foreground" />
+      <Sun aria-hidden className="h-4 w-4 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0 text-muted-foreground" />
+      <Moon aria-hidden className="absolute h-4 w-4 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100 text-accent-foreground" />
     </Button>
   );
 }
@@ -173,6 +173,8 @@ function Shell({ page }: { page: Page }) {
               onClick={() => setInfoOpen(true)}
               aria-label="About, credits and theme"
               aria-haspopup="dialog"
+              aria-expanded={infoOpen}
+              aria-controls="info-panel"
             >
               <Info className="h-4 w-4" aria-hidden />
             </Button>
@@ -189,6 +191,7 @@ function Shell({ page }: { page: Page }) {
               aria-label="Open navigation menu"
               aria-haspopup="dialog"
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation-panel"
             >
               <Menu className="h-4 w-4" aria-hidden />
             </Button>
@@ -198,6 +201,7 @@ function Shell({ page }: { page: Page }) {
 
       <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
         <SheetContent
+          id="mobile-navigation-panel"
           side="right"
           className="w-full max-w-none gap-0 overflow-y-auto p-0 sm:max-w-md"
         >
@@ -217,6 +221,8 @@ function Shell({ page }: { page: Page }) {
               variant="outline"
               className="h-11 w-full justify-start"
               aria-haspopup="dialog"
+              aria-expanded={infoOpen}
+              aria-controls="info-panel"
               onClick={() => {
                 setMobileMenuOpen(false);
                 setInfoOpen(true);
