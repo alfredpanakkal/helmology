@@ -8,19 +8,37 @@ export function Home() {
 
   return (
     <>
-      <section className="border-b border-border bg-background">
-        <div className="site-container grid min-h-[calc(100svh_-_4rem)] items-center gap-10 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.75fr)] lg:gap-16">
+      <section
+        className="relative isolate overflow-hidden border-b border-border bg-background"
+        data-moment="cursor-spotlight"
+        onPointerMove={(event) => {
+          if (event.pointerType !== "mouse") return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          event.currentTarget.style.setProperty("--spot-x", String(event.clientX - bounds.left) + "px");
+          event.currentTarget.style.setProperty("--spot-y", String(event.clientY - bounds.top) + "px");
+        }}
+        onPointerLeave={(event) => {
+          event.currentTarget.style.setProperty("--spot-x", "50vw");
+          event.currentTarget.style.setProperty("--spot-y", "25vh");
+        }}
+      >
+        <div aria-hidden className="pointer-events-none absolute inset-0 hero-grid" />
+        <div aria-hidden className="hero-spotlight" />
+        <div className="site-container relative z-10 grid min-h-[calc(100svh_-_4rem)] items-center gap-10 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.75fr)] lg:gap-16">
           <div className="max-w-3xl">
-            <p className="eyebrow">Maritime software for seafarers</p>
-            <h1 className="mt-6 max-w-[12ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
+            <p className="eyebrow" data-enter="1">Maritime software for seafarers</p>
+            <h1 className="mt-6 max-w-[12ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
+              data-enter="2">
               Practical tools for the work at sea.
             </h1>
-            <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground">
+            <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground"
+              data-enter="3">
               Navigational warnings and port information, brought into clear,
               usable tools built by a serving seafarer.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3"
+              data-enter="4">
               <Button asChild>
                 <a href={warning.href} target="_blank" rel="noreferrer">
                   Open Helm.Warning
@@ -32,7 +50,8 @@ export function Home() {
               </Button>
             </div>
 
-            <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-border pt-6">
+            <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-border pt-6"
+              data-enter="5">
               <div>
                 <p className="text-3xl font-medium tracking-tight text-foreground">
                   {warning.metadataPrimary}
@@ -52,23 +71,24 @@ export function Home() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-border bg-card">
-            <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3">
-              <span className="eyebrow">Helm.Warning · Product preview</span>
-              <span className="text-sm text-muted-foreground">
-                {warning.status}
-              </span>
-            </div>
+          <a
+            href={warning.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open Helm.Warning NAVAREA map"
+            data-enter-media
+            className="product-visual focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+          >
             <img
               src="https://navarea.helmology.com/og-preview.png"
-              alt="Preview of Helm.Warning’s NAVAREA navigational warnings map"
+              alt="Helm.Warning NAVAREA navigational warnings map"
               width="1200"
               height="630"
               fetchPriority="high"
               decoding="async"
-              className="block aspect-[16/9] h-auto w-full object-cover"
+              className="aspect-[16/9] object-cover"
             />
-          </div>
+          </a>
         </div>
       </section>
 
