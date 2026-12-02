@@ -9,7 +9,7 @@ export function Home() {
   return (
     <>
       <section className="border-b border-border bg-background">
-        <div className="site-container grid min-h-[calc(100svh-4rem)] items-center gap-10 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.75fr)] lg:gap-16">
+        <div className="site-container grid min-h-[calc(100svh_-_4rem)] items-center gap-10 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.75fr)] lg:gap-16">
           <div className="max-w-3xl">
             <p className="eyebrow">Maritime software for seafarers</p>
             <h1 className="mt-6 max-w-[12ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
@@ -52,37 +52,21 @@ export function Home() {
             </div>
           </div>
 
-          <a
-            href="/apps"
-            className="group relative block overflow-hidden rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-            aria-label="Explore Helmology maritime software"
-          >
-            <div className="flex items-center justify-between gap-4">
-              <span className="eyebrow">The Helm series</span>
-              <ArrowUpRight
-                aria-hidden
-                className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
+            <div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3">
+              <span className="eyebrow">Helm.Warning · Live NAVAREA map</span>
+              <span className="text-xs text-muted-foreground">21 regions</span>
             </div>
-            <p className="mt-8 text-2xl font-medium leading-tight tracking-tight text-foreground sm:text-3xl">
-              Built around the realities of a working watch.
-            </p>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Independent tools for the information seafarers need to find,
-              check and use.
-            </p>
-            <div className="mt-10 flex items-center gap-3 border-t border-border pt-5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-accent-foreground">
-                <span className="text-sm font-semibold">H</span>
-              </span>
-              <div>
-                <p className="text-sm font-medium text-foreground">Helmology</p>
-                <p className="text-xs text-muted-foreground">
-                  Maritime-first software
-                </p>
-              </div>
-            </div>
-          </a>
+            <img
+              src="https://navarea.helmology.com/og-preview.png"
+              alt="Helm.Warning live NAVAREA navigational warnings map"
+              width="1200"
+              height="630"
+              fetchPriority="high"
+              decoding="async"
+              className="block aspect-[16/9] h-auto w-full object-cover"
+            />
+          </div>>
         </div>
       </section>
 
@@ -128,17 +112,16 @@ export function Home() {
               Open Helm.Warning
               <ArrowUpRight aria-hidden className="h-4 w-4" />
             </a>
-            <div className="mt-7 overflow-hidden rounded-xl border border-border bg-card">
-              <img
-                src="https://navarea.helmology.com/og-preview.png"
-                alt="Helm.Warning interactive NAVAREA warnings map preview"
-                width="1200"
-                height="630"
-                loading="lazy"
-                decoding="async"
-                className="block aspect-[16/9] h-auto w-full object-cover"
-              />
-            </div>
+            <ul className="mt-7 space-y-3 border-t border-border pt-5">
+              {warning.features.slice(0, 3).map((feature) => (
+                <li
+                  key={feature}
+                  className="text-sm leading-relaxed text-muted-foreground"
+                >
+                  {feature}
+                </li>
+              ))}
+            </ul>
           </article>
 
           <article className="min-w-0">
