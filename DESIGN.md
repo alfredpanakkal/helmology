@@ -1,6 +1,6 @@
 # Helmology design system
 
-**Status:** Phases 1–7 implemented in the premium website redesign branch  
+**Status:** Phases 1–8 implemented in the premium website redesign branch  
 **Product category:** Maritime software for seafarers  
 **Site kind:** Software  
 **Source:** [Helmology](https://helmology.com) (live capture, 2 December 2026)  
@@ -83,7 +83,7 @@ The existing `.label-mono` class is retained for compatibility during the staged
 - Source inspection confirmed the same Moss palette and a functioning semantic light/dark token system.
 - The Taste Skill 2.5.1 system reference informs spacing, typography, restrained colour, consistent components, 44px controls and reduced-motion handling.
 - The skill's executable dealer/checker/gate has not been run in this environment; do not report a Taste Skill gate pass until it is run against a browser build.
-- Contrast assertions exist in the repository's design history, but the referenced test path was not present on the current `main` tree; run the actual project test/build pipeline in the verification phase.
+- Key light/dark text and focus-ring colour pairs were calculated directly; all checked text pairs exceed 4.5:1. An automated axe/WCAG browser scan remains outstanding.
 
 ## Taste Skill 2.5.1 — creative layer
 
@@ -96,7 +96,7 @@ The implementation uses the software-site rules: the real product interface is t
 | About | `word-highlight` | Scroll-led statement about practical needs from life at sea |
 | Disclaimer | `safety-callout` | Static typographic callout for the official-information verification warning |
 
-- Hero copy enters with a short stagger; the hero product visual settles from 1.05 scale to its resting size.
+- Hero copy enters with a short stagger; the hero product visual settles from 1.02 scale over 700ms.
 - Word highlighting uses a passive scroll listener throttled by `requestAnimationFrame`; it runs in both scroll directions.
 - The word moment has a fully inked static fallback. Reduced-motion users see the fully inked statement without the scroll effect.
 - The homepage keeps the chart-grid visual static; no pointer-tracking spotlight was retained.
@@ -115,3 +115,18 @@ The official Taste Skill moment catalog was inspected. The executable dealer/che
 - The original maritime disclaimer clauses are retained; the verification warning is emphasised without changing its meaning.
 - `index.html` provides the homepage title, description and social metadata. `src/App.tsx` updates the title, description, canonical URL and Open Graph/Twitter descriptions for each route.
 - A manual copy review checked audience clarity, specific headings, action labels, repeated wording and factual claims. The Taste Skill copy-lint executable was not available, so no automated copy-lint pass is claimed.
+
+## Responsive and accessibility verification
+
+- Header and footer align to the same responsive `.site-container` gutter.
+- The fixed 64px header is offset by the main-content top padding.
+- Desktop navigation starts at the `lg` breakpoint; smaller widths use the existing Radix Sheet menu.
+- The menu and information dialog expose `aria-controls`, `aria-expanded`, dialog titles and labelled close buttons.
+- A keyboard skip link targets the main landmark.
+- Icon-only controls have accessible names; decorative SVG icons are hidden from assistive technology.
+- Images have descriptive alt text; embedded application previews have iframe titles and lazy loading.
+- Interactive controls use 44px minimum targets; navigation rows are 56px and profile rows 64px.
+- Key light/dark text, muted text, accent and focus-ring pairs were calculated and exceed WCAG AA's 4.5:1 text contrast threshold.
+- No low-opacity text treatments remain in the reviewed pages.
+- Reduced-motion preferences disable entrance, hover, press, arrow and word-highlight movement.
+- Viewport layout was checked statically against 1440, 1024, 820, 768, 390 and 320px widths. A fresh Vercel browser preview is still blocked by the platform build-rate limit; visual browser confirmation remains outstanding.
