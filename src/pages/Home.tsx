@@ -3,8 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { apps, seriesProjects } from "@/data/apps";
 
 export function Home() {
-  const warning = apps[0];
-  const ports = apps[1];
+  const warning = apps.find((app) => app.id === "warning")!;
+  const ports = apps.find((app) => app.id === "ports")!;
 
   return (
     <>
@@ -35,10 +35,10 @@ export function Home() {
             <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-border pt-6">
               <div>
                 <p className="text-3xl font-medium tracking-tight text-foreground">
-                  {warning.metadataPrimary.split(" ")[0]}
+                  {warning.metadataPrimary}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  NAVAREA regions in Helm.Warning
+                  NAVAREA coverage
                 </p>
               </div>
               <div>
