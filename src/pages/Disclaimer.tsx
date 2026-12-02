@@ -14,11 +14,15 @@ export function Disclaimer() {
         </header>
         <div className="reading-measure self-center">
           <div className="border-l-2 border-accent-foreground pl-5 sm:pl-6">
-            <p className="eyebrow">Read before relying on app data</p>
+            <p className="eyebrow">Official information first</p>
             <p className="mt-3 text-[length:var(--type-lead)] leading-relaxed text-foreground">
               Helmology’s apps support situational awareness; they do not
-              replace official maritime safety information. Warnings displayed
-              by these apps may be incomplete, delayed or out of date.
+              replace official maritime safety information.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              Warnings displayed by these apps may be incomplete, delayed or
+              out of date. Always verify against official publications before
+              making any operational decision.
             </p>
           </div>
         </div>
@@ -32,7 +36,7 @@ export function Disclaimer() {
               Official notices first.
             </h2>
           </div>
-          <div className="reading-measure space-y-5">
+          <div className="reading-measure">
             <p className="text-base leading-relaxed text-foreground">
               Under the International Convention for the Safety of Life at Sea
               (SOLAS) Chapter V, the master&rsquo;s obligation to consult official
@@ -40,37 +44,16 @@ export function Disclaimer() {
               Mariners, NAVTEX, SafetyNET, ECDIS updates and the relevant
               national hydrographic offices.
             </p>
-            <p className="border-l-2 border-accent-foreground pl-4 text-[length:var(--type-lead)] leading-relaxed text-foreground">
-              Always verify against official publications before making any
-              operational decision.
-            </p>
           </div>
-        </div>
-      </section>
-
-      <section className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16" aria-labelledby="use-heading">
-        <div>
-          <p className="eyebrow">02 · Operational use</p>
-          <h2 id="use-heading" className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
-            A supporting reference, not a replacement.
-          </h2>
-        </div>
-        <div className="reading-measure">
-          <p className="text-base leading-relaxed text-foreground">
-            Helmology applications are supplementary tools for situational
-            awareness. They are not a substitute for official publications,
-            onboard procedures, navigational equipment or the professional
-            judgement required for safe navigation.
-          </p>
         </div>
       </section>
 
       <section className="border-t border-border" aria-labelledby="liability-heading">
         <div className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
           <div>
-            <p className="eyebrow">03 · Warranty and liability</p>
+            <p className="eyebrow">02 · Warranty and liability</p>
             <h2 id="liability-heading" className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
-              Use at your own discretion.
+              Warranty and liability.
             </h2>
           </div>
           <div className="reading-measure">
