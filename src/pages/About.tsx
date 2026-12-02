@@ -1,111 +1,111 @@
-import { Github, Globe, Linkedin, Ship } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+
+const profiles = [
+  {
+    label: "Portfolio",
+    detail: "alfred-panakkal.vercel.app",
+    href: "https://alfred-panakkal.vercel.app",
+  },
+  {
+    label: "LinkedIn",
+    detail: "linkedin.com/in/alfredpanakkal",
+    href: "https://www.linkedin.com/in/alfredpanakkal/",
+  },
+  {
+    label: "GitHub",
+    detail: "github.com/alfredpanakkal",
+    href: "https://github.com/alfredpanakkal",
+  },
+  {
+    label: "Helmology source",
+    detail: "github.com/alfredpanakkal/helmology",
+    href: "https://github.com/alfredpanakkal/helmology",
+  },
+] as const;
 
 export function About() {
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-      <div className="max-w-3xl">
-        <h1 className="text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-          About the developer
-        </h1>
-      </div>
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="space-y-4 rounded-xl border border-border bg-card p-4 sm:p-6">
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            Alfred Panakkal Jose is a full-stack developer and a serving Third
-            Officer with a tanker background. He writes software for the
-            problems he actually meets at sea — the Helm series exists because
-            the tools were missing on the chart table, not because a roadmap
-            asked for them.
-          </p>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            Helm.Warning came from checking NAVAREA warnings across dozens of
-            national websites. Helm.Ports came from wanting the NGA World Port
-            Index to be searchable, filterable and connected to tides and
-            weather. Every app in the series follows the same rule: build for
-            the watch keeper first.
-          </p>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            Helmology is the home of the series. Recruiters and collaborators
-            are welcome to reach out via the links beside this story.
-          </p>
+    <>
+      <section className="site-container grid gap-10 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+        <div>
+          <p className="eyebrow">About the developer</p>
+          <h1 className="mt-4 max-w-[11ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
+            A seafarer’s perspective on maritime software.
+          </h1>
         </div>
 
-        <div className="space-y-4">
-          <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-accent-foreground/10 text-accent-foreground">
-                <Ship className="h-5 w-5" aria-hidden />
-              </div>
-              <div className="min-w-0">
-                <p className="text-sm font-medium text-foreground">
-                  Alfred Panakkal Jose
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Third Officer on ocean-going tankers &middot; Full-Stack
-                  Developer
-                </p>
-              </div>
-            </div>
+        <div className="reading-measure self-end">
+          <p className="text-[length:var(--type-lead)] leading-relaxed text-foreground">
+            Alfred Panakkal Jose is a full-stack developer and serving Third
+            Officer with an ocean-going tanker background.
+          </p>
+          <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+            Helmology is the home of the Helm series: practical maritime
+            applications shaped by problems encountered in day-to-day work at
+            sea.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-secondary/50">
+        <div className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+          <div>
+            <p className="eyebrow">Why the Helm series exists</p>
+            <h2 className="mt-3 max-w-[11ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
+              Real problems first.
+            </h2>
           </div>
-          <a
-            href="https://alfred-panakkal.vercel.app"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent-foreground/30"
-          >
-            <Globe className="h-5 w-5 shrink-0 text-accent-foreground" aria-hidden />
-            <div>
-              <p className="text-sm font-medium text-foreground">Portfolio</p>
-              <p className="text-xs text-muted-foreground">
-                alfred-panakkal.vercel.app
-              </p>
-            </div>
-          </a>
-          <a
-            href="https://www.linkedin.com/in/alfredpanakkal/"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent-foreground/30"
-          >
-            <Linkedin className="h-5 w-5 shrink-0 text-accent-foreground" aria-hidden />
-            <div>
-              <p className="text-sm font-medium text-foreground">LinkedIn</p>
-              <p className="text-xs text-muted-foreground">
-                linkedin.com/in/alfredpanakkal
-              </p>
-            </div>
-          </a>
-          <a
-            href="https://github.com/alfredpanakkal"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent-foreground/30"
-          >
-            <Github className="h-5 w-5 shrink-0 text-accent-foreground" aria-hidden />
-            <div>
-              <p className="text-sm font-medium text-foreground">GitHub profile</p>
-              <p className="text-xs text-muted-foreground">
-                github.com/alfredpanakkal
-              </p>
-            </div>
-          </a>
-          <a
-            href="https://github.com/alfredpanakkal/helmology"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-accent-foreground/30"
-          >
-            <Github className="h-5 w-5 shrink-0 text-accent-foreground" aria-hidden />
-            <div>
-              <p className="text-sm font-medium text-foreground">Helmology source</p>
-              <p className="text-xs text-muted-foreground">
-                github.com/alfredpanakkal/helmology
-              </p>
-            </div>
-          </a>
+
+          <div className="reading-measure space-y-5">
+            <p className="text-base leading-relaxed text-foreground">
+              Helm.Warning began with the work of checking navigational
+              warnings across separate national sources. Helm.Ports began with
+              the need to make the NGA World Port Index easier to search,
+              filter and connect with useful port context.
+            </p>
+            <p className="text-base leading-relaxed text-muted-foreground">
+              Each application starts with a practical need, then is developed
+              into a tool that seafarers can open and use directly. The guiding
+              principle is simple: build for the watchkeeper first.
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="site-container py-[var(--section-space)]">
+        <header className="mb-8 max-w-2xl">
+          <p className="eyebrow">Professional profiles</p>
+          <h2 className="mt-3 text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
+            Work, projects and contact.
+          </h2>
+        </header>
+
+        <ul className="divide-y divide-border border-y border-border">
+          {profiles.map((profile) => (
+            <li key={profile.label}>
+              <a
+                href={profile.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex min-h-16 items-center justify-between gap-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                <span>
+                  <span className="block text-base font-medium text-foreground">
+                    {profile.label}
+                  </span>
+                  <span className="mt-1 block text-sm text-muted-foreground">
+                    {profile.detail}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden
+                  className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }
