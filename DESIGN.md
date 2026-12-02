@@ -104,7 +104,7 @@ The implementation uses the software-site rules: the real product interface is t
 - No shaders, 3D scenes, carousels, auto-rotating tabs, scroll-jacking or decorative loops were added.
 - Product visuals have no visible captions; descriptive accessible names remain available to assistive technology.
 
-The official Taste Skill moment catalog was inspected. The executable dealer/checker/gate was not available in the working environment, so the catalog moments were applied manually; no automated Taste Skill gate pass is claimed.
+The official Taste Skill moment catalog was inspected. The `word-highlight` treatment was applied manually because the executable dealer/checker/gate was unavailable. The chart-grid and safety callout are static editorial treatments; no automated Taste Skill gate pass is claimed.
 
 ## Copy and route metadata
 
