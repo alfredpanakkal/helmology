@@ -3,8 +3,10 @@ import { ArrowUpRight } from "lucide-react";
 import { apps, seriesProjects } from "@/data/apps";
 
 export function Home() {
-  const warning = apps.find((app) => app.id === "warning")!;
-  const ports = apps.find((app) => app.id === "ports")!;
+  const warning = apps.find((app) => app.id === "warning");
+  const ports = apps.find((app) => app.id === "ports");
+
+  if (!warning || !ports) return null;
 
   return (
     <>
