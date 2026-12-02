@@ -35,8 +35,7 @@ export function Home() {
             </h1>
             <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground"
               data-enter="3">
-              Navigational warnings and port information, brought into clear,
-              usable tools built by a serving seafarer.
+              Tools for checking NAVAREA warnings and searching port information, built by a serving seafarer.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3"
@@ -105,11 +104,10 @@ export function Home() {
             id="products-heading"
             className="mt-3 text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
           >
-            What you can use today.
+            Navigational warnings and port information.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Open the live tools directly, or explore what each one is built to
-            help you do.
+            Each product below includes its live interface, key capabilities and a direct link.
           </p>
         </header>
 
@@ -178,16 +176,12 @@ export function Home() {
           <div>
             <p className="eyebrow">Why Helmology exists</p>
             <h2 className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
-              Built from experience at sea.
+              Software shaped by watchkeeping.
             </h2>
           </div>
           <div className="reading-measure">
             <p className="text-base leading-relaxed text-foreground">
-              Helmology develops practical maritime software shaped by the
-              everyday work of seafarers. The Helm series starts with real
-              problems encountered on board: finding navigational warnings
-              across separate sources and making port information easier to
-              search and use.
+              Helmology develops tools for tasks that take time on board: checking navigational warnings across separate sources and finding port details before arrival.
             </p>
             <a
               href="/about"
