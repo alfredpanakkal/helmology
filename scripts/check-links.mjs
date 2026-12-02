@@ -30,8 +30,8 @@ const failures = [];
 
 for (const file of sourceFiles) {
   const source = readFileSync(file, "utf8");
-  for (const match of source.matchAll(/href=["'](\\/[^"']*)["']/g)) {
-    const href = match[1].split(/[?#]/, 1)[0].replace(/\\/$/, "") || "/";
+  for (const match of source.matchAll(/href=["'](\/[^"']*)["']/g)) {
+    const href = match[1].split(/[?#]/, 1)[0].replace(/\/$/, "") || "/";
     const target = routes.get(href);
     if (!target) {
       failures.push(`${file}: unmapped internal link ${match[1]}`);
@@ -46,7 +46,7 @@ for (const file of sourceFiles) {
 }
 
 const catalogue = readFileSync("src/data/apps.ts", "utf8");
-for (const match of catalogue.matchAll(/href:\\s*"([^"]+)"/g)) {
+for (const match of catalogue.matchAll(/href:\s*"([^"]+)"/g)) {
   try {
     if (new URL(match[1]).protocol !== "https:") {
       failures.push(`Application URL must use HTTPS: ${match[1]}`);
@@ -99,7 +99,7 @@ if (sitemap.includes("https://helmology.com/disclaimer")) {
 }
 
 if (failures.length) {
-  console.error(failures.join("\\n"));
+  console.error(failures.join("\n"));
   process.exit(1);
 }
 
