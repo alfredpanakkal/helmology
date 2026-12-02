@@ -36,7 +36,7 @@ export function About() {
         </div>
 
         <div className="reading-measure self-end">
-          <p className="text-[length:var(--type-lead)] leading-relaxed text-foreground">
+          <p className="text-[length:var(--type-lead)] leading-relaxed text-foreground" data-enter="2">
             Alfred Panakkal Jose is a full-stack developer and serving Third
             Officer with an ocean-going tanker background.
           </p>
