@@ -22,9 +22,9 @@ The preview predates the final source commit. To review the final typography and
 - About: equal desktop columns and H1 max-width 18ch
 - Disclaimer: 0.9/1.1 desktop columns and H1 max-width 16ch
 
-The latest branch contains these values in source. The remaining changes since the preview are metadata, accessibility semantics, performance hints and documentation; no additional page composition changes are represented by the older preview.
+The latest branch contains these headline and column values in source. The chart-grid opacity was also slightly increased after the preview and is not represented in these captures. Remaining differences include metadata, accessibility semantics, moment-loader preloads, performance hints and documentation.
 
-A fresh Vercel preview for the latest branch head remains outstanding because Vercel reports `build-rate-limit`. These captures are visual review evidence, not a substitute for final browser verification against the latest deployed commit.
+A fresh Vercel preview for the latest branch head remains outstanding: the Vercel API returned HTTP 402 `api-deployments-free-per-day` with a 24-hour retry window. These captures are visual review evidence, not a substitute for final browser verification against the latest deployed commit.
 
 JPEG captures are intentionally compact for pull-request review.
 
@@ -37,6 +37,7 @@ The browser review was run against the preview deployment above, with the final 
 - The mobile Info/Credits panel opens from the menu.
 - Theme selection persists after reload.
 - The keyboard skip link receives focus on the first Tab.
+- Focus restoration for the mobile menu and Info/Credits dialog is implemented in the latest source, but was not browser-tested because the available preview predates that change.
 - Axe-core reported zero violations on Home, Apps, About, Disclaimer and the open Info/Credits dialog after excluding the cross-origin Helm.Ports iframe and applying the current branch's removal of invalid `aria-controls` references.
 - Axe reported incomplete contrast checks for the homepage chart-grid gradient and Radix modal focus guards, not confirmed violations. Token contrast is separately checked by CI.
 - The external Helm.Ports iframe has its own internal accessibility findings (tab ARIA relationships, an unnamed control and a contrast warning). It is a separate application and is intentionally not modified in this website-only PR.
