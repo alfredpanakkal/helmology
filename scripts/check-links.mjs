@@ -10,6 +10,11 @@ const routes = new Map([
   ["/robots.txt", "public/robots.txt"],
   ["/sitemap.xml", "public/sitemap.xml"],
   ["/og-image.png", "public/og-image.png"],
+  ["/assets/moments/moments.js", "public/assets/moments/moments.js"],
+  ["/assets/moments/lib.js", "public/assets/moments/lib.js"],
+  ["/assets/moments/word-highlight/moment.js", "public/assets/moments/word-highlight/moment.js"],
+  ["/assets/moments/liquid-type/moment.js", "public/assets/moments/liquid-type/moment.js"],
+  ["/assets/moments/letters-assemble/moment.js", "public/assets/moments/letters-assemble/moment.js"],
 ]);
 
 const sourceFiles = [
