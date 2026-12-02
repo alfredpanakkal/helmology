@@ -30,7 +30,7 @@ export function About() {
       <section className="site-container grid gap-10 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
         <div>
           <p className="eyebrow">About the developer</p>
-          <h1 className="mt-4 max-w-[11ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground" data-enter="1">
+          <h1 className="mt-4 max-w-[15ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground" data-enter="1">
             A seafarer’s perspective on maritime software.
           </h1>
         </div>
