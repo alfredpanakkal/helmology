@@ -96,7 +96,7 @@ export function Apps() {
           id="series-heading"
           className="text-base font-medium text-foreground"
         >
-          In development
+          Coming soon
         </h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {seriesProjects.map((project) => (
