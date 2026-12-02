@@ -3,14 +3,12 @@ export interface HelmApp {
   name: string;
   status: "Live";
   href: string;
-  homeLabel: string;
   summary: string;
   metadataPrimary: string;
   metadataSecondary: string;
   problem: string;
   features: readonly string[];
   stack: string;
-  featured: boolean;
 }
 
 export interface HelmSeriesProject {
@@ -25,7 +23,6 @@ export const apps: readonly HelmApp[] = [
     name: "Helm.Warning",
     status: "Live",
     href: "https://navarea.helmology.com/",
-    homeLabel: "Featured",
     summary:
       "Live NAVAREA navigational warnings on an interactive world map. All 21 NAVAREA regions, ingested daily from official hydrographic sources.",
     metadataPrimary: "21 regions",
@@ -40,14 +37,12 @@ export const apps: readonly HelmApp[] = [
     ],
     stack:
       "Vanilla JS public portal, React admin console, Supabase (PostGIS), Python ingestion pipelines on GitHub Actions, deployed on Vercel.",
-    featured: true,
   },
   {
     id: "ports",
     name: "Helm.Ports",
     status: "Live",
     href: "https://ports.helmology.com/",
-    homeLabel: "Directory",
     summary:
       "A free world port directory built on the NGA Publication 150 World Port Index. Search, filter and explore ports with tide, weather and sun-moon data.",
     metadataPrimary: "NGA Pub 150",
@@ -62,7 +57,6 @@ export const apps: readonly HelmApp[] = [
     ],
     stack:
       "React 19, Vite, MapLibre GL, Express/Vercel serverless functions. Data from NGA Publication 150.",
-    featured: false,
   },
 ];
 
