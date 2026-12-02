@@ -294,7 +294,7 @@
 
 @keyframes helm-media-settle {
   from {
-    transform: scale(1.05);
+    transform: scale(1.02);
   }
   to {
     transform: scale(1);
@@ -322,36 +322,7 @@
 }
 
 [data-enter-media] {
-  animation: helm-media-settle 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-spotlight {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 34rem;
-  height: 34rem;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgb(47 107 79 / 14%) 0,
-    rgb(47 107 79 / 6%) 38%,
-    transparent 70%
-  );
-  opacity: 0.8;
-  pointer-events: none;
-  transform: translate3d(var(--spot-x, 50vw), var(--spot-y, 25vh), 0)
-    translate(-50%, -50%);
-  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.dark .hero-spotlight {
-  background: radial-gradient(
-    circle,
-    rgb(143 203 168 / 12%) 0,
-    rgb(143 203 168 / 5%) 38%,
-    transparent 70%
-  );
+  animation: helm-media-settle 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .product-visual {
@@ -360,9 +331,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-surface);
   background: var(--card);
-  transition:
-    border-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: border-color 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .product-visual img {
@@ -382,22 +351,11 @@
   }
 }
 
-@media (hover: none), (max-width: 639px) {
-  .hero-spotlight {
-    display: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-enter],
   [data-enter-media] {
     animation: none !important;
     transform: none !important;
-  }
-
-  .hero-spotlight {
-    display: none;
-    transition: none;
   }
 
   .word-highlight__word {
