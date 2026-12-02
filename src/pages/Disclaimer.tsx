@@ -48,10 +48,27 @@ export function Disclaimer() {
         </div>
       </section>
 
+      <section className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16" aria-labelledby="use-heading">
+        <div>
+          <p className="eyebrow">02 · Operational use</p>
+          <h2 id="use-heading" className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
+            A supporting reference, not a replacement.
+          </h2>
+        </div>
+        <div className="reading-measure">
+          <p className="text-base leading-relaxed text-foreground">
+            Helmology applications are supplementary tools for situational
+            awareness. They are not a substitute for official publications,
+            onboard procedures, navigational equipment or the professional
+            judgement required for safe navigation.
+          </p>
+        </div>
+      </section>
+
       <section className="border-t border-border" aria-labelledby="liability-heading">
         <div className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
           <div>
-            <p className="eyebrow">02 · Warranty and liability</p>
+            <p className="eyebrow">03 · Warranty and liability</p>
             <h2 id="liability-heading" className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
               Warranty and liability.
             </h2>
