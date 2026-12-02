@@ -73,12 +73,10 @@ export function InfoSheet({
 
           <Section title="About">
             <p className="text-base leading-relaxed text-muted-foreground">
-              Helmology is the home of the Helm series — maritime-first tools
-              built by a serving seafarer. Helm.Warning plots live NAVAREA
-              navigational warnings from all 21 regions; Helm.Ports is a free
-              world port directory built on the NGA World Port Index. Each app
-              solves a problem met on watch, and works on the weak connections
-              you often have at sea.
+              Helmology develops the Helm series of maritime tools.
+              Helm.Warning plots live NAVAREA navigational warnings from all
+              21 regions. Helm.Ports is a free, searchable world port directory
+              based on the NGA World Port Index.
             </p>
           </Section>
 
@@ -91,9 +89,6 @@ export function InfoSheet({
                 <p className="text-base font-medium text-foreground">Alfred Panakkal Jose</p>
                 <p className="text-sm text-muted-foreground">
                   Third Officer on ocean-going tankers &middot; Full-Stack Developer
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground/70">
-                  Builds software for real-world problems — at sea and beyond.
                 </p>
               </div>
             </div>
