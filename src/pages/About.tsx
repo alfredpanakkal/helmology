@@ -58,9 +58,11 @@ export function About() {
           </div>
 
           <div className="reading-measure space-y-6">
-            <WordHighlight className="text-[length:var(--type-lead)] leading-relaxed">
-              Each application starts with a <span className="word-highlight__accent">practical need</span> from life at sea and becomes a tool that a watchkeeper can use directly.
-            </WordHighlight>
+            <WordHighlight
+              text="Each application starts with a practical need from life at sea and becomes a tool that a watchkeeper can use directly."
+              accent="practical need"
+              className="text-[length:var(--type-lead)] leading-relaxed"
+            />
             <p className="text-base leading-relaxed text-foreground">
               Helm.Warning began with the work of checking navigational
               warnings across separate national sources. Helm.Ports began with
