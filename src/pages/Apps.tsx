@@ -106,7 +106,7 @@ export function Apps() {
                 </a>
               </div>
 
-              <div className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+              <div className="min-w-0 self-start lg:col-start-2 lg:row-start-1 lg:row-span-2">
                 <ProductVisual id={app.id} name={app.name} href={app.href} />
               </div>
 
