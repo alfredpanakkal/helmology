@@ -170,6 +170,26 @@ html {
   --dot-none: #5C665D;
 }
 
+/* Taste Skill moment aliases are scoped to their hosts; Moss theme tokens stay unchanged. */
+[data-moment="word-highlight"],
+[data-moment="liquid-type"],
+[data-moment="letters-assemble"] {
+  --ink: var(--foreground);
+  --bg: var(--background);
+  --accent: var(--accent-foreground);
+  --font-display: var(--font-sans);
+  --display-weight: 500;
+  --t-h2: var(--type-h2);
+  --display-tracking: -0.035em;
+  --s-6: var(--space-6);
+  --t-lead: var(--type-lead);
+  --line: var(--border);
+}
+
+[data-moment="letters-assemble"] {
+  --muted: var(--muted-foreground);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -237,7 +257,7 @@ html {
 }
 
 
-/* Taste Skill 2.5.1 — purposeful entrance, product hover and one text moment. */
+/* Taste Skill 2.5.1 — restrained entrance and product feedback; moments use the official modules. */
 @layer components {
   .nav-link {
     position: relative;
@@ -267,22 +287,6 @@ html {
     transform: scaleX(1);
   }
 
-  .word-highlight {
-    color: var(--foreground);
-  }
-
-  .word-highlight__word {
-    color: var(--muted-foreground);
-    transition: color 120ms linear;
-  }
-
-  .word-highlight__word.is-lit {
-    color: var(--foreground);
-  }
-
-  .word-highlight__word--accent.is-lit {
-    color: var(--accent-foreground);
-  }
 }
 
 @keyframes helm-enter {
@@ -362,14 +366,9 @@ html {
     transform: none !important;
   }
 
-  .word-highlight__word {
-    transition: none;
-  }
-
   .product-visual,
   .product-visual img,
   .nav-link::after,
-  .word-highlight__word,
   [data-arrow] {
     transition: none;
   }

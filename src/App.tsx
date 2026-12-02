@@ -3,7 +3,7 @@
  * Shared navigation, theme controls and page shell.
  */
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ThemeProvider, useTheme } from "@/components/theme-provider";
 import {
@@ -245,6 +245,15 @@ function Shell({ page }: { page: Page }) {
 }
 
 export default function App({ page }: { page: Page }) {
+  useEffect(() => {
+    if (document.querySelector("script[data-moments-loader]")) return;
+    const loader = document.createElement("script");
+    loader.type = "module";
+    loader.src = "/assets/moments/moments.js";
+    loader.dataset.momentsLoader = "true";
+    document.body.append(loader);
+  }, []);
+
   return (
     <ThemeProvider defaultTheme="system" storageKey="helmology-theme">
       <Shell page={page} />

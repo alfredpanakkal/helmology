@@ -13,13 +13,11 @@ export function Disclaimer() {
       </header>
 
       <div className="reading-measure space-y-8">
-        <section>
-          <h2 className="eyebrow">Purpose and use</h2>
-          <p className="mt-3 text-base leading-relaxed text-foreground">
-            The apps in the Helmology series, including Helm.Warning and
-            Helm.Ports, are informational tools intended to support situational
-            awareness. They do not replace any official source of maritime
-            safety information.
+        <section data-moment="letters-assemble">
+          <h2 className="mo-la__type">Official notices first</h2>
+          <p className="mo-la__sub">
+            Helmology’s apps support situational awareness; they do not replace
+            official maritime safety information.
           </p>
         </section>
 
@@ -32,8 +30,7 @@ export function Disclaimer() {
             Mariners, NAVTEX, SafetyNET, ECDIS updates and the relevant national
             hydrographic offices.
           </p>
-          <p className="mt-5 border-l-2 border-accent-foreground pl-4 text-[length:var(--type-lead)] leading-relaxed text-foreground"
-            data-moment="safety-callout">
+          <p className="mt-5 border-l-2 border-accent-foreground pl-4 text-[length:var(--type-lead)] leading-relaxed text-foreground">
             Warnings displayed by these apps may be incomplete, delayed or out
             of date. Always verify against official publications before making
             any operational decision.

@@ -10,7 +10,7 @@ export function Home() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-border bg-background" data-moment="chart-grid">
+      <section className="relative isolate overflow-hidden border-b border-border bg-background">
         <div aria-hidden className="pointer-events-none absolute inset-0 hero-grid" />
         <div className="site-container relative z-10 grid min-h-[calc(100svh_-_4rem)] items-center gap-10 py-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.75fr)] lg:gap-16">
           <div className="max-w-3xl">
@@ -161,9 +161,11 @@ export function Home() {
         <div className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <p className="eyebrow">Why Helmology exists</p>
-            <h2 className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
-              Software shaped by watchkeeping.
-            </h2>
+            <div className="mt-3">
+              <h2 data-moment="liquid-type" className="mo-lt__type">
+                Software shaped by watchkeeping.
+              </h2>
+            </div>
           </div>
           <div className="reading-measure">
             <p className="text-base leading-relaxed text-foreground">

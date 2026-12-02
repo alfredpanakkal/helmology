@@ -98,6 +98,67 @@ if (sitemap.includes("https://helmology.com/disclaimer")) {
   failures.push("public/sitemap.xml: noindex Disclaimer must not be listed");
 }
 
+
+const momentPages = [
+  ["index.html", "src/pages/Home.tsx", "liquid-type", 'data-moment="liquid-type"'],
+  ["apps.html", "src/pages/Apps.tsx", "word-highlight", "WordHighlight"],
+  ["about.html", "src/pages/About.tsx", "word-highlight", "WordHighlight"],
+  ["disclaimer.html", "src/pages/Disclaimer.tsx", "letters-assemble", 'data-moment="letters-assemble"'],
+];
+
+for (const [htmlFile, sourceFile, moment, marker] of momentPages) {
+  const html = readFileSync(htmlFile, "utf8");
+  const source = readFileSync(sourceFile, "utf8");
+  if (!/<html\\b[^>]*\\bdata-type="software"/.test(html)) {
+    failures.push(`${htmlFile}: missing Taste Skill data-type metadata`);
+  }
+  if (!html.includes('<meta name="page-type" content="software" />')) {
+    failures.push(`${htmlFile}: missing page-type metadata`);
+  }
+  if (!html.includes('<meta name="site-kind" content="software" />')) {
+    failures.push(`${htmlFile}: missing site-kind metadata`);
+  }
+  for (const preload of [
+    "/assets/moments/moments.js",
+    "/assets/moments/lib.js",
+    `/assets/moments/${moment}/moment.js`,
+  ]) {
+    if (!html.includes(`<link rel="modulepreload" href="${preload}" />`)) {
+      failures.push(`${htmlFile}: missing modulepreload for ${preload}`);
+    }
+  }
+  if (!html.includes("classList.add('mo-js')") || !html.includes("classList.add('mo-safe')")) {
+    failures.push(`${htmlFile}: missing moment-safe pre-paint fallback`);
+  }
+  if (!source.includes(marker)) {
+    failures.push(`${sourceFile}: missing assigned ${moment} moment`);
+  }
+}
+
+const momentAssets = [
+  "moments.js", "lib.js",
+  "word-highlight/moment.js", "word-highlight/moment.css", "word-highlight/meta.json",
+  "liquid-type/moment.js", "liquid-type/moment.css", "liquid-type/meta.json",
+  "letters-assemble/moment.js", "letters-assemble/moment.css", "letters-assemble/meta.json",
+  "LICENSE",
+];
+for (const asset of momentAssets) {
+  try {
+    readFileSync(`public/assets/moments/${asset}`);
+  } catch {
+    failures.push(`Missing official Taste Skill moment asset: public/assets/moments/${asset}`);
+  }
+}
+
+const wordMoment = readFileSync("src/components/WordHighlight.tsx", "utf8");
+if (!wordMoment.includes('data-moment="word-highlight"')) {
+  failures.push("WordHighlight component: missing official word-highlight host");
+}
+const appShell = readFileSync("src/App.tsx", "utf8");
+if (!appShell.includes('loader.src = "/assets/moments/moments.js"')) {
+  failures.push("App shell: official moment loader is not mounted after React render");
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);

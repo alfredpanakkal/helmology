@@ -1,6 +1,6 @@
 # Helmology design system
 
-**Status:** Phases 1–9 implemented in the premium website redesign branch  
+**Status:** Phases 1–8 implemented; Phase 9 final review in progress (automated finish gate pending local browser execution)
 **Product category:** Maritime software for seafarers  
 **Site kind:** Software  
 **Source:** [Helmology](https://helmology.com) (live capture, 2 December 2026)  
@@ -91,20 +91,21 @@ The implementation uses the software-site rules: the real product interface is t
 
 | Page | Moment | Implementation |
 |---|---|---|
-| Home | `chart-grid` | Static maritime chart-grid ground behind the product-led hero |
-| Apps | `word-highlight` | Scroll-led statement highlight with a single accent phrase |
-| About | `word-highlight` | Scroll-led statement about practical needs from life at sea |
-| Disclaimer | `safety-callout` | Static typographic callout for the official-information verification warning |
+| Home | `liquid-type` | Official pointer-reactive SVG distortion on the four-word statement “Software shaped by watchkeeping.”; static on touch and reduced motion |
+| Apps | `word-highlight` | Official scroll-led statement highlight with one accent phrase |
+| About | `word-highlight` | Official scroll-led statement about practical needs from life at sea |
+| Disclaimer | `letters-assemble` | Official scroll-led assembly of the three-word statement “Official notices first”; static on phones and reduced motion |
 
 - Hero copy enters with a short stagger; the hero product visual settles from 1.02 scale over 700ms.
-- Word highlighting uses a passive scroll listener throttled by `requestAnimationFrame`; it runs in both scroll directions.
-- The word moment has a fully inked static fallback. Reduced-motion users see the fully inked statement without the scroll effect.
-- The homepage keeps the chart-grid visual static; no pointer-tracking spotlight was retained.
-- The disclaimer warning is static by design so legal copy never depends on scrolling or animation.
+- Official `moments.js`, `lib.js` and the three selected moment modules are copied verbatim from Taste Skill 2.5.1 under `public/assets/moments/`, with the MIT licence and moment metadata retained.
+- The React shell appends the official loader after the first render, so React-created moment hosts exist before `mountAll(document)` runs.
+- Picker logic was applied to the official catalogue with `page=software`, `fits=statement`, fixed seeds and the existing word-highlight uses recorded in `.taste-skill/history.json`. Home received `liquid-type`; Disclaimer received `letters-assemble` (proof-figure-only `counter-rolls` was excluded for that page).
+- Word highlighting uses the official shared scroll helper, accessible host label and accent-word semantics. The other two moments use one SVG filter and transform/opacity only; neither uses WebGL.
+- All three modules provide their official reduced-motion/touch static states. The operational warning remains static and readable.
 - No shaders, 3D scenes, carousels, auto-rotating tabs, scroll-jacking or decorative loops were added.
 - Product visuals have no visible captions; descriptive accessible names remain available to assistive technology.
 
-The official Taste Skill moment catalog was inspected. The `word-highlight` treatment was applied manually because the executable dealer/checker/gate was unavailable. The chart-grid and safety callout are static editorial treatments; no automated Taste Skill gate pass is claimed.
+The official moment assets are used verbatim and the selected moment IDs are recorded. The exact `moments.mjs` executable and `gate.mjs` finish gate still require the skill's local browser environment; they have not been run here, so no automated Taste Skill gate pass is claimed.
 
 ## Copy and route metadata
 
@@ -121,13 +122,13 @@ The official Taste Skill moment catalog was inspected. The `word-highlight` trea
 - Header and footer align to the same responsive `.site-container` gutter.
 - The fixed 64px header is offset by the main-content top padding.
 - Desktop navigation starts at the `lg` breakpoint; smaller widths use the existing Radix Sheet menu.
-- The menu and information dialog expose `aria-controls`, `aria-expanded`, dialog titles and labelled close buttons.
+- The menu and information dialog expose `aria-haspopup`, `aria-expanded`, dialog titles and labelled close buttons. Focus returns to the opening control; `aria-controls` is omitted because Radix unmounts closed sheet content.
 - A keyboard skip link targets the main landmark; root scroll padding keeps focused content clear of the fixed header.
 - Icon-only controls have accessible names; decorative SVG icons are hidden from assistive technology.
 - Images have descriptive alt text; embedded application previews have iframe titles and lazy loading.
 - Interactive controls use 44px minimum targets; navigation rows are 56px and profile rows 64px.
 - Key light/dark text, muted text, accent and focus-ring pairs were calculated and exceed WCAG AA's 4.5:1 text contrast threshold.
-- No low-opacity text treatments remain in the reviewed pages.
+- The official word-highlight moment uses its catalogue-defined readable half-ink state (about 4:1) only within its statement; all static body text and checked semantic token pairs meet the automated contrast thresholds.
 - Reduced-motion preferences disable entrance, hover, press, arrow and word-highlight movement.
 - Viewport layout was checked at source level against 1440, 1024, 820, 768, 390 and 320px widths. A fresh Vercel browser preview is blocked by the platform build-rate limit; visual browser confirmation remains outstanding.
 
