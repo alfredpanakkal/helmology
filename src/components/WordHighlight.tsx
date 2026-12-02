@@ -1,40 +1,50 @@
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef } from "react";
 
 type WordHighlightProps = {
-  children: ReactNode;
+  text: string;
+  accent?: string;
   className?: string;
 };
 
-export function WordHighlight({ children, className = "" }: WordHighlightProps) {
+export function WordHighlight({
+  text,
+  accent = "",
+  className = "",
+}: WordHighlightProps) {
   const ref = useRef<HTMLParagraphElement>(null);
+  const tokens = text.split(/(\s+)/).filter(Boolean);
+  const accentWords = new Set(
+    accent
+      .toLowerCase()
+      .split(/\s+/)
+      .map((word) => word.replace(/[.,:;!?]/g, "")),
+  );
+  let wordIndex = 0;
 
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
 
+    const words = Array.from(
+      element.querySelectorAll<HTMLElement>("[data-word-index]"),
+    );
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame: number | null = null;
 
     const update = () => {
       frame = null;
-      if (reducedMotion.matches) {
-        element.style.setProperty("--moment-progress", "100%");
-        return;
-      }
-
-      const { top } = element.getBoundingClientRect();
       const viewportHeight = window.innerHeight || 1;
+      const { top } = element.getBoundingClientRect();
       const start = viewportHeight * 0.78;
       const end = viewportHeight * 0.3;
-      const progress = Math.min(
-        1,
-        Math.max(0, (start - top) / (start - end)),
-      );
+      const progress = reducedMotion.matches
+        ? 1
+        : Math.min(1, Math.max(0, (start - top) / (start - end)));
+      const litCount = Math.ceil(progress * words.length);
 
-      element.style.setProperty(
-        "--moment-progress",
-        `${(progress * 100).toFixed(1)}%`,
-      );
+      words.forEach((word, index) => {
+        word.classList.toggle("is-lit", index < litCount);
+      });
     };
 
     const scheduleUpdate = () => {
@@ -60,7 +70,28 @@ export function WordHighlight({ children, className = "" }: WordHighlightProps) 
       data-moment="word-highlight"
       className={`word-highlight ${className}`.trim()}
     >
-      {children}
+      {tokens.map((token, index) => {
+        if (/^\s+$/.test(token)) return token;
+
+        const currentWordIndex = wordIndex++;
+        const normalized = token.toLowerCase().replace(/[.,:;!?]/g, "");
+        const isAccent = accentWords.has(normalized);
+
+        return (
+          <span
+            key={index}
+            data-word-index={currentWordIndex}
+            className={[
+              "word-highlight__word is-lit",
+              isAccent && "word-highlight__word--accent",
+            ]
+              .filter(Boolean)
+              .join(" ")}
+          >
+            {token}
+          </span>
+        );
+      })}
     </p>
   );
 }
