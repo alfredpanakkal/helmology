@@ -1,6 +1,6 @@
 # Helmology design system
 
-**Status:** Phase 1 foundation for the premium website redesign  
+**Status:** Phases 1–6 implemented in the premium website redesign branch  
 **Product category:** Maritime software for seafarers  
 **Site kind:** Software  
 **Source:** [Helmology](https://helmology.com) (live capture, 2 December 2026)  
@@ -60,6 +60,8 @@ The existing `.label-mono` class is retained for compatibility during the staged
 - Avoid decorative shadows. Use the existing semantic surface and border tokens.
 - Keyboard focus remains visible through the existing ring treatment.
 - Hover/press feedback is short and restrained; reduced-motion preferences disable non-essential movement.
+- Product imagery is linked to the live application and uses a restrained 1.02 image zoom on fine-pointer hover.
+- Buttons lift 1px on hover and press with a 0.985 scale; navigation uses a drawn underline and action arrows move 3px.
 
 ## Theme behaviour
 
@@ -71,7 +73,8 @@ The existing `.label-mono` class is retained for compatibility during the staged
 
 - Token values are implemented in `src/index.css`; no new runtime dependency or component abstraction is introduced.
 - Shared button sizing and feedback are implemented in `src/components/ui/button.tsx`.
-- Existing page markup and current label styles are intentionally left unchanged in this phase; page-level adoption happens in later redesign phases.
+- Page-level adoption is implemented in the homepage, Apps, About and Disclaimer pages.
+- The shared header uses a fixed, opaque surface with plain navigation links and an active underline; mobile navigation uses the existing Radix Sheet.
 - No application, API, backend, data, routing or deployment behaviour is changed.
 
 ## Evidence and open items
@@ -81,3 +84,23 @@ The existing `.label-mono` class is retained for compatibility during the staged
 - The Taste Skill 2.5.1 system reference informs spacing, typography, restrained colour, consistent components, 44px controls and reduced-motion handling.
 - The skill's executable dealer/checker/gate has not been run in this environment; do not report a Taste Skill gate pass until it is run against a browser build.
 - Contrast assertions exist in the repository's design history, but the referenced test path was not present on the current `main` tree; run the actual project test/build pipeline in the verification phase.
+
+## Taste Skill 2.5.1 — creative layer
+
+The implementation uses the software-site rules: the real product interface is the visual subject, with one restrained moment per page and no generic dashboard art.
+
+| Page | Moment | Implementation |
+|---|---|---|
+| Home | `cursor-spotlight` | Pointer-led Moss light over the existing chart grid; disabled on touch-sized screens and for reduced motion |
+| Apps | `word-highlight` | Scroll-led statement highlight with a single accent phrase |
+| About | `word-highlight` | Scroll-led statement about practical needs from life at sea |
+| Disclaimer | `word-highlight` | Scroll-led emphasis on the official-information verification warning |
+
+- Hero copy enters with a short stagger; the hero product visual settles from 1.05 scale to its resting size.
+- Word highlighting uses a passive scroll listener throttled by `requestAnimationFrame`; it runs in both scroll directions.
+- The word moment has a fully inked static fallback. Reduced-motion users see the fully inked statement without the scroll effect.
+- The cursor spotlight is CSS-only, uses no WebGL context and is disabled on mobile and for reduced motion.
+- No shaders, 3D scenes, carousels, auto-rotating tabs, scroll-jacking or decorative loops were added.
+- Product visuals have no visible captions; descriptive accessible names remain available to assistive technology.
+
+The official Taste Skill moment catalog was inspected. The executable dealer/checker/gate was not available in the working environment, so the catalog moments were applied manually; no automated Taste Skill gate pass is claimed.
