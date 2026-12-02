@@ -1,33 +1,49 @@
 export function Disclaimer() {
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-      <div className="max-w-3xl">
-        <h1 className="text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-          Maritime safety disclaimer
+    <section className="site-container grid gap-10 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+      <header>
+        <p className="eyebrow">Operational limitations</p>
+        <h1 className="mt-4 max-w-[10ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
+          Maritime safety disclaimer.
         </h1>
-      </div>
+        <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground">
+          The Helmology applications support situational awareness. They do
+          not replace official maritime safety information.
+        </p>
+      </header>
 
-      <div className="mt-6 max-w-3xl space-y-4 rounded-xl border border-border bg-card p-4 sm:p-6">
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          The apps in the Helmology series, including Helm.Warning and
-          Helm.Ports, are informational tools intended to support situational
-          awareness. They do not replace any official source of maritime
-          safety information.
-        </p>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          Under the International Convention for the Safety of Life at Sea
-          (SOLAS) Chapter V, the master&rsquo;s obligation to consult official
-          navigational warnings remains with official channels: Notices to
-          Mariners, NAVTEX, SafetyNET, ECDIS updates and the relevant national
-          hydrographic offices. Warnings displayed by these apps may be
-          incomplete, delayed or out of date. Always verify against official
-          publications before making any operational decision.
-        </p>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          All data is provided &ldquo;as is&rdquo;, without warranty of any
-          kind. The author accepts no liability for any loss, damage or injury
-          arising from the use or misuse of these applications.
-        </p>
+      <div className="reading-measure space-y-8">
+        <section>
+          <h2 className="eyebrow">Purpose and use</h2>
+          <p className="mt-3 text-base leading-relaxed text-foreground">
+            The apps in the Helmology series, including Helm.Warning and
+            Helm.Ports, are informational tools intended to support situational
+            awareness. They do not replace any official source of maritime
+            safety information.
+          </p>
+        </section>
+
+        <section className="border-t border-border pt-6">
+          <h2 className="eyebrow">Official information and responsibility</h2>
+          <p className="mt-3 text-base leading-relaxed text-foreground">
+            Under the International Convention for the Safety of Life at Sea
+            (SOLAS) Chapter V, the master&rsquo;s obligation to consult official
+            navigational warnings remains with official channels: Notices to
+            Mariners, NAVTEX, SafetyNET, ECDIS updates and the relevant national
+            hydrographic offices. Warnings displayed by these apps may be
+            incomplete, delayed or out of date. Always verify against official
+            publications before making any operational decision.
+          </p>
+        </section>
+
+        <section className="border-t border-border pt-6">
+          <h2 className="eyebrow">Warranty and liability</h2>
+          <p className="mt-3 text-base leading-relaxed text-foreground">
+            All data is provided &ldquo;as is&rdquo;, without warranty of any
+            kind. The author accepts no liability for any loss, damage or injury
+            arising from the use or misuse of these applications.
+          </p>
+        </section>
       </div>
     </section>
   );
