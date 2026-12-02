@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 type WordHighlightProps = {
   children: ReactNode;
@@ -8,7 +8,7 @@ type WordHighlightProps = {
 export function WordHighlight({ children, className = "" }: WordHighlightProps) {
   const ref = useRef<HTMLParagraphElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
 
