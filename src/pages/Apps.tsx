@@ -50,11 +50,10 @@ export function Apps() {
             className="mt-4 text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
             data-enter="1"
           >
-            Maritime tools for the work on board.
+            Maritime software for working seafarers.
           </h1>
           <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground" data-enter="2">
-            Explore practical software for navigational warnings and port
-            information, built around the needs of working seafarers.
+            Helm.Warning maps all 21 NAVAREA regions. Helm.Ports makes the NGA World Port Index searchable.
           </p>
         </header>
       </section>
@@ -74,8 +73,8 @@ export function Apps() {
             <p className="eyebrow">{apps.length} live tools</p>
           </div>
           <WordHighlight
-            text="Choose the tool for the task: check navigational warnings on the map, or search port information for the next call."
-            accent="navigational warnings"
+            text="Use the map to check navigational warnings, or search the port directory before the next call."
+            accent="check navigational warnings"
             className="mt-4 max-w-2xl text-[length:var(--type-lead)] leading-relaxed"
           />
         </header>
