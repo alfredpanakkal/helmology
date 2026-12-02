@@ -37,13 +37,12 @@ export function About() {
 
         <div className="reading-measure self-end">
           <p className="text-[length:var(--type-lead)] leading-relaxed text-foreground" data-enter="2">
-            Alfred Panakkal Jose is a full-stack developer and serving Third
-            Officer with an ocean-going tanker background.
+            I’m Alfred Panakkal Jose, a full-stack developer and serving Third
+            Officer on ocean-going tankers.
           </p>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-            Helmology is the home of the Helm series: practical maritime
-            applications shaped by problems encountered in day-to-day work at
-            sea.
+            I build Helmology around problems I encounter on board,
+            turning them into practical tools for other seafarers.
           </p>
         </div>
       </section>
