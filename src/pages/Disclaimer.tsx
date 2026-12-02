@@ -1,12 +1,15 @@
+import { WordHighlight } from "@/components/WordHighlight";
+
 export function Disclaimer() {
   return (
     <section className="site-container grid gap-10 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
       <header>
         <p className="eyebrow">Operational limitations</p>
-        <h1 className="mt-4 max-w-[10ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground">
+        <h1 className="mt-4 max-w-[10ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground" data-enter="1">
           Maritime safety disclaimer
         </h1>
-        <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground">
+        <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground"
+          data-enter="2">
           This notice sets out the intended use, operational limits and liability terms for the Helmology applications.
         </p>
       </header>
@@ -29,10 +32,11 @@ export function Disclaimer() {
             (SOLAS) Chapter V, the master&rsquo;s obligation to consult official
             navigational warnings remains with official channels: Notices to
             Mariners, NAVTEX, SafetyNET, ECDIS updates and the relevant national
-            hydrographic offices. Warnings displayed by these apps may be
-            incomplete, delayed or out of date. Always verify against official
-            publications before making any operational decision.
+            hydrographic offices.
           </p>
+          <WordHighlight className="mt-5 text-[length:var(--type-lead)] leading-relaxed">
+            Warnings displayed by these apps may be incomplete, delayed or out of date. Always verify against <span className="word-highlight__accent">official publications</span> before making any operational decision.
+          </WordHighlight>
         </section>
 
         <section className="border-t border-border pt-6">
