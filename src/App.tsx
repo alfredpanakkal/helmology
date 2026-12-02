@@ -3,7 +3,7 @@
  * Shared navigation, theme controls and page shell.
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ThemeProvider, useTheme } from "@/components/theme-provider";
 import {
@@ -33,33 +33,6 @@ const NAV: { page: Page; label: string; href: string }[] = [
   { page: "about", label: "About", href: "/about" },
   { page: "disclaimer", label: "Disclaimer", href: "/disclaimer" },
 ];
-
-const PAGE_META: Record<Page, { title: string; description: string; url: string }> = {
-  home: {
-    title: "Helmology — Maritime Software for Seafarers",
-    description:
-      "Maritime software for seafarers: a live NAVAREA warning map and a searchable world port directory, built by a serving Third Officer.",
-    url: "https://helmology.com/",
-  },
-  apps: {
-    title: "Maritime Apps — Helmology",
-    description:
-      "Explore Helm.Warning for NAVAREA navigational warnings and Helm.Ports for searchable NGA World Port Index information.",
-    url: "https://helmology.com/apps",
-  },
-  about: {
-    title: "About — Helmology",
-    description:
-      "Meet the seafarer and full-stack developer behind Helmology and the maritime problems that led to the Helm series.",
-    url: "https://helmology.com/about",
-  },
-  disclaimer: {
-    title: "Maritime Safety Disclaimer — Helmology",
-    description:
-      "Read the intended use, official-source requirements and liability terms for Helmology's maritime applications.",
-    url: "https://helmology.com/disclaimer",
-  },
-};
 
 function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -109,25 +82,6 @@ function Shell({ page }: { page: Page }) {
   const desktopInfoTriggerRef = useRef<HTMLButtonElement | null>(null);
   const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const infoReturnFocusRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const metadata = PAGE_META[page];
-    document.title = metadata.title;
-
-    const setMetaContent = (selector: string, content: string) => {
-      document.querySelector<HTMLMetaElement>(selector)?.setAttribute("content", content);
-    };
-
-    setMetaContent('meta[name="description"]', metadata.description);
-    setMetaContent('meta[property="og:title"]', metadata.title);
-    setMetaContent('meta[property="og:description"]', metadata.description);
-    setMetaContent('meta[property="og:url"]', metadata.url);
-    setMetaContent('meta[name="twitter:title"]', metadata.title);
-    setMetaContent('meta[name="twitter:description"]', metadata.description);
-    document
-      .querySelector<HTMLLinkElement>('link[rel="canonical"]')
-      ?.setAttribute("href", metadata.url);
-  }, [page]);
 
   const navigationLinks = (mobile = false) =>
     NAV.map(({ page: key, label, href }) => (
