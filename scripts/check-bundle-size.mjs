@@ -1,5 +1,5 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
 const assetsDirectory = "dist/assets";
@@ -33,11 +33,15 @@ const javascript = files.filter((file) => file.endsWith(".js"));
 const stylesheets = files.filter((file) => file.endsWith(".css"));
 const fonts = files.filter((file) => /\.(woff2?|ttf|otf)$/i.test(file));
 
+if (javascript.length === 0 || stylesheets.length === 0) {
+  throw new Error("Expected JavaScript and CSS assets in dist/assets.");
+}
+
 const javascriptGzip = totalSize(javascript, (file) =>
   gzipSync(readFileSync(file)).byteLength,
 );
 const cssGzip = totalSize(stylesheets, (file) =>
-  gzipSync(Buffer.from(awaitlessRead(file))).byteLength,
+  gzipSync(readFileSync(file)).byteLength,
 );
 const fontsRaw = totalSize(fonts, (file) => statSync(file).size);
 
