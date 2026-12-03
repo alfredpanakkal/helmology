@@ -36,6 +36,7 @@ export function Disclaimer() {
       </section>
 
       <section
+        data-moment="letters-assemble"
         className="border-y border-border bg-secondary/50"
         aria-labelledby="official-heading"
       >
@@ -44,7 +45,7 @@ export function Disclaimer() {
             <p className="eyebrow">01 · Source of truth</p>
             <h2
               id="official-heading"
-              className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
+              className="mo-la__type mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
             >
               Official notices first.
             </h2>
