@@ -46,11 +46,11 @@ This is a static, multi-page site. Each public page has its own HTML entry point
 ├── apps.html                  # Apps entry point
 ├── about.html                 # About entry point
 ├── disclaimer.html            # Disclaimer entry point
-├── favicon.svg                # Icon referenced by every HTML entry point
-├── manifest.webmanifest       # Manifest referenced by every HTML entry point
 ├── public/
 │   ├── 404.html               # Static not-found page
 │   ├── assets/                # Static moment scripts
+│   ├── favicon.svg            # Icon referenced by every HTML entry point
+│   ├── manifest.webmanifest   # Manifest referenced by every HTML entry point
 │   ├── og-image.png
 │   ├── robots.txt
 │   └── sitemap.xml
