@@ -48,7 +48,7 @@ Prefer existing tokens and components over introducing another styling system.
 - `public/robots.txt` points crawlers to the sitemap.
 - `public/sitemap.xml` lists indexable pages.
 - The Disclaimer is intentionally `noindex` and excluded from the sitemap.
-- `public/og-image.png` provides the social preview image. `manifest.webmanifest` and `favicon.svg` live at the repository root and are referenced by every HTML entry point.
+- `public/og-image.png` provides the social preview image. `public/manifest.webmanifest` and `public/favicon.svg` are referenced by every HTML entry point.
 
 When adding or renaming a page, update its HTML entry, page selection, internal links, SEO metadata and sitemap policy as appropriate.
 
