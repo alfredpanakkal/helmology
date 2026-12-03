@@ -46,16 +46,20 @@ This is a static, multi-page site. Each public page has its own HTML entry point
 ├── apps.html                  # Apps entry point
 ├── about.html                 # About entry point
 ├── disclaimer.html            # Disclaimer entry point
+├── favicon.svg                # Icon referenced by every HTML entry point
+├── manifest.webmanifest       # Manifest referenced by every HTML entry point
 ├── public/
 │   ├── 404.html               # Static not-found page
-│   ├── favicon.svg
-│   ├── manifest.webmanifest
+│   ├── assets/                # Static moment scripts
 │   ├── og-image.png
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── scripts/                   # Link, contrast and bundle checks
 ├── src/
 │   ├── components/
+│   │   ├── InfoSheet.tsx
+│   │   ├── WordHighlight.tsx
+│   │   └── theme-provider.tsx
 │   ├── data/apps.ts           # Live apps and upcoming series catalogue
 │   ├── pages/
 │   ├── App.tsx                # Shared site shell and page selection
