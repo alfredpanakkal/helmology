@@ -33,7 +33,7 @@ Helmology is a small static directory for the Helm series of maritime-first appl
 - `src/main.tsx` reads the page identifier from the root element's `data-page` attribute. `src/App.tsx` renders the shared shell and selected page.
 - Do not introduce a client-side router or SPA fallback without a demonstrated need.
 - Keep route behavior consistent with `vercel.json` clean-URL settings.
-- Static public assets and SEO files belong in `public/`.
+- Static assets and SEO files that must be copied into the production build belong in `public/`. The root-level `favicon.svg` and `manifest.webmanifest` are current exceptions: they are referenced by the HTML entry points but are not copied to `dist/` by Vite. Issue #15 tracks moving them into `public/` and updating those references; do not treat their current location as the desired convention.
 
 ## Required verification
 
