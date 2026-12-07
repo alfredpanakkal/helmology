@@ -55,6 +55,25 @@ export const apps: readonly HelmApp[] = [
     stack:
       "React 19, Vite, MapLibre GL, Express/Vercel serverless functions. Data from NGA Publication 150.",
   },
+  {
+    id: "seatime",
+    name: "Helm.Seatime",
+    status: "Live",
+    href: "https://seatime.helmology.com/",
+    summary:
+      "A sea-time and NRI day tracker for seafarers. Log voyages, follow days outside India across financial years, and estimate when a planned contract may meet a selected NRI day target.",
+    metadataPrimary: "Voyage & NRI tracker",
+    problem:
+      "Seafarers need a reliable way to keep voyage dates together and understand how days outside India accumulate across financial years, especially when planning contracts around an NRI day target.",
+    features: [
+      "Record voyages and track sea days, latest departures and days outside India by financial year.",
+      "Compare progress against selectable NRI day targets and view a financial-year overview.",
+      "Estimate a target milestone from planned sign-on dates and contract durations.",
+      "Start in offline guest mode with local device storage, or sign in to use the online account flow.",
+    ],
+    stack:
+      "Local-first web application with on-device voyage records and optional account authentication.",
+  },
 ];
 
 export const seriesProjects: readonly HelmSeriesProject[] = [
