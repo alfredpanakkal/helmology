@@ -6,8 +6,9 @@ export function Home() {
   const warning = apps.find((app) => app.id === "warning");
   const ports = apps.find((app) => app.id === "ports");
   const seatime = apps.find((app) => app.id === "seatime");
+  const pomodoro = apps.find((app) => app.id === "pomodoro");
 
-  if (!warning || !ports || !seatime) return null;
+  if (!warning || !ports || !seatime || !pomodoro) return null;
 
   return (
     <>
@@ -22,7 +23,7 @@ export function Home() {
             </h1>
             <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground"
               data-enter="3">
-              Practical tools for navigational warnings, port research, and tracking sea time and NRI days — built by a serving seafarer.
+              Practical tools for navigation, port research, sea-time tracking, and focused work — built by a serving seafarer.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3"
@@ -91,14 +92,14 @@ export function Home() {
             id="products-heading"
             className="mt-3 text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
           >
-            Warnings, port information, and sea-time tracking.
+            Tools for navigation, sea-time tracking, and focused work.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             Explore the live tools, see what each one does, and open the application directly.
           </p>
         </header>
 
-        <div className="grid gap-12 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
+        <div className="grid gap-12 md:grid-cols-2 xl:grid-cols-2 xl:gap-10">
           <article className="min-w-0">
             <p className="eyebrow">{warning.status}</p>
             <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground">
@@ -186,6 +187,37 @@ export function Home() {
               Offline guest mode stores voyage records on the device. The NRI predictor is a planning estimate, not a tax-status determination.
             </p>
           </article>
+
+          <article className="min-w-0">
+            <p className="eyebrow">{pomodoro.status}</p>
+            <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground">
+              {pomodoro.name}
+            </h3>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+              {pomodoro.summary}
+            </p>
+            <a
+              href={pomodoro.href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              Open Helm.Pomodoro
+              <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
+            </a>
+            <div className="mt-7 overflow-hidden rounded-xl border border-border bg-card">
+              <iframe
+                src={pomodoro.href}
+                title="Live Helm.Pomodoro focus timer preview"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="h-[22rem] w-full border-0 bg-background sm:h-[25rem]"
+              />
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              Optional focus soundscapes run locally in the browser.
+            </p>
+          </article>
         </div>
       </section>
 
@@ -201,7 +233,7 @@ export function Home() {
           </div>
           <div className="reading-measure">
             <p className="text-base leading-relaxed text-foreground">
-              Helmology develops tools for tasks that take time on board: checking navigational warnings across separate sources, finding port details before arrival, and keeping voyage and NRI day records organised.
+              Helmology develops tools for tasks that take time on board: checking navigational warnings, finding port details, keeping voyage records organised, and building focused work habits.
             </p>
             <a
               href="/about"
