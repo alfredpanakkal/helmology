@@ -25,7 +25,7 @@ function ProductVisual({ id, name, href }: { id: string; name: string; href: str
     );
   }
 
-  if (id !== "ports" && id !== "seatime") return null;
+  if (id !== "ports" && id !== "seatime" && id !== "pomodoro") return null;
 
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card">
@@ -50,10 +50,10 @@ export function Apps() {
             className="mt-4 text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
             data-enter="1"
           >
-            Maritime tools for navigation, port research, and sea-time tracking.
+            Tools for navigation, port research, sea-time tracking, and focused work.
           </h1>
           <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground" data-enter="2">
-            Helm.Warning maps all 21 NAVAREA regions; Helm.Ports makes the NGA World Port Index searchable; Helm.Seatime helps seafarers log voyages and track NRI days.
+            Helm.Warning maps all 21 NAVAREA regions; Helm.Ports makes the NGA World Port Index searchable; Helm.Seatime tracks voyages and NRI days; Helm.Pomodoro structures focused work sessions.
           </p>
         </header>
       </section>
@@ -73,8 +73,8 @@ export function Apps() {
             <p className="eyebrow">{apps.length} live tools</p>
           </div>
           <WordHighlight
-            text="Check navigational warnings, research port information, or keep voyage and NRI day records organised."
-            accent="keep voyage and NRI day records"
+            text="Check navigational warnings, research port information, track sea time, or structure focused work sessions."
+            accent="structure focused work sessions"
             className="mt-4 max-w-2xl text-[length:var(--type-lead)] leading-relaxed"
           />
         </header>
