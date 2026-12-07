@@ -74,6 +74,25 @@ export const apps: readonly HelmApp[] = [
     stack:
       "Local-first web application with on-device voyage records and optional account authentication.",
   },
+  {
+    id: "pomodoro",
+    name: "Helm.Pomodoro",
+    status: "Live",
+    href: "https://pomodoro.helmology.com/",
+    summary:
+      "A focused-work Pomodoro timer with task planning, configurable focus and break presets, session tracking, and optional browser-based soundscapes.",
+    metadataPrimary: "Focus timer",
+    problem:
+      "Long work sessions can become fragmented without a clear rhythm for focused work and breaks. A dedicated timer helps structure sessions and keep attention on the task at hand.",
+    features: [
+      "Start focused work sessions with 25/5, 50/10, 52/17, 45/15, or Study presets.",
+      "Switch between focus, short-break and long-break modes.",
+      "Track completed sessions, levels and daily streaks.",
+      "Use optional rain, forest, ocean and brown-noise soundscapes generated locally in the browser.",
+    ],
+    stack:
+      "Browser-based Pomodoro timer with locally generated focus soundscapes.",
+  },
 ];
 
 export const seriesProjects: readonly HelmSeriesProject[] = [
