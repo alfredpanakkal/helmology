@@ -55,7 +55,7 @@ export function Home() {
                   {apps.length}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Live maritime tools
+                  Live applications
                 </p>
               </div>
             </div>
@@ -201,7 +201,7 @@ export function Home() {
             <p className="eyebrow">Why Helmology exists</p>
             <div className="mt-3">
               <h2 data-moment="liquid-type" className="mo-lt__type">
-                Built around work, not marketing slogans.
+                Start with a task worth fixing.
               </h2>
             </div>
           </div>
