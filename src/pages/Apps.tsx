@@ -3,32 +3,29 @@ import { WordHighlight } from "@/components/WordHighlight";
 import { apps, seriesProjects } from "@/data/apps";
 import { ProductPreview } from "@/components/ProductPreview";
 
-function ProductVisual({ id, name, href }: { id: string; name: string; href: string }) {
-  if (id === "warning") {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={"Open " + name}
-        className="product-visual focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-      >
-        <img
-          src="https://navarea.helmology.com/og-preview.png"
-          alt="Preview of Helm.Warning’s NAVAREA navigational warnings map"
-          width="1200"
-          height="630"
-          loading="lazy"
-          decoding="async"
-          className="aspect-[16/9] object-cover"
-        />
-      </a>
-    );
+function ProductVisual({
+  id,
+  name,
+  href,
+  previewHref,
+}: {
+  id: string;
+  name: string;
+  href: string;
+  previewHref?: string;
+}) {
+  if (id !== "warning" && id !== "ports" && id !== "seatime" && id !== "pomodoro") {
+    return null;
   }
 
-  if (id !== "ports" && id !== "seatime" && id !== "pomodoro") return null;
-
-  return <ProductPreview name={name} href={href} title={`Live ${name} product interface preview`} />;
+  return (
+    <ProductPreview
+      name={name}
+      href={href}
+      previewHref={previewHref}
+      title={`Live ${name} product interface preview`}
+    />
+  );
 }
 
 export function Apps() {
@@ -101,7 +98,12 @@ export function Apps() {
               </div>
 
               <div className="min-w-0 self-start lg:col-start-2 lg:row-start-1 lg:row-span-2">
-                <ProductVisual id={app.id} name={app.name} href={app.href} />
+                <ProductVisual
+                  id={app.id}
+                  name={app.name}
+                  href={app.href}
+                  previewHref={app.previewHref}
+                />
               </div>
 
               <div className="min-w-0">
