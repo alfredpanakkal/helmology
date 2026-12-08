@@ -5,11 +5,18 @@ interface ProductPreviewProps {
   href: string;
   previewHref?: string;
   title: string;
+  loading?: "eager" | "lazy";
 }
 
-export function ProductPreview({ name, href, previewHref, title }: ProductPreviewProps) {
+export function ProductPreview({
+  name,
+  href,
+  previewHref,
+  title,
+  loading = "lazy",
+}: ProductPreviewProps) {
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card">
+    <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
       <div className="flex min-h-14 items-center justify-between gap-3 border-b border-border px-4 py-2">
         <p className="min-w-0 truncate text-sm font-medium text-foreground">
           {name} <span className="font-normal text-muted-foreground">· Live preview</span>
@@ -28,9 +35,9 @@ export function ProductPreview({ name, href, previewHref, title }: ProductPrevie
       <iframe
         src={previewHref ?? href}
         title={title}
-        loading="lazy"
+        loading={loading}
         referrerPolicy="strict-origin-when-cross-origin"
-        className="h-[22rem] w-full border-0 bg-background sm:h-[27rem]"
+        className="block h-[22rem] w-full min-w-0 border-0 bg-background sm:h-[27rem]"
       />
     </div>
   );
