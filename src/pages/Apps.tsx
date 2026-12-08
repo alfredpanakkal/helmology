@@ -38,10 +38,10 @@ export function Apps() {
             className="mt-4 text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
             data-enter="1"
           >
-            Tools for navigation, port research, sea-time tracking, and focused work.
+            Applications for navigational warnings, port research, voyage records and timed focus sessions.
           </h1>
           <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground" data-enter="2">
-            Helm.Warning maps all 21 NAVAREA regions; Helm.Ports makes the NGA World Port Index searchable; Helm.Seatime tracks voyages and NRI days; Helm.Pomodoro structures focused work sessions.
+            The catalogue below explains what each application currently does, where its information comes from and which limits matter when using it.
           </p>
         </header>
       </section>
@@ -61,8 +61,8 @@ export function Apps() {
             <p className="eyebrow">{apps.length} live tools</p>
           </div>
           <WordHighlight
-            text="Check navigational warnings, research port information, track sea time, or structure focused work sessions."
-            accent="structure focused work sessions"
+            text="Choose an application by the task you need to complete."
+            accent="task you need to complete"
             className="mt-4 max-w-2xl text-[length:var(--type-lead)] leading-relaxed"
           />
         </header>
@@ -108,7 +108,7 @@ export function Apps() {
 
               <div className="min-w-0">
                 <div className="border-t border-border pt-6">
-                  <h4 className="eyebrow">The problem it addresses</h4>
+                  <h4 className="eyebrow">Why it exists</h4>
                   <p className="mt-3 text-base leading-relaxed text-foreground">
                     {app.problem}
                   </p>
