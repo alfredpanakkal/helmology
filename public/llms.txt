@@ -7,7 +7,6 @@ Helmology builds maritime software for working seafarers. The public site lists 
 - https://helmology.com/ — Helmology homepage and product overview.
 - https://helmology.com/apps — directory of live Helm applications.
 - https://helmology.com/about — information about the developer and the project.
-- https://helmology.com/disclaimer — intended use and safety limitations. This page is marked noindex.
 
 ## Live applications
 
