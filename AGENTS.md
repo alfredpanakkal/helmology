@@ -35,6 +35,21 @@ Helmology is a small static directory for the Helm series of maritime-first appl
 - Keep route behavior consistent with `vercel.json` clean-URL settings.
 - Static assets and SEO files that must be copied into the production build belong in `public/`. This includes `favicon.svg` and `manifest.webmanifest`, which are referenced by the HTML entry points and served from the site root.
 
+## Editorial standards
+
+Follow `docs/writing-guidelines.md` whenever writing or editing public-facing copy.
+
+- Write for the actual reader and task. Prefer concrete product behavior over broad claims about usefulness, innovation or productivity.
+- Keep the voice direct, informed and human. Do not force informality, personal anecdotes, slang or contractions.
+- Give each application distinct copy based on its verified audience, data and capabilities. Avoid repeating the same positioning sentence across pages.
+- Preserve exact maritime, navigational, technical, tax and legal terminology where it improves accuracy. Editorial word lists are prompts for review, not automatic replacement rules.
+- Never invent usage figures, performance claims, source coverage, endorsements, personal experiences, customer stories or product capabilities.
+- Distinguish live functionality from planned work. Do not imply that a feature or integration exists unless the repository or live application confirms it.
+- Keep safety, legal, tax and privacy notices precise. Do not make them more casual or remove qualifications merely to improve tone.
+- Keep SEO titles, descriptions, social metadata and structured data consistent with the visible page and verified product behavior.
+- Avoid repetitive keyword placement, keyword stuffing and metadata that promises content the page does not provide.
+- Before finishing a copy change, read the page as a whole and check for repetition across the homepage, app catalogue, About page and shared information panel.
+
 ## Required verification
 
 Run these commands after a relevant code change:
