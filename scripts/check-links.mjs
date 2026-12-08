@@ -51,7 +51,7 @@ for (const file of sourceFiles) {
 }
 
 const catalogue = readFileSync("src/data/apps.ts", "utf8");
-for (const match of catalogue.matchAll(/href:\s*"([^"]+)"/g)) {
+for (const match of catalogue.matchAll(/\b(?:href|previewHref):\s*"([^"]+)"/g)) {
   try {
     if (new URL(match[1]).protocol !== "https:") {
       failures.push(`Application URL must use HTTPS: ${match[1]}`);

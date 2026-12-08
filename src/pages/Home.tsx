@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 import { apps, seriesProjects } from "@/data/apps";
+import { ProductPreview } from "@/components/ProductPreview";
 
 export function Home() {
   const warning = apps.find((app) => app.id === "warning");
@@ -60,24 +61,15 @@ export function Home() {
             </div>
           </div>
 
-          <a
-            href={warning.href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Open Helm.Warning NAVAREA map"
-            data-enter-media
-            className="product-visual focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-          >
-            <img
-              src="https://navarea.helmology.com/og-preview.png"
-              alt="Helm.Warning NAVAREA navigational warnings map"
-              width="1200"
-              height="630"
-              fetchPriority="high"
-              decoding="async"
-              className="aspect-[16/9] object-cover"
+          <div data-enter-media>
+            <ProductPreview
+              name={warning.name}
+              href={warning.href}
+              previewHref={warning.previewHref}
+              title="Live Helm.Warning NAVAREA map preview"
+              loading="eager"
             />
-          </a>
+          </div>
         </div>
       </section>
 
@@ -146,14 +138,8 @@ export function Home() {
               Open Helm.Ports
               <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
             </a>
-            <div className="mt-7 overflow-hidden rounded-xl border border-border bg-card">
-              <iframe
-                src={ports.href}
-                title="Live Helm.Ports world port directory preview"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="h-[22rem] w-full border-0 bg-background sm:h-[25rem]"
-              />
+            <div className="mt-7">
+              <ProductPreview name={ports.name} href={ports.href} title="Live Helm.Ports world port directory preview" />
             </div>
           </article>
 
@@ -174,14 +160,8 @@ export function Home() {
               Open Helm.Seatime
               <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
             </a>
-            <div className="mt-7 overflow-hidden rounded-xl border border-border bg-card">
-              <iframe
-                src={seatime.href}
-                title="Live Helm.Seatime sea-time and NRI tracker preview"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="h-[22rem] w-full border-0 bg-background sm:h-[25rem]"
-              />
+            <div className="mt-7">
+              <ProductPreview name={seatime.name} href={seatime.href} title="Live Helm.Seatime sea-time and NRI tracker preview" />
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Offline guest mode stores voyage records on the device. The NRI predictor is a planning estimate, not a tax-status determination.
@@ -205,14 +185,8 @@ export function Home() {
               Open Helm.Pomodoro
               <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
             </a>
-            <div className="mt-7 overflow-hidden rounded-xl border border-border bg-card">
-              <iframe
-                src={pomodoro.href}
-                title="Live Helm.Pomodoro focus timer preview"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                className="h-[22rem] w-full border-0 bg-background sm:h-[25rem]"
-              />
+            <div className="mt-7">
+              <ProductPreview name={pomodoro.name} href={pomodoro.href} title="Live Helm.Pomodoro focus timer preview" />
             </div>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Optional focus soundscapes run locally in the browser.

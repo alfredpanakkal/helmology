@@ -3,6 +3,7 @@ export interface HelmApp {
   name: string;
   status: "Live";
   href: string;
+  previewHref?: string;
   summary: string;
   metadataPrimary: string;
   problem: string;
@@ -22,6 +23,7 @@ export const apps: readonly HelmApp[] = [
     name: "Helm.Warning",
     status: "Live",
     href: "https://navarea.helmology.com/",
+    previewHref: "https://navarea.helmology.com/?embed=map",
     summary:
       "Live NAVAREA navigational warnings on an interactive world map. All 21 NAVAREA regions, ingested daily from official hydrographic sources.",
     metadataPrimary: "21 regions",
