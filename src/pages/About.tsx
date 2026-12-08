@@ -46,7 +46,7 @@ export function About() {
             I’m Alfred Panakkal Jose. I work as a Third Officer on ocean-going tankers and build web applications.
           </p>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-            Helmology is where I publish those projects. Some address tasks connected with maritime work; others are tools I use away from the ship.
+            Helmology is where I publish those projects. Some address maritime tasks; others deal with work outside ship operations.
           </p>
         </div>
       </section>
@@ -62,13 +62,13 @@ export function About() {
               id="origins-heading"
               className="mt-3 max-w-[11ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
             >
-              Different tools for different tasks.
+              Each project has a different job.
             </h2>
           </div>
 
           <div className="reading-measure space-y-6">
             <WordHighlight
-              text="The projects do different jobs. Helm.Warning puts NAVAREA warnings on a map. Helm.Ports makes the NGA World Port Index searchable. Helm.Seatime keeps voyage records and day-count planning together, while Helm.Pomodoro provides a timer for focused work sessions."
+              text="Helm.Warning puts NAVAREA warnings on a map, while Helm.Ports makes the NGA World Port Index searchable. Helm.Seatime keeps voyage records and day-count planning together; Helm.Pomodoro is a timer for focused work sessions."
               accent="different jobs"
               className="text-[length:var(--type-lead)] leading-relaxed"
             />
