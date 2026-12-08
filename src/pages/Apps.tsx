@@ -58,7 +58,7 @@ export function Apps() {
             >
               Live applications
             </h2>
-            <p className="eyebrow">{apps.length} live tools</p>
+            <p className="eyebrow">{apps.length} live applications</p>
           </div>
           <WordHighlight
             text="Choose an application by the task you need to complete."
