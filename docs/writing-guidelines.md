@@ -100,7 +100,7 @@ Before approving copy, check:
 
 ## 8. Anti-slop reference
 
-The project uses the principles in [anti-ai-slop-writing](https://github.com/jalaalrd/anti-ai-slop-writing) as an editorial aid: concrete language, varied structure, accurate claims and a voice suited to the author and audience.
+The project uses the principles in [anti-ai-slop-writing skill](https://github.com/jalaalrd/anti-ai-slop-writing/blob/main/skills/anti-ai-slop-writing/SKILL.md) and its [banned-word reference](https://github.com/jalaalrd/anti-ai-slop-writing/blob/main/skills/anti-ai-slop-writing/references/banned-words.md) as an editorial aid: concrete language, varied structure, accurate claims and a voice suited to the author and audience.
 
 Do not apply its banned-word list mechanically. Words such as "navigation", "critical", "comprehensive" in a technical context, or "landscape" in a literal geographic context may be correct. Replace a word only when it is vague, inflated or inaccurate in context.
 
