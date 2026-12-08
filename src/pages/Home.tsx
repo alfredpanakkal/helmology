@@ -61,24 +61,14 @@ export function Home() {
             </div>
           </div>
 
-          <a
-            href={warning.href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Open Helm.Warning NAVAREA map"
-            data-enter-media
-            className="product-visual focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-          >
-            <img
-              src="https://navarea.helmology.com/og-preview.png"
-              alt="Helm.Warning NAVAREA navigational warnings map"
-              width="1200"
-              height="630"
-              fetchPriority="high"
-              decoding="async"
-              className="aspect-[16/9] object-cover"
+          <div data-enter-media>
+            <ProductPreview
+              name={warning.name}
+              href={warning.href}
+              previewHref={warning.previewHref}
+              title="Live Helm.Warning NAVAREA map preview"
             />
-          </a>
+          </div>
         </div>
       </section>
 
