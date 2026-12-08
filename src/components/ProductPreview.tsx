@@ -3,10 +3,11 @@ import { Maximize2 } from "lucide-react";
 interface ProductPreviewProps {
   name: string;
   href: string;
+  previewHref?: string;
   title: string;
 }
 
-export function ProductPreview({ name, href, title }: ProductPreviewProps) {
+export function ProductPreview({ name, href, previewHref, title }: ProductPreviewProps) {
   return (
     <div className="overflow-hidden rounded-xl border border-border bg-card">
       <div className="flex min-h-14 items-center justify-between gap-3 border-b border-border px-4 py-2">
@@ -25,7 +26,7 @@ export function ProductPreview({ name, href, title }: ProductPreviewProps) {
         </a>
       </div>
       <iframe
-        src={href}
+        src={previewHref ?? href}
         title={title}
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
