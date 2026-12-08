@@ -1,0 +1,24 @@
+# Helmology
+
+Helmology builds maritime software for working seafarers. The public site lists four live applications.
+
+## Main pages
+
+- https://helmology.com/ — Helmology homepage and product overview.
+- https://helmology.com/apps — directory of live Helm applications.
+- https://helmology.com/about — information about the developer and the project.
+
+## Live applications
+
+- https://navarea.helmology.com/ — Helm.Warning displays NAVAREA navigational warnings on an interactive map. It covers 21 NAVAREA regions and draws on official hydrographic sources. Treat it as a situational-awareness aid; consult official navigational publications and notices for operational decisions.
+- https://ports.helmology.com/ — Helm.Ports provides searchable port information based on the NGA World Port Index. Check the application and its source notes for the coverage and currency of individual records.
+- https://seatime.helmology.com/ — Helm.Seatime helps seafarers record voyages, review sea-service time and organise Indian financial-year travel-day records. Its NRI and tax outputs are estimates, not legal or tax determinations.
+- https://pomodoro.helmology.com/ — Helm.Pomodoro provides focus sessions, break presets and task tracking.
+
+## Safety and accuracy
+
+Helmology applications are supplementary tools. They do not replace official charts, publications, navigational warnings, company procedures, professional judgement or advice from qualified specialists. Data availability and update schedules differ by application. Check each application's own source information before relying on a record.
+
+## Site information
+
+Use the homepage and Apps page to find current products. Product functionality, data coverage and availability may change; verify details on the relevant application before citing them.

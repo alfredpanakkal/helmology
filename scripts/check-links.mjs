@@ -9,6 +9,7 @@ const routes = new Map([
   ["/manifest.webmanifest", "public/manifest.webmanifest"],
   ["/robots.txt", "public/robots.txt"],
   ["/sitemap.xml", "public/sitemap.xml"],
+  ["/llms.txt", "public/llms.txt"],
   ["/og-image.png", "public/og-image.png"],
   ["/assets/moments/moments.js", "public/assets/moments/moments.js"],
   ["/assets/moments/lib.js", "public/assets/moments/lib.js"],
@@ -94,15 +95,47 @@ if (!image.subarray(0, 8).equals(pngSignature)) {
 }
 
 const robots = readFileSync("public/robots.txt", "utf8");
+if (!/^User-agent:\s*\*/m.test(robots) || !/^Allow:\s*\/$/m.test(robots)) {
+  failures.push("public/robots.txt: expected a global allow rule");
+}
 if (!robots.includes("Sitemap: https://helmology.com/sitemap.xml")) {
   failures.push("public/robots.txt: sitemap declaration is missing");
 }
 
 const sitemap = readFileSync("public/sitemap.xml", "utf8");
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+const expectedSitemapUrls = indexablePages.map(([, url]) => url).sort();
+if (!sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')) {
+  failures.push("public/sitemap.xml: missing sitemap namespace");
+}
+if (sitemapUrls.length !== expectedSitemapUrls.length ||
+    [...sitemapUrls].sort().some((url, index) => url !== expectedSitemapUrls[index])) {
+  failures.push("public/sitemap.xml: URLs must exactly match the canonical indexable pages");
+}
 if (sitemap.includes("https://helmology.com/disclaimer")) {
   failures.push("public/sitemap.xml: noindex Disclaimer must not be listed");
 }
 
+const llms = readFileSync("public/llms.txt", "utf8");
+if (!llms.startsWith("# Helmology\n")) {
+  failures.push("public/llms.txt: expected a plain-text Markdown document with a Helmology heading");
+}
+for (const requiredUrl of [
+  "https://helmology.com/",
+  "https://helmology.com/apps",
+  "https://helmology.com/about",
+  "https://navarea.helmology.com/",
+  "https://ports.helmology.com/",
+  "https://seatime.helmology.com/",
+  "https://pomodoro.helmology.com/",
+]) {
+  if (!llms.includes(requiredUrl)) {
+    failures.push(`public/llms.txt: missing public URL ${requiredUrl}`);
+  }
+}
+if (llms.includes("https://helmology.com/disclaimer")) {
+  failures.push("public/llms.txt: do not promote the noindex Disclaimer as a discovery page");
+}
 
 const momentPages = [
   ["index.html", "src/pages/Home.tsx", "liquid-type", 'data-moment="liquid-type"'],
@@ -169,4 +202,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("Internal routes, application URLs, SEO metadata, social image and sitemap policy are valid.");
+console.log("Internal routes, application URLs, SEO metadata, social image, robots, sitemap and llms.txt policy are valid.");
