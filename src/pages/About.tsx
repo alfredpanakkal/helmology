@@ -34,7 +34,7 @@ export function About() {
             className="mt-4 max-w-[16ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
             data-enter="1"
           >
-            Maritime software, informed by life on board.
+            I work at sea and build software for problems worth solving.
           </h1>
         </header>
 
@@ -43,12 +43,10 @@ export function About() {
             className="text-[length:var(--type-lead)] leading-relaxed text-foreground"
             data-enter="2"
           >
-            I’m Alfred Panakkal Jose, a full-stack developer and serving Third
-            Officer on ocean-going tankers.
+            I’m Alfred Panakkal Jose. I work as a Third Officer on ocean-going tankers and build web applications.
           </p>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-            Helmology is where I turn practical problems from my work at sea
-            into focused tools for other seafarers.
+            Helmology is where I publish those projects. Some address tasks connected with maritime work; others are tools I use away from the ship.
           </p>
         </div>
       </section>
@@ -59,26 +57,23 @@ export function About() {
       >
         <div className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           <div>
-            <p className="eyebrow">The thinking behind the tools</p>
+            <p className="eyebrow">Why these projects exist</p>
             <h2
               id="origins-heading"
               className="mt-3 max-w-[11ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
             >
-              Start with a real task at sea.
+              Different tools for different tasks.
             </h2>
           </div>
 
           <div className="reading-measure space-y-6">
             <WordHighlight
-              text="Each application starts with a practical need from life at sea and becomes a tool that a watchkeeper can use directly."
+              text="The projects do different jobs. Helm.Warning puts NAVAREA warnings on a map. Helm.Ports makes the NGA World Port Index searchable. Helm.Seatime keeps voyage records and day-count planning together, while Helm.Pomodoro provides a timer for focused work sessions."
               accent="practical need"
               className="text-[length:var(--type-lead)] leading-relaxed"
             />
             <p className="text-base leading-relaxed text-foreground">
-              Helm.Warning began with the work of checking navigational
-              warnings across separate national sources. Helm.Ports began with
-              the need to make the NGA World Port Index easier to search,
-              filter and connect with useful port context.
+              I build and maintain the applications independently, with each project shaped by the task it is meant to handle.
             </p>
           </div>
         </div>
