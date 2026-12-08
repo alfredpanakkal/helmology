@@ -30,7 +30,7 @@ export const apps: readonly HelmApp[] = [
     problem:
       "A watchkeeper checking NAVAREA warnings may need to move between regional coordinator websites and compare bulletins published in different formats. Helm.Warning puts the warnings collected by its source pipeline on one map for review.",
     features: [
-      "Displays in-force NAVAREA warnings on an interactive world map. Automated ingestion runs on the schedule configured for each source.",
+      "Displays in-force NAVAREA warnings on an interactive world map. Automated ingestion collects bulletins from the configured sources.",
       "Includes all 21 NAVAREA regions and AUSCOAST coastal warnings in its source registry.",
       "Keeps records of warning status changes, including cancellation, expiry and supersession.",
       "Flags warnings with ambiguous coordinates for human review rather than plotting an uncertain position.",
@@ -71,7 +71,7 @@ export const apps: readonly HelmApp[] = [
       "Add voyage dates and review recorded sea time, latest departures and days outside India by financial year.",
       "Review day-count progress against the available NRI planning targets and financial-year summaries.",
       "Enter a planned sign-on date and contract duration to estimate when a selected day-count target may be reached.",
-      "Use guest mode to keep records on the device, or sign in to access the available account features.",
+      "Use guest mode to store records on the device, or sign in to access supported manual backup and restore features.",
     ],
     stack:
       "Local-first web application with on-device voyage records and optional account authentication.",
@@ -85,7 +85,7 @@ export const apps: readonly HelmApp[] = [
       "Set a focus interval, choose a break schedule and track completed sessions. Optional soundscapes play in the browser.",
     metadataPrimary: "Focus timer",
     problem:
-      "If you want to work in timed intervals, Helm.Pomodoro keeps the current focus or break session visible and lets you choose a preset before starting.",
+      "When a task needs uninterrupted attention, a visible timer gives the session a defined start and end, with breaks scheduled between rounds.",
     features: [
       "Choose from 25/5, 50/10, 52/17, 45/15 or Study presets.",
       "Switch between focus, short-break and long-break sessions.",
