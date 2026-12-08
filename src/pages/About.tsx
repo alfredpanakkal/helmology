@@ -46,7 +46,7 @@ export function About() {
             I’m Alfred Panakkal Jose. I work as a Third Officer on ocean-going tankers and build web applications.
           </p>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
-            Helmology is where I publish those projects. Some address maritime tasks; others deal with work outside ship operations.
+            Helmology is where I publish those projects. Some address maritime tasks; others are for work beyond the ship.
           </p>
         </div>
       </section>
