@@ -69,7 +69,7 @@ export function About() {
           <div className="reading-measure space-y-6">
             <WordHighlight
               text="The projects do different jobs. Helm.Warning puts NAVAREA warnings on a map. Helm.Ports makes the NGA World Port Index searchable. Helm.Seatime keeps voyage records and day-count planning together, while Helm.Pomodoro provides a timer for focused work sessions."
-              accent="practical need"
+              accent="different jobs"
               className="text-[length:var(--type-lead)] leading-relaxed"
             />
             <p className="text-base leading-relaxed text-foreground">
