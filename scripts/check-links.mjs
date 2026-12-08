@@ -36,8 +36,8 @@ const failures = [];
 
 for (const file of sourceFiles) {
   const source = readFileSync(file, "utf8");
-  for (const match of source.matchAll(/href=["'](\\/(?!\\/)[^"']*)["']/g)) {
-    const href = match[1].split(/[?#]/, 1)[0].replace(/\\/$/, "") || "/";
+  for (const match of source.matchAll(/href=["'](\/(?!\/)[^"']*)["']/g)) {
+    const href = match[1].split(/[?#]/, 1)[0].replace(/\/$/, "") || "/";
     const target = routes.get(href);
     if (!target) {
       failures.push(`${file}: unmapped internal link ${match[1]}`);
@@ -52,7 +52,7 @@ for (const file of sourceFiles) {
 }
 
 const catalogue = readFileSync("src/data/apps.ts", "utf8");
-for (const match of catalogue.matchAll(/\\b(?:href|previewHref):\\s*"([^"]+)"/g)) {
+for (const match of catalogue.matchAll(/\b(?:href|previewHref):\s*"([^"]+)"/g)) {
   try {
     if (new URL(match[1]).protocol !== "https:") {
       failures.push(`Application URL must use HTTPS: ${match[1]}`);
@@ -95,7 +95,7 @@ if (!image.subarray(0, 8).equals(pngSignature)) {
 }
 
 const robots = readFileSync("public/robots.txt", "utf8");
-if (!/^User-agent:\\s*\\*/m.test(robots) || !/^Allow:\\s*\\/$/m.test(robots)) {
+if (!/^User-agent:\s*\*/m.test(robots) || !/^Allow:\s*\/$/m.test(robots)) {
   failures.push("public/robots.txt: expected a global allow rule");
 }
 if (!robots.includes("Sitemap: https://helmology.com/sitemap.xml")) {
@@ -103,7 +103,7 @@ if (!robots.includes("Sitemap: https://helmology.com/sitemap.xml")) {
 }
 
 const sitemap = readFileSync("public/sitemap.xml", "utf8");
-const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\\/loc>/g)].map((match) => match[1]);
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 const expectedSitemapUrls = indexablePages.map(([, url]) => url).sort();
 if (!sitemap.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')) {
   failures.push("public/sitemap.xml: missing sitemap namespace");
@@ -117,7 +117,7 @@ if (sitemap.includes("https://helmology.com/disclaimer")) {
 }
 
 const llms = readFileSync("public/llms.txt", "utf8");
-if (!llms.startsWith("# Helmology\\n")) {
+if (!llms.startsWith("# Helmology\n")) {
   failures.push("public/llms.txt: expected a plain-text Markdown document with a Helmology heading");
 }
 for (const requiredUrl of [
@@ -147,7 +147,7 @@ const momentPages = [
 for (const [htmlFile, sourceFile, moment, marker] of momentPages) {
   const html = readFileSync(htmlFile, "utf8");
   const source = readFileSync(sourceFile, "utf8");
-  if (!/<html\\b[^>]*\\bdata-type="software"/.test(html)) {
+  if (!/<html\b[^>]*\bdata-type="software"/.test(html)) {
     failures.push(`${htmlFile}: missing Taste Skill data-type metadata`);
   }
   if (!html.includes('<meta name="page-type" content="software" />')) {
@@ -198,9 +198,8 @@ if (!appShell.includes('loader.src = "/assets/moments/moments.js"')) {
 }
 
 if (failures.length) {
-  console.error(failures.join("\\n"));
+  console.error(failures.join("\n"));
   process.exit(1);
 }
 
 console.log("Internal routes, application URLs, SEO metadata, social image, robots, sitemap and llms.txt policy are valid.");
-}
