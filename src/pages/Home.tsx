@@ -24,7 +24,7 @@ export function Home() {
             </h1>
             <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground"
               data-enter="3">
-              Practical tools for navigation, port research, sea-time tracking, and focused work — built by a serving seafarer.
+              Tools for navigational warnings, port information and voyage records, alongside a few useful tools for work beyond the bridge.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3"
@@ -84,10 +84,10 @@ export function Home() {
             id="products-heading"
             className="mt-3 text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
           >
-            Tools for navigation, sea-time tracking, and focused work.
+            Tools for navigational warnings, port information and voyage records.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Explore the live tools, see what each one does, and open the application directly.
+            Choose an application to see what it does, what information it provides and where to use it.
           </p>
         </header>
 
@@ -201,13 +201,13 @@ export function Home() {
             <p className="eyebrow">Why Helmology exists</p>
             <div className="mt-3">
               <h2 data-moment="liquid-type" className="mo-lt__type">
-                Software shaped by watchkeeping.
+                Built around work, not marketing slogans.
               </h2>
             </div>
           </div>
           <div className="reading-measure">
             <p className="text-base leading-relaxed text-foreground">
-              Helmology develops tools for tasks that take time on board: checking navigational warnings, finding port details, keeping voyage records organised, and building focused work habits.
+              Helmology started with a simple idea: when a task at sea can be made easier with a useful piece of software, build it and make it available to others.
             </p>
             <a
               href="/about"
@@ -225,7 +225,7 @@ export function Home() {
           <div>
             <p className="eyebrow">In development</p>
             <h2 className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">
-              More tools for the Helm series.
+              Other projects in the works.
             </h2>
           </div>
           <ul className="divide-y divide-border border-y border-border">
