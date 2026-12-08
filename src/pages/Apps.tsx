@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { WordHighlight } from "@/components/WordHighlight";
 import { apps, seriesProjects } from "@/data/apps";
+import { ProductPreview } from "@/components/ProductPreview";
 
 function ProductVisual({ id, name, href }: { id: string; name: string; href: string }) {
   if (id === "warning") {
@@ -27,17 +28,7 @@ function ProductVisual({ id, name, href }: { id: string; name: string; href: str
 
   if (id !== "ports" && id !== "seatime" && id !== "pomodoro") return null;
 
-  return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card">
-      <iframe
-        src={href}
-        title={`Live ${name} product interface preview`}
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-        className="h-[22rem] w-full border-0 bg-background sm:h-[27rem]"
-      />
-    </div>
-  );
+  return <ProductPreview name={name} href={href} title={`Live ${name} product interface preview`} />;
 }
 
 export function Apps() {
