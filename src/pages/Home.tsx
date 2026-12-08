@@ -67,6 +67,7 @@ export function Home() {
               href={warning.href}
               previewHref={warning.previewHref}
               title="Live Helm.Warning NAVAREA map preview"
+              loading="eager"
             />
           </div>
         </div>
