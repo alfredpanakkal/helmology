@@ -82,10 +82,10 @@ export function InfoSheet({
 
           <Section title="About">
             <p className="text-base leading-relaxed text-muted-foreground">
-              Helmology develops the Helm series of maritime tools.
-              Helm.Warning plots live NAVAREA navigational warnings from all
-              21 regions. Helm.Ports is a free, searchable world port directory
-              based on the NGA World Port Index.
+              Helmology is a collection of independent software projects. Helm.Warning
+              maps NAVAREA warnings, Helm.Ports makes the NGA World Port Index
+              searchable, Helm.Seatime tracks voyage records and day counts,
+              and Helm.Pomodoro provides a focus timer.
             </p>
           </Section>
 

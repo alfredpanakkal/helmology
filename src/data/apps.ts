@@ -25,15 +25,15 @@ export const apps: readonly HelmApp[] = [
     href: "https://navarea.helmology.com/",
     previewHref: "https://navarea.helmology.com/?embed=map",
     summary:
-      "Live NAVAREA navigational warnings on an interactive world map. All 21 NAVAREA regions, ingested daily from official hydrographic sources.",
+      "View NAVAREA navigational warnings on a world map. Helm.Warning brings together warnings from all 21 NAVAREA regions using its configured hydrographic sources.",
     metadataPrimary: "21 regions",
     problem:
-      "NAVAREA navigational warnings are published by 21 separate regional coordinators, each on its own national website, in different formats and update cycles. Getting the full picture means visiting dozens of sources.",
+      "A watchkeeper checking NAVAREA warnings may need to move between regional coordinator websites and compare bulletins published in different formats. Helm.Warning puts the warnings collected by its source pipeline on one map for review.",
     features: [
-      "Plots in-force NAVAREA warnings on an interactive world map, updated daily by automated ingestion pipelines.",
-      "Covers all 21 NAVAREA regions plus AUSCOAST coastal warnings, with a per-region source registry.",
-      "Preserves full warning lifecycle: active, cancelled, expired and superseded warnings keep their audit trail.",
-      "Never guesses ambiguous coordinates — they are flagged for human review instead of being plotted.",
+      "Displays in-force NAVAREA warnings on an interactive world map. Automated ingestion collects bulletins from the configured sources.",
+      "Includes all 21 NAVAREA regions and AUSCOAST coastal warnings in its source registry.",
+      "Keeps records of warning status changes, including cancellation, expiry and supersession.",
+      "Flags warnings with ambiguous coordinates for human review rather than plotting an uncertain position.",
     ],
     stack:
       "Vanilla JS public portal, React admin console, Supabase (PostGIS), Python ingestion pipelines on GitHub Actions, deployed on Vercel.",
@@ -44,15 +44,15 @@ export const apps: readonly HelmApp[] = [
     status: "Live",
     href: "https://ports.helmology.com/",
     summary:
-      "A free world port directory built on the NGA Publication 150 World Port Index. Search, filter and explore ports with tide, weather and sun-moon data.",
+      "Search a digital directory based on the NGA Publication 150 World Port Index. Filter ports by name, country, size and facilities, then inspect available port, tide, weather and sun-moon information.",
     metadataPrimary: "NGA Pub 150",
     problem:
-      "The NGA World Port Index is a dense publication that is hard to search, filter or connect to live context like tides and weather.",
+      "Finding a port in the NGA World Port Index can mean working through a large reference publication. Helm.Ports puts the index into a searchable directory and presents available port details alongside related context.",
     features: [
-      "Free port directory and interactive map built on NGA Publication 150 data.",
-      "Search and filter by name, country, size and facilities, with alternate port names matched.",
-      "Port detail sheets include weather, tides, and sun-moon data for passage planning.",
-      "Shows the full original NGA record for every port — nothing is hidden behind the UI.",
+      "Search and browse port records from NGA Publication 150 in a directory with an interactive map.",
+      "Search by port name, country, size or facilities, including supported alternate names.",
+      "Port detail sheets show available weather, tide and sun-moon information for reference during voyage planning.",
+      "Provides access to the original NGA record alongside the directory's searchable fields.",
     ],
     stack:
       "React 19, Vite, MapLibre GL, Express/Vercel serverless functions. Data from NGA Publication 150.",
@@ -63,15 +63,15 @@ export const apps: readonly HelmApp[] = [
     status: "Live",
     href: "https://seatime.helmology.com/",
     summary:
-      "A sea-time and NRI day tracker for seafarers. Log voyages, follow days outside India across financial years, and estimate when a planned contract may meet a selected NRI day target.",
+      "Keep voyage records and review days outside India by Indian financial year. Helm.Seatime also estimates how a planned contract may affect progress towards a selected NRI day target.",
     metadataPrimary: "Voyage & NRI tracker",
     problem:
-      "Seafarers need a reliable way to keep voyage dates together and understand how days outside India accumulate across financial years, especially when planning contracts around an NRI day target.",
+      "Voyage dates and time outside India can span several Indian financial years. Helm.Seatime keeps those records together and lets users compare their day counts with a selected planning target.",
     features: [
-      "Record voyages and track sea days, latest departures and days outside India by financial year.",
-      "Compare progress against selectable NRI day targets and view a financial-year overview.",
-      "Estimate a target milestone from planned sign-on dates and contract durations.",
-      "Start in offline guest mode with local device storage, or sign in to use the online account flow.",
+      "Add voyage dates and review recorded sea time, latest departures and days outside India by financial year.",
+      "Review day-count progress against the available NRI planning targets and financial-year summaries.",
+      "Enter a planned sign-on date and contract duration to estimate when a selected day-count target may be reached.",
+      "Use guest mode to store records on the device, or sign in to access supported manual backup and restore features.",
     ],
     stack:
       "Local-first web application with on-device voyage records and optional account authentication.",
@@ -82,15 +82,15 @@ export const apps: readonly HelmApp[] = [
     status: "Live",
     href: "https://pomodoro.helmology.com/",
     summary:
-      "A focused-work Pomodoro timer with task planning, configurable focus and break presets, session tracking, and optional browser-based soundscapes.",
+      "Set a focus interval, choose a break schedule and track completed sessions. Optional soundscapes play in the browser.",
     metadataPrimary: "Focus timer",
     problem:
-      "Long work sessions can become fragmented without a clear rhythm for focused work and breaks. A dedicated timer helps structure sessions and keep attention on the task at hand.",
+      "When a task needs uninterrupted attention, a visible timer gives the session a defined start and end, with breaks scheduled between rounds.",
     features: [
-      "Start focused work sessions with 25/5, 50/10, 52/17, 45/15, or Study presets.",
-      "Switch between focus, short-break and long-break modes.",
-      "Track completed sessions, levels and daily streaks.",
-      "Use optional rain, forest, ocean and brown-noise soundscapes generated locally in the browser.",
+      "Choose from 25/5, 50/10, 52/17, 45/15 or Study presets.",
+      "Switch between focus, short-break and long-break sessions.",
+      "Review completed sessions, levels and daily streaks.",
+      "Play optional rain, forest, ocean or brown-noise soundscapes generated in the browser.",
     ],
     stack:
       "Browser-based Pomodoro timer with locally generated focus soundscapes.",
