@@ -14,7 +14,7 @@ function ProductVisual({
   href: string;
   previewHref?: string;
 }) {
-  if (id !== "warning" && id !== "ports" && id !== "seatime" && id !== "pomodoro") {
+  if (id !== "warning" && id !== "ports" && id !== "almanac" && id !== "seatime" && id !== "pomodoro") {
     return null;
   }
 
