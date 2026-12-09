@@ -58,6 +58,26 @@ export const apps: readonly HelmApp[] = [
       "React 19, Vite, MapLibre GL, Express/Vercel serverless functions. Data from NGA Publication 150.",
   },
   {
+    id: "almanac",
+    name: "Helm.Almanac",
+    status: "Live",
+    href: "https://almanac.helmology.com/",
+    summary:
+      "Browser-based nautical almanac and celestial-navigation tools for working with astronomical data, planning observations and checking compass error.",
+    metadataPrimary: "Celestial navigation",
+    problem:
+      "Celestial navigation work can involve moving between almanac data, sky references and separate calculation tools. Helm.Almanac brings these reference and calculation workflows together in one browser-based application.",
+    features: [
+      "Look up astronomical information used in celestial navigation.",
+      "Use celestial-navigation calculators for observation and sight-work calculations.",
+      "Explore a star chart to support navigational star identification and selection.",
+      "Calculate compass error using variation and deviation.",
+      "Use the browser-based tools without creating an account; calculations run locally.",
+    ],
+    stack:
+      "React 19, TypeScript and Vite, with astronomy-engine for astronomical calculations and browser-based local storage and service-worker caching.",
+  },
+  {
     id: "seatime",
     name: "Helm.Seatime",
     status: "Live",
@@ -98,7 +118,6 @@ export const apps: readonly HelmApp[] = [
 ];
 
 export const seriesProjects: readonly HelmSeriesProject[] = [
-  { id: "almanac", name: "Helm.Almanac", status: "Coming soon" },
   { id: "distance", name: "Helm.Distance", status: "Coming soon" },
   { id: "productivity", name: "Helm.Productivity", status: "Coming soon" },
   { id: "bond", name: "Helm.Bond", status: "Coming soon" },
