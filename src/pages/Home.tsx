@@ -6,10 +6,11 @@ import { ProductPreview } from "@/components/ProductPreview";
 export function Home() {
   const warning = apps.find((app) => app.id === "warning");
   const ports = apps.find((app) => app.id === "ports");
+  const almanac = apps.find((app) => app.id === "almanac");
   const seatime = apps.find((app) => app.id === "seatime");
   const pomodoro = apps.find((app) => app.id === "pomodoro");
 
-  if (!warning || !ports || !seatime || !pomodoro) return null;
+  if (!warning || !ports || !almanac || !seatime || !pomodoro) return null;
 
   return (
     <>
@@ -24,7 +25,7 @@ export function Home() {
             </h1>
             <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground"
               data-enter="3">
-              Tools for navigational warnings, port information and voyage records, alongside a few useful tools for work beyond the bridge.
+              Tools for navigational warnings, port information, celestial navigation and voyage records, alongside a few useful tools for work beyond the bridge.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3"
@@ -84,7 +85,7 @@ export function Home() {
             id="products-heading"
             className="mt-3 text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground"
           >
-            Tools for navigational warnings, port information and voyage records.
+            Tools for navigational warnings, port information, celestial navigation and voyage records.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             Choose an application to see what it does, what information it provides and where to use it.
@@ -143,6 +144,34 @@ export function Home() {
             </div>
           </article>
 
+          <article className="min-w-0">
+            <p className="eyebrow">{almanac.status}</p>
+            <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground">
+              {almanac.name}
+            </h3>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-muted-foreground">
+              {almanac.summary}
+            </p>
+            <a
+              href={almanac.href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+              Open Helm.Almanac
+              <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
+            </a>
+            <ul className="mt-7 space-y-3 border-t border-border pt-5">
+              {almanac.features.slice(0, 3).map((feature) => (
+                <li
+                  key={feature}
+                  className="text-base leading-relaxed text-muted-foreground"
+                >
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </article>
           <article className="min-w-0">
             <p className="eyebrow">{seatime.status}</p>
             <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground">
