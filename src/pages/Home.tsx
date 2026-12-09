@@ -145,7 +145,7 @@ export function Home() {
           </article>
 
           <article className="min-w-0">
-            <p className="eyebrow">{almanac.status}</p>
+            <p className="eyebrow">{almanac.status} · {almanac.metadataPrimary}</p>
             <h3 className="mt-3 text-2xl font-medium tracking-tight text-foreground">
               {almanac.name}
             </h3>
@@ -162,7 +162,7 @@ export function Home() {
               <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" />
             </a>
             <ul className="mt-7 space-y-3 border-t border-border pt-5">
-              {almanac.features.slice(0, 3).map((feature) => (
+              {almanac.features.slice(0, 4).map((feature) => (
                 <li
                   key={feature}
                   className="text-base leading-relaxed text-muted-foreground"
@@ -171,6 +171,13 @@ export function Home() {
                 </li>
               ))}
             </ul>
+            <div className="mt-7">
+              <ProductPreview
+                name={almanac.name}
+                href={almanac.href}
+                title="Live Helm.Almanac nautical almanac and celestial navigation preview"
+              />
+            </div>
           </article>
           <article className="min-w-0">
             <p className="eyebrow">{seatime.status}</p>
