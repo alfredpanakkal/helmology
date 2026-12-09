@@ -13,10 +13,13 @@ Helmology is the public directory for the Helm series: maritime-first software b
 | --- | --- | --- |
 | Helm.Warning | Interactive map of NAVAREA navigational warnings | https://navarea.helmology.com/ |
 | Helm.Ports | Searchable world port directory based on NGA Publication 150 | https://ports.helmology.com/ |
+| Helm.Almanac | Browser-based nautical almanac, celestial-navigation and compass-error tools | https://almanac.helmology.com/ |
+| Helm.Seatime | Voyage records and Indian financial-year day-count planning | https://seatime.helmology.com/ |
+| Helm.Pomodoro | Browser-based focus timer and session tracker | https://pomodoro.helmology.com/ |
 
 ### Coming soon
 
-The directory also lists Helm.Almanac, Helm.Distance, Helm.Productivity, Helm.Bond, Helm.Fasting and Helm.NRI as upcoming series projects. They do not have public launch links in the directory yet.
+The directory also lists Helm.Distance, Helm.Productivity, Helm.Bond, Helm.Fasting and Helm.NRI as upcoming series projects. They do not have public launch links in the directory yet.
 
 The directory intentionally lists only verified live links. Mudhra Converter is not part of the Helmology series catalogue.
 
