@@ -35,9 +35,12 @@ It does **not** standardise application workflows, domain-specific data visualis
 | `helm.navwarning` | Public warning map and console | Full application UI standard; preserve operational themes, map semantics and warning severity |
 | `The-Helm---Productivity-app` | Productivity application | Full application UI standard; preserve its focused productivity workflows |
 | `The-Helm-Fasting` | Fasting application | Full application UI standard; preserve health-specific meaning and calm presentation |
+| `BOND-VAULT` | Vessel bond-store and crew ledger | Full application UI standard; preserve its low-light Cosmic Slate identity as a documented product exception |
+| `helm.distance` / `helm.distanceopencode` | Maritime distance and voyage planner (web / desktop) | Full application UI standard; preserve map, routing and technical data requirements |
+| `Helm.Nri-Archive` | Legacy Seafarer Calc application | Reference-only; use when reviewing migration or historical design decisions, not as a new implementation target |
 | `Helm.Warning.Backend` | Warning data pipeline | No end-user UI standard; documentation and operational interfaces only |
 
-Supporting repositories such as scrapers, NAVAREA source datasets, converters and calculation libraries inherit this standard only if they contain a user-facing Helm interface. Personal portfolio, travel and unrelated experimental projects are outside the automatic scope.
+Supporting repositories such as scrapers, NAVAREA source datasets, converters and calculation libraries inherit this standard only if they contain a user-facing Helm interface. The wider account inventory also includes a personal portfolio, Travel Sapien, Malayalam font conversion research, karaoke, vehicle mileage and other unrelated or experimental projects; those are outside the automatic Helm product scope.
 
 This inventory is based on repositories accessible during the review. It is not a claim that every file or every screen in each repository has been audited.
 
@@ -400,7 +403,10 @@ The repository review found several established systems that should be reconcile
 | NAVWARN frontend | Moss tokens, Inter, light/dark/night, strict minimalism | Preserve severity and night-watch semantics; keep public and console token sources synchronised |
 | Productivity | Existing theme utility and product-specific styling | Align shared foundations without removing working product-specific themes |
 | Fasting | Green health palette, multiple theme/font options, mobile-first layout | Reduce unnecessary theme fragmentation and align common controls while preserving health-specific UX |
-| Warning backend | Operational documentation, no primary end-user UI | No visual migration required |
+| Warning backend / NAVAREA datasets / HydroBharat scraper | Data ingestion, parsing and regional source projects | No shared end-user UI migration; keep operational documentation clear and accurate |
+| BOND-VAULT | Cosmic Slate dark maritime ledger interface | Retain its low-light identity; align controls, accessibility, spacing and states |
+| Helm Distance (web / desktop) | Dark technical map workspace with Plus Jakarta Sans and IBM Plex Mono | Align semantic roles and interaction patterns; retain map/routing-specific density |
+| Legacy NRI archive | Historical Seafarer Calc interface | Reference-only; avoid applying new standards to archived code without an explicit maintenance task |
 
 ### Recommended adoption order
 
