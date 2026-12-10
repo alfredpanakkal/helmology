@@ -1,5 +1,7 @@
 # Helmology design system
 
+> Cross-product standard: [Helmology Unified Design Standard](docs/HELM-DESIGN-STANDARD.md). This file remains the implementation-specific design specification for the Helmology website.
+
 **Status:** Phases 1–10 implemented; latest-head Vercel preview and Lighthouse/INP verification remain blocked by the team's free deployment quota
 **Product category:** Maritime software for seafarers  
 **Site kind:** Software  
