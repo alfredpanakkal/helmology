@@ -15,13 +15,20 @@ const apps = [
   { id: "tools", name: "HELM.Tools", url: "https://tools.helmology.com/" },
 ];
 
+const tabletDir = path.join(outputRoot, "tablet");
+const narrowMobileDir = path.join(outputRoot, "mobile-narrow");
+
 const viewports = [
-  { id: "desktop", width: 1600, height: 900, isMobile: false, directory: desktopDir },
+  { id: "desktop", width: 1440, height: 810, isMobile: false, directory: desktopDir },
+  { id: "tablet", width: 768, height: 1024, isMobile: true, directory: tabletDir },
   { id: "mobile", width: 390, height: 844, isMobile: true, directory: mobileDir },
+  { id: "mobile-narrow", width: 360, height: 800, isMobile: true, directory: narrowMobileDir },
 ];
 
 await mkdir(desktopDir, { recursive: true });
 await mkdir(mobileDir, { recursive: true });
+await mkdir(tabletDir, { recursive: true });
+await mkdir(narrowMobileDir, { recursive: true });
 
 const browser = await chromium.launch({ headless: true });
 const results = [];
