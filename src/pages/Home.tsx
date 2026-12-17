@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight, Anchor, Compass, Ship, Star, Timer } from "lucide-react";
+import { ArrowUpRight, Anchor, Calculator, Compass, Ship, Star, Timer } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { apps, seriesProjects } from "@/data/apps";
 import { ProductPreview } from "@/components/ProductPreview";
@@ -10,6 +10,7 @@ const productIcons: Record<string, LucideIcon> = {
   almanac: Star,
   seatime: Ship,
   pomodoro: Timer,
+  tools: Calculator,
 };
 
 export function Home() {
@@ -27,7 +28,7 @@ export function Home() {
               Practical software for life at sea.
             </h1>
             <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground" data-enter="3">
-              A growing collection of tools for navigation, port research, celestial work and keeping voyage records. Built around the tasks seafarers handle every day.
+              A growing collection of tools for navigation, port research, celestial work, bridge calculations and keeping voyage records. Built around the tasks seafarers handle every day.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3" data-enter="4">
               <Button asChild><a href="#products">Explore the applications <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" /></a></Button>
