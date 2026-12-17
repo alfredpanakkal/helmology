@@ -54,6 +54,7 @@ When adding or renaming a page, update its HTML entry, page selection, internal 
 
 ## Build and quality checks
 
+- `npm test` runs the regression suite with Node's built-in test runner.
 - `npm run lint` runs the TypeScript compiler without emitting files.
 - `npm run check:contrast` runs the theme contrast check.
 - `npm run check:links` checks internal routes, catalogue URL formats and SEO asset/policy requirements.
