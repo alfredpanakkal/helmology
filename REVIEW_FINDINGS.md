@@ -12,6 +12,7 @@ Reviewer mode: author self-review. No subagent/fresh-session reviewer is availab
 | F-004 | Minor | `src/pages/About.tsx:72` | The WordHighlight accent string did not occur in its text, so the intended emphasis was never rendered. | Changed the accent phrase to the exact `NGA World Port Index` wording present in the text. | Fixed |
 | F-005 | Minor | `README.md:96-107`; `docs/architecture.md:57-65` | Documentation still described the repository as having no test command and CI as running only against main. | Documented the Node built-in test suite and the integration-branch CI filters. | Fixed |
 | F-006 | Minor | `public/404.html` (`.action.primary` dark theme) | The dark-theme 404 primary button used white text on `#8FCBA8`, only 1.86:1 contrast, below WCAG AA. | Added theme-specific `--accent-ink` foreground tokens and a regression test that checks both themes. | Fixed |
+| F-007 | Minor | `src/components/ProductPreview.tsx:30-36` | Embedded product applications had no iframe sandbox, allowing an embedded origin to attempt top-level navigation. | Added a minimal sandbox preserving scripts, same-origin app storage and forms while withholding top-level navigation permission; added a regression test. | Fixed |
 
 ## Review notes
 
