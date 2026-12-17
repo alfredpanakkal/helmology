@@ -160,3 +160,18 @@ Independent live recheck in a fresh session against the seven-phase homepage exe
 - Session limitations unchanged: no local Node/git runtime and no browser capture capability in this environment; verification relies on GitHub Actions evidence and is disclosed as such.
 
 Phase 0 status: Done. The only repository mutation in this recheck is this ledger update; no code, assets, hosting settings or unmerged work were touched.
+
+
+## Phase 1 execution update — 2026-12-17
+
+- Reused existing draft PR [#32](https://github.com/alfredpanakkal/helmology/pull/32) and its existing branch `feat/homepage-phase-1-photography`; no duplicate branch or PR was created. It targets `build/integration` and is currently 6 commits ahead, 0 behind.
+- Re-checked individual source pages and commercial-use terms with Parallel. The revised register contains one wide hero candidate (Magda Ehlers, Pexels, 7125 × 4349), three Pexels supporting candidates (open-ocean, aerial cargo vessel and port container ship), and one CC0 supporting image of MSC Irina at Vizhinjam by Giridharseeman.
+- Updated `docs/image-licences.md` with individual source URLs, authors, dimensions, licence terms and planned local WebP filenames. Pexels terms allow commercial website use and modification; attribution is not required. The Vizhinjam Commons file page explicitly declares CC0 1.0.
+- Updated `.github/workflows/prepare-homepage-photography.yml` to target the phase branch, download five originals, convert to WebP and upload a 14-day review artifact. Updated `docs/homepage-photography-review.md` with the crop-review checklist.
+- Website checks run #214 on PR #32 completed successfully: TypeScript, contrast, internal links, production build and bundle budget all passed.
+- The photography-preparation workflow has not produced a visible run or artifact yet. No WebP binaries are committed, and the images have not been visually reviewed. The workflow remains unverified; do not report image generation or optimisation as complete.
+- No homepage component, product-card, deployment, DNS, hosting or production configuration was changed.
+
+### Phase 1 status: Partial / review gate open
+
+Remaining: obtain and inspect the five generated WebP files, approve hero and mobile crops, commit the final binaries under `public/images/`, and update this register with actual output dimensions, byte sizes and SHA-256 hashes. Keep PR #32 as draft until those checks are complete. Cloudflare preview remains a separate documented deployment blocker.
