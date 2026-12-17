@@ -37,11 +37,11 @@ Goal: add authentic local previews of the six live Helmology applications and a 
 | Plan file | Partial | `PLAN.md` is absent. Plan reconstructed above; this is a scope limitation. |
 | Progress log | Done | This file is maintained on `build/integration`. |
 | README / agent instructions | Done | Read current `main` versions of `README.md` and `AGENTS.md`; `CLAUDE.md` is absent. |
-| Git history / branches / PRs | Done | Main latest commit `3bf11f7`. `build/integration` is 10 commits ahead and 0 behind `main`. PR #31 is open, targets `build/integration`, and its head branch is 4 commits behind the base. |
-| Dependency install | Done in CI only | Workflow runs #182, #202, #203 and #204 installed dependencies successfully. No repository-backed shell session is available for a local install. |
+| Git history / branches / PRs | Done | Main latest commit `3bf11f7`. `build/integration` is ahead of `main` and has no commits behind it. PR #31 is open, targets `build/integration`, and its head branch is 4 commits behind the base. |
+| Dependency install | Done in CI only | Workflow runs #182 and #202–#205 installed dependencies successfully. No repository-backed shell session is available for a local install. |
 | Tests on main baseline | Not configured | Main `package.json` has no `test` script. Do not describe the original baseline as having a unit-test suite. |
 | Tests on theme-review branch | Done in CI | PR workflow run #199 includes the Unit tests step and completed successfully. The branch adds 9 Node built-in regression tests. |
-| TypeScript / contrast / links / build / bundle | Done in CI | Main baseline run #182 and integration runs #202, #203 and #204 passed all five checks. PR branch run #199 passed these plus the 9-test suite. |
+| TypeScript / contrast / links / build / bundle | Done in CI | Main baseline run #182 and integration runs #202–#205 passed all five checks. PR branch run #199 passed these plus the 9-test suite. |
 | CI on PRs into integration | Done | `.github/workflows/website-checks.yml` on `build/integration` includes `pull_request` and `push` filters for `build/integration`. |
 | Local verification | Not run | No local checkout, terminal or package install is exposed in this session. CI evidence is used instead. |
 | Browser / Playwright QA | Not run | Available browser connector is read-only tab inspection; no Playwright or interactive browser-control tool is exposed. |
@@ -61,7 +61,7 @@ Baseline CI evidence:
 | 1. Capture and license assets | Partial | 12 desktop/mobile captures were previously captured for the six apps and a Pexels maritime photo/licence was checked. No image binaries have been committed; no licence manifest exists. Firecrawl currently reports 0 remaining credits (1000 plan credits; period ends 2026-12-28 05:55:42 UTC), so asset transfer is blocked. |
 | 2. Homepage asset integration | Not started | Requires the verified local image files from Phase 1. Do not ship temporary Firecrawl URLs or fabricate screenshots. |
 | 3. Responsive / quality / preview verification | Partial | CI is green for the existing branch changes, but no visual QA or successful PR preview has been verified. Cloudflare build fails at root-directory discovery. |
-| 4. Whole-codebase review and delivery | Partial | `REVIEW_FINDINGS.md` on `phase/review-theme-hardening` records 7 findings (2 Major, 5 Minor), all marked fixed. This is author self-review only, not an independent fresh-context review. PR #31 remains open and unmerged; the branch is 4 commits behind integration. Its last CI is green, but its Cloudflare preview build failed. No final PR to main exists. |
+| 4. Whole-codebase review and delivery | Partial | `REVIEW_FINDINGS.md` on `phase/review-theme-hardening` records 7 findings (2 Major, 5 Minor), all marked fixed. This is author self-review only, not an independent fresh-context review. PR #31 remains open and unmerged; the branch is 4 commits behind integration and GitHub currently reports it as non-mergeable. Its last CI is green, but its Cloudflare preview build failed. No final PR to main exists. |
 
 ## Decisions, blockers and stop-list boundaries
 
@@ -79,7 +79,7 @@ Baseline CI evidence:
 ## Work log
 
 - 2026-12-17: Re-read repository metadata, recent main history, README, AGENTS, package scripts and the integration progress ledger. Confirmed no `PLAN.md` or `CLAUDE.md`.
-- 2026-12-17: Confirmed `build/integration` is 10 commits ahead of main and not behind it; integration CI runs #202, #203 and #204 are green.
+- 2026-12-17: Confirmed `build/integration` is ahead of main and not behind it; integration CI runs #202–#205 are green.
 - 2026-12-17: Compared `phase/review-theme-hardening` with `build/integration`: the review branch is 28 commits ahead and 4 behind; it contains the 7-row review findings, theme hardening, iframe sandbox and 9 regression tests. It has not been merged into integration.
 - 2026-12-17: Confirmed PR #31 is open, targets `build/integration`, and its checks run #199 passed all 9 Node tests, TypeScript, contrast, links, production build and bundle budget.
 - 2026-12-17: Corrected PR #31 description to record the actual Cloudflare preview failure and current branch status.
