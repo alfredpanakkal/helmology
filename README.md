@@ -93,6 +93,7 @@ Vite prints the local development URL in the terminal.
 Run the repository's checks before opening a pull request:
 
 ```sh
+npm test           # Node built-in regression tests
 npm run lint          # TypeScript check (tsc --noEmit)
 npm run check:contrast
 npm run check:links
