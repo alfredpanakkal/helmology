@@ -1,9 +1,9 @@
 name: Capture Helmology application screenshots
 
 on:
-  pull_request:
+  push:
     branches:
-      - build/integration
+      - feat/homepage-phase-2-screenshots
     paths:
       - .github/workflows/capture-homepage-app-screenshots.yml
       - scripts/capture-homepage-app-screenshots.mjs
@@ -23,8 +23,6 @@ jobs:
     steps:
       - name: Check out phase branch
         uses: actions/checkout@v6
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v6
