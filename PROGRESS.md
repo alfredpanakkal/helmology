@@ -51,7 +51,7 @@ Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, ru
 - Ruling: only ship locally stored, verified assets; do not use temporary Firecrawl URLs or externally hosted preview screenshots in production.
 - Ruling: mobile screenshots are QA evidence unless the implementation demonstrates a clear need to ship them.
 - Risk: Firecrawl connected-app credits are exhausted until 2026-12-18 05:55:42 UTC, preventing screenshot/photo binary transfer. The asset transfer attempt was rejected for insufficient credits; do not retry until the allowance refreshes.
-- Risk: Vercel reports no project linked to this repository or commit, so PR preview deployment is unavailable. PR #31 remains open and unmerged despite green CI because preview verification is a required merge gate.
+- Risk: Vercel reports no project linked to this repository or commit, and the connected Cloudflare account has no Pages projects. The existing `helmology` Worker deployments are Wrangler-sourced, with no Git-based preview deployment configured. PR #31 remains open and unmerged despite green CI because preview verification is a required merge gate.
 - Ruling: a preliminary independent codebase-hardening PR was completed while the image-transfer blocker is unresolved. It is kept separate from the homepage visual-assets phase and must pass the preview gate before merging.
 - Risk: local package scripts cannot be executed until a repository-backed shell workspace is available. Use GitHub Actions CI as the verification source meanwhile; do not claim local checks ran.
 - Hosting, DNS, domains, environment variables and production configuration remain out of scope.
@@ -65,7 +65,7 @@ Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, ru
 
 - 2026-12-17: Opened PR [#31](https://github.com/alfredpanakkal/helmology/pull/31) targeting `build/integration` for independent review fixes. Initial TDD runs reproduced missing theme behavior and the 404 contrast defect; final CI run #199 passed all 9 Node tests, TypeScript, contrast, internal links, production build and bundle budget.
 - 2026-12-17: Added `REVIEW_FINDINGS.md` on PR #31; 7 findings (2 Major, 5 Minor) are fixed. Author self-review performed; no fresh reviewer/subagent tool is available.
-- 2026-12-17: Confirmed Vercel has no linked project for this repository/commit; no preview deployment is available. PR #31 is deliberately left open and unmerged pending the required preview.
+- 2026-12-17: Confirmed Vercel has no linked project for this repository/commit and Cloudflare has no Pages projects. Existing `helmology` Worker deployments are Wrangler-sourced; no Git preview is configured. PR #31 is deliberately left open and unmerged pending the required preview.
 - 2026-12-17: Added a regression test for the unsandboxed product preview iframe, reproduced the missing restriction in CI, and added `sandbox="allow-scripts allow-same-origin allow-forms"`.
 - 2026-12-17: Final PR #31 CI run #199 passed all 9 Node tests, TypeScript, contrast, internal links, production build and bundle budget.
 - 2026-12-17: Firecrawl asset transfer retry was rejected because connected-app credits are exhausted; no image files or temporary screenshot URLs were added to the repository.
