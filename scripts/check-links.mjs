@@ -126,6 +126,7 @@ for (const requiredUrl of [
   "https://helmology.com/about",
   "https://navarea.helmology.com/",
   "https://ports.helmology.com/",
+  "https://almanac.helmology.com/",
   "https://seatime.helmology.com/",
   "https://pomodoro.helmology.com/",\n  "https://tools.helmology.com/",
 ]) {
