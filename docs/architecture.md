@@ -60,7 +60,7 @@ When adding or renaming a page, update its HTML entry, page selection, internal 
 - `npm run check:links` checks internal routes, catalogue URL formats and SEO asset/policy requirements.
 - `npm run build` creates the production site in `dist/`.
 - `npm run check:bundle` enforces the configured bundle-size budget.
-- GitHub Actions runs all five checks for pull requests targeting `main` and pushes to `main`.
+- GitHub Actions runs the test suite and all five repository checks for pull requests targeting `main` or `build/integration`, and pushes to either branch.
 
 These are repository quality checks, not a separate unit-test suite. The static link check does not prove that external services are healthy or that every interactive browser behavior works.
 
