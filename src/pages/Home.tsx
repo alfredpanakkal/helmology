@@ -80,7 +80,7 @@ export function Home() {
 
       <section className="border-y border-border bg-secondary/50">
         <div className="site-container grid gap-8 py-[var(--section-space)] lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div><p className="eyebrow">Why Helmology exists</p><h2 className="mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">Start with a task worth fixing.</h2></div>
+          <div><p className="eyebrow">Why Helmology exists</p><h2 data-moment="liquid-type" className="mo-lt__type mt-3 max-w-[12ch] text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">Start with a task worth fixing.</h2></div>
           <div className="reading-measure">
             <p className="text-base leading-relaxed text-foreground">Helmology started with a simple idea: when a task at sea can be made easier with useful software, build it and make it available to others.</p>
             <a href="/about" className="mt-6 inline-flex min-h-11 items-center gap-2 text-base font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">About the developer <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" /></a>
