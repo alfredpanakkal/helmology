@@ -22,7 +22,7 @@ The photographer has dedicated the work to the public domain under CC0 1.0. Attr
 
 | Local file | Role | Creator | Source page | Source dimensions | Licence |
 | --- | --- | --- | --- | --- | --- |
-| `hero-cargo-ship.webp` | Primary hero: merchant vessel underway on open water | Magda Ehlers | https://www.pexels.com/photo/large-cargo-ship-on-open-ocean-horizon-40543111/ | 7125 × 4349 | Pexels licence |
+| `hero-cargo-ship.webp` | Primary hero: merchant vessel underway on open water | Doğan Alpaslan Demir | https://www.pexels.com/photo/large-cargo-ship-on-open-sea-horizon-29215510/ | 6798 × 3905 | Pexels licence |
 | `support-open-ocean-cargo-ship.webp` | Supporting: cargo ship underway, open-ocean context | Quang Nguyen Vinh | https://www.pexels.com/photo/cargo-ship-sailing-in-sea-6876835/ | 6000 × 4000 | Pexels licence |
 | `support-aerial-cargo-ship.webp` | Supporting: aerial container-vessel view | K (Pexels) | https://www.pexels.com/photo/fully-loaded-cargo-ship-on-a-sea-12530455/ | 4796 × 2695 | Pexels licence |
 | `support-port-container-ship.webp` | Supporting: container vessel at an industrial port | Oleksiy Konstantinidi | https://www.pexels.com/photo/large-cargo-ship-at-industrial-port-39621568/ | 8256 × 5504 | Pexels licence |
@@ -30,7 +30,7 @@ The photographer has dedicated the work to the public domain under CC0 1.0. Attr
 
 ## Original download URLs
 
-- Hero: https://images.pexels.com/photos/40543111/pexels-photo-40543111.jpeg?cs=srgb&dl=pexels-magda-ehlers-pexels-40543111.jpg&fm=jpg
+- Hero: https://images.pexels.com/photos/29215510/pexels-photo-29215510.jpeg?cs=srgb&dl=pexels-izafi-29215510.jpg&fm=jpg
 - Open ocean: https://images.pexels.com/photos/6876835/pexels-photo-6876835.jpeg?cs=srgb&dl=pexels-quang-nguyen-vinh-222549-6876835.jpg&fm=jpg
 - Aerial cargo ship: https://images.pexels.com/photos/12530455/pexels-photo-12530455.jpeg?cs=srgb&dl=pexels-kelly-12530455.jpg&fm=jpg
 - Port container ship: https://images.pexels.com/photos/39621568/pexels-photo-39621568.jpeg?cs=srgb&dl=pexels-oleksiy-konstantinidi-2147541276-39621568.jpg&fm=jpg
