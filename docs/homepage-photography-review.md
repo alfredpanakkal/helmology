@@ -34,7 +34,7 @@ Four supporting photographs were retained:
 
 The preparation workflow completed successfully on run #17 and committed the five local WebP files. A concurrent duplicate PR-triggered run failed its push because the successful run had already advanced the branch; it did not overwrite or remove the successful commit.
 
-The committed Git blob hashes for all five files were compared with the downloaded run #17 artifact and matched exactly. The licence register records the source pages, creators, output dimensions, byte sizes and SHA-256 checksums.
+The committed Git blob hashes for all five files were compared with the downloaded run #17 artifact (artifact ID `17133184468`, retained through 2026-12-31) and matched exactly. The licence register records the source pages, creators, output dimensions, byte sizes and SHA-256 checksums.
 
 The one-off preparation workflow was removed after asset generation to avoid retaining unnecessary automation. No site runtime dependency, homepage component, deployment or hosting setting was changed.
 
