@@ -51,7 +51,7 @@ Implementation constraints from the approved plan:
 | Progress log | Done | This ledger is maintained on `build/integration`. |
 | README / agent instructions | Done | Read `README.md` and `AGENTS.md`; `CLAUDE.md` is absent. |
 | Git history / branches / open PRs | Done | Latest main commit `3bf11f7fa272dc160242ad1eeebace936fe5809a`. One open PR: #31. |
-| Integration branch | Done | `build/integration` is 12 commits ahead of `main`, 0 behind. |
+| Integration branch | Done | Live compare: `build/integration` is 17 commits ahead of `main`, 0 behind. |
 | Existing asset branch | Done | `feat/homepage-visual-assets` contains no commits beyond those already incorporated into integration; no visual assets were added. |
 | Existing live-preview branch | Reviewed | `feat/live-product-previews` is 32 commits behind main and is not safe to merge wholesale. |
 | Dependency installation | Done in CI only | Main baseline run #182 and integration run #206 installed dependencies. No repository-backed shell/CLI is exposed for a local install. |
@@ -75,10 +75,10 @@ Baseline CI evidence:
 
 | Phase | Status | Evidence / remaining work |
 |---|---|---|
-| 1. Brand and hero photography | Partial | One Pexels candidate was previously checked for commercial-use licensing. No verified photograph binary, 3–5 image library, optimised local assets or licence manifest is committed. |
+| 1. Brand and hero photography | Done | Five individually licensed photographs are committed under `public/images/` as WebP; visual review, source register, output dimensions, byte sizes and SHA-256 checksums are recorded. PR #32 remains draft pending final integration/preview gate. |
 | 2. Real application screenshots | Partial | A previous progress record reports 12 desktop/mobile captures across six applications, but no screenshot binaries are in the repository or accessible as local assets in this session. Need recover the actual captures or recapture all six live apps; verify no browser chrome/personal data. |
 | 3. Homepage product cards | Not started | Current `src/pages/Home.tsx` still renders icon-only product cards. No screenshot cards are implemented. |
-| 4. Supporting maritime imagery | Not started | No approved supporting image assets are committed or integrated into About/product-story sections. |
+| 4. Supporting maritime imagery | Not started | Five approved local maritime photographs are ready; none have yet been integrated into About/product-story sections. |
 | 5. Performance and quality verification | Partial | Existing CI baseline is green. Image-specific performance, mobile/browser inspection, keyboard/touch QA and a successful PR preview remain unverified. |
 
 ## Existing unrelated work — preserve separately
@@ -137,10 +137,10 @@ The current assistant session can inspect and update GitHub text files, but does
 
 | Phase | Status | Current gate |
 |---|---|---|
-| 1. Brand and hero photography | Partial | Obtain and verify actual image binaries, optimise locally, and commit the licence manifest. |
+| 1. Brand and hero photography | Done | Five licensed, visually reviewed WebP assets and a complete provenance/metadata register are committed in PR #32. |
 | 2. Real application screenshots | Partial | Capture and review six real app screenshots; make approved local optimised assets available to the repo. |
 | 3. Homepage product cards | Not started | Depends on Phase 2 screenshots. |
-| 4. Supporting maritime imagery | Not started | Depends on Phase 1 licensed assets. |
+| 4. Supporting maritime imagery | Not started | Approved local image library is ready; add only where it improves About/product-story sections. |
 | 5. Performance and quality | Partial | GitHub Actions baseline passes; Cloudflare integration-head check fails; preview and browser QA remain open. |
 
 No implementation assets, app code, hosting settings, production configuration, or unmerged work were changed in this reconciliation. The only repository mutation was this progress-ledger update. A workflow run for the ledger-only commit was not yet visible when checked; do not treat it as CI-verified.
@@ -161,25 +161,20 @@ Independent live recheck in a fresh session against the seven-phase homepage exe
 
 Phase 0 status: Done. The only repository mutation in this recheck is this ledger update; no code, assets, hosting settings or unmerged work were touched.
 
+## Phase 1 completion — 2026-12-17
 
-## Phase 1 execution update — 2026-12-17
+- Completed on the existing branch `feat/homepage-phase-1-photography`; reused draft PR [#32](https://github.com/alfredpanakkal/helmology/pull/32), targeting `build/integration`. No duplicate branch or PR was created.
+- Added five final local WebP files under `public/images/`: one hero and four supporting maritime photographs. The final hero replaced the initial distant-vessel candidate after visual review.
+- Pexels and Wikimedia Commons source pages, creators, licences and original download URLs are recorded in `docs/image-licences.md`. The Commons supporting photos are CC0 1.0.
+- The final image artifact was generated and visually inspected. Successful preparation workflow run #17 committed the five assets. The committed Git blob hashes were compared against the downloaded artifact and matched exactly.
+- Final payload: 1,054,516 bytes (approximately 1.01 MiB). Output dimensions, file sizes and SHA-256 checksums are recorded in the licence register. Lazy-load supporting imagery when integrated below the fold.
+- `docs/homepage-photography-review.md` records the final selection and review. The one-off image preparation workflow was removed after successful generation; no runtime dependency was added.
+- Website checks run #223 and #226 passed on earlier PR heads. A later duplicate PR-triggered asset run (#18) failed its push because the successful push-triggered run (#17) had already advanced the branch; this did not alter or lose the successful asset commit. The latest documentation-only head still needs its own CI confirmation.
+- No homepage component, product card, app catalogue, deployment, DNS, hosting or production setting was changed. `main` remains untouched.
+- Latest baseline compare before this ledger update: `build/integration` is 17 commits ahead of `main`, 0 behind. PR #32 remains open and draft; do not merge until the preview/integration gate is explicitly resolved.
 
-- Reused existing draft PR [#32](https://github.com/alfredpanakkal/helmology/pull/32) and its existing branch `feat/homepage-phase-1-photography`; no duplicate branch or PR was created. It targets `build/integration` and is currently 8 commits ahead, 0 behind (latest live compare).
-- Re-checked individual source pages and commercial-use terms with Parallel. The revised register contains one wide hero candidate (Magda Ehlers, Pexels, 7125 × 4349), three Pexels supporting candidates (open-ocean, aerial cargo vessel and port container ship), and one CC0 supporting image of MSC Irina at Vizhinjam by Giridharseeman.
-- Updated `docs/image-licences.md` with individual source URLs, authors, dimensions, licence terms and planned local WebP filenames. Pexels terms allow commercial website use and modification; attribution is not required. The Vizhinjam Commons file page explicitly declares CC0 1.0.
-- Updated `.github/workflows/prepare-homepage-photography.yml` to target the phase branch, download five originals, convert to WebP and upload a 14-day review artifact. Updated `docs/homepage-photography-review.md` with the crop-review checklist.
-- Website checks run #214 on PR #32 completed successfully: TypeScript, contrast, internal links, production build and bundle budget all passed.
-- The photography-preparation workflow has not produced a visible run or artifact yet. No WebP binaries are committed, and the images have not been visually reviewed. The workflow remains unverified; do not report image generation or optimisation as complete.
-- No homepage component, product-card, deployment, DNS, hosting or production configuration was changed.
+### Phase 1 status: Done
 
-### Phase 1 status: Partial / review gate open
+### Next phase: Phase 2 — authentic application screenshots
 
-Remaining: obtain and inspect the five generated WebP files, approve hero and mobile crops, commit the final binaries under `public/images/`, and update this register with actual output dimensions, byte sizes and SHA-256 hashes. Keep PR #32 as draft until those checks are complete. Cloudflare preview remains a separate documented deployment blocker.
-
-
-### Phase 1 follow-up — latest branch verification (2026-12-17)
-
-- Updated the preparation workflow to listen for both PR updates targeting `build/integration` and pushes to the Phase 1 branch. It still has no visible run or uploaded artifact; the connector currently exposes no workflow-dispatch action.
-- Website checks run #215 passed on commit `09061d726ccd00273a4aa78a9c2a1d8a549337ee`. The newer branch head `8be506bd8df3bbae8e20b6b5967b8c8e811ce95c` has no visible workflow run yet, so it is not yet CI-verified.
-- Latest compare: Phase 1 branch is 8 commits ahead of `build/integration`, 0 behind. PR #32 remains open and draft.
-- Phase 1 remains Partial: the source register and workflow are in place, but no binaries are committed and no image crop has been visually approved.
+Capture genuine desktop and mobile screenshots for HELM.Warning, HELM.Ports, HELM.Almanac, HELM.Seatime, HELM.Pomodoro and HELM.Tools. Use a clean browser context, no personal data, consistent 16:9 desktop card captures, and a separate mobile review set. Store only approved optimised local screenshots; no generated mockups or competitor images.
