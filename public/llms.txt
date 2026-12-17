@@ -12,8 +12,10 @@ Helmology builds maritime software for working seafarers. The public site lists 
 
 - https://navarea.helmology.com/ — Helm.Warning displays NAVAREA navigational warnings on an interactive map. It covers 21 NAVAREA regions and draws on official hydrographic sources. Treat it as a situational-awareness aid; consult official navigational publications and notices for operational decisions.
 - https://ports.helmology.com/ — Helm.Ports provides searchable port information based on the NGA World Port Index. Check the application and its source notes for the coverage and currency of individual records.
-- https://almanac.helmology.com/ — Helm.Almanac provides a browser-based nautical almanac, star chart and celestial-navigation and compass-error tools.\n- https://seatime.helmology.com/ — Helm.Seatime helps seafarers record voyages, review sea-service time and organise Indian financial-year travel-day records. Its NRI and tax outputs are estimates, not legal or tax determinations.
-- https://pomodoro.helmology.com/ — Helm.Pomodoro provides focus sessions, break presets and task tracking.\n- https://tools.helmology.com/ — Helm.Tools provides seven browser-based bridge calculators for ETA, waypoint timing, speed, interpolation, anchorage swing radius, wind and CPA/TCPA.
+- https://almanac.helmology.com/ — Helm.Almanac provides a browser-based nautical almanac, star chart and celestial-navigation and compass-error tools.
+- https://seatime.helmology.com/ — Helm.Seatime helps seafarers record voyages, review sea-service time and organise Indian financial-year travel-day records. Its NRI and tax outputs are estimates, not legal or tax determinations.
+- https://pomodoro.helmology.com/ — Helm.Pomodoro provides focus sessions, break presets and task tracking.
+- https://tools.helmology.com/ — Helm.Tools provides seven browser-based bridge calculators for ETA, waypoint timing, speed, interpolation, anchorage swing radius, wind and CPA/TCPA.
 
 ## Safety and accuracy
 
