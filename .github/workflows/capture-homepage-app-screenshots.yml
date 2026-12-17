@@ -1,6 +1,13 @@
 name: Capture Helmology application screenshots
 
 on:
+  pull_request:
+    branches:
+      - build/integration
+    paths:
+      - .github/workflows/capture-homepage-app-screenshots.yml
+      - scripts/capture-homepage-app-screenshots.mjs
+      - docs/app-screenshot-review.md
   push:
     branches:
       - feat/homepage-phase-2-screenshots
@@ -13,7 +20,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: app-screenshots-pr-${{ github.event.pull_request.number }}
+  group: app-screenshots-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
