@@ -39,3 +39,16 @@ The committed Git blob hashes for all five files were compared with the download
 The one-off preparation workflow was removed after asset generation to avoid retaining unnecessary automation. No site runtime dependency, homepage component, deployment or hosting setting was changed.
 
 This completes Phase 1 asset preparation only. The images are not yet wired into the homepage; that work belongs to the later product-card and supporting-imagery phases.
+
+
+## Additional user-selected supporting set — 2026-12-17
+
+Five further Pexels photographs selected by the user were added under `public/images/supporting/`. The images were visually checked against the supplied selection and the corresponding Pexels source pages. Their creators, licence source pages, output dimensions and byte sizes are recorded in `docs/image-licences.md`.
+
+- Container port and cranes — Andrea Musto.
+- Nautical chart and plotting tools — Lea Guerette.
+- Ship radar at sunset — Michael Wright.
+- Ship bridge interior/view — Mert Kayalı.
+- Container ship underway — Siegfried Poepperl.
+
+GitHub Actions preparation run #1 completed the download, WebP conversion and commit successfully. The five derivatives are 1800 px on the long edge and total 1,397,780 bytes (approximately 1.33 MiB). They are asset-library additions only; no homepage references were added in this phase.
