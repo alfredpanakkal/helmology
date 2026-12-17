@@ -131,7 +131,7 @@ export const apps: readonly HelmApp[] = [
       "Estimate anchorage swinging radius from ship length and anchor cable paid out.",
       "Calculate true and apparent wind from ship movement and observed wind.",
       "Assess relative motion with CPA/TCPA calculations and a visual plot.",
-      "Run calculations locally in the browser without sending calculation inputs to a server.",
+      "Run calculations locally in the browser.",
       "Check all results against approved publications and vessel procedures before using them for navigation.",
     ],
     stack:
