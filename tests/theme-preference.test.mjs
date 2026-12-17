@@ -1,0 +1,60 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  readThemePreference,
+  writeThemePreference,
+  watchSystemTheme,
+} from "../src/lib/theme-preference.mjs";
+
+test("invalid stored theme values fall back to the configured default", () => {
+  const storage = { getItem: () => "unexpected" };
+  assert.equal(readThemePreference("theme", "system", () => storage), "system");
+});
+
+test("unavailable storage does not prevent the app from loading", () => {
+  assert.equal(
+    readThemePreference("theme", "system", () => {
+      throw new Error("storage blocked");
+    }),
+    "system",
+  );
+});
+
+test("theme changes still apply when browser storage is unavailable", () => {
+  assert.doesNotThrow(() =>
+    writeThemePreference("theme", "dark", () => {
+      throw new Error("storage blocked");
+    }),
+  );
+});
+
+test("system theme changes are observed and the listener is removed", () => {
+  let listener;
+  let removed;
+  const mediaQuery = {
+    matches: false,
+    addEventListener: (_type, callback) => { listener = callback; },
+    removeEventListener: (_type, callback) => { removed = callback; },
+  };
+  const changes = [];
+  const unsubscribe = watchSystemTheme("system", mediaQuery, (theme) => changes.push(theme));
+
+  mediaQuery.matches = true;
+  listener();
+  assert.deepEqual(changes, ["dark"]);
+
+  unsubscribe();
+  assert.equal(removed, listener);
+});
+
+test("explicit themes do not subscribe to operating-system changes", () => {
+  let subscribed = false;
+  const mediaQuery = {
+    matches: false,
+    addEventListener: () => { subscribed = true; },
+    removeEventListener: () => {},
+  };
+  const unsubscribe = watchSystemTheme("dark", mediaQuery, () => {});
+  unsubscribe();
+  assert.equal(subscribed, false);
+});
