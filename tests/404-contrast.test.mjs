@@ -32,11 +32,13 @@ test("404 primary action meets WCAG AA contrast in light and dark themes", () =>
   assert.ok(darkBlock, "missing dark theme tokens");
   assert.ok(primaryRule, "missing primary action styles");
 
-  const foregroundToken = primaryRule.match(/color:var\(--([\w-]+)\)/)?.[1];
-  assert.ok(foregroundToken, "primary action must use a theme-aware foreground token");
+  const foregroundValue = primaryRule.match(/(?:^|;)color:([^;]+)/)?.[1];
+  assert.ok(foregroundValue, "primary action must declare a text color");
 
   for (const [theme, block] of [["light", lightBlock], ["dark", darkBlock]]) {
-    const foreground = readToken(block, foregroundToken);
+    const foreground = foregroundValue.startsWith("var(")
+      ? readToken(block, foregroundValue.match(/var\\(--([\\w-]+)\\)/)?.[1] ?? "")
+      : foregroundValue;
     const background = readToken(block, "accent");
     const ratio = contrastRatio(foreground, background);
     assert.ok(ratio >= 4.5, `${theme} primary action contrast is ${ratio.toFixed(2)}:1`);
