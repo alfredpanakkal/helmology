@@ -164,7 +164,7 @@ Phase 0 status: Done. The only repository mutation in this recheck is this ledge
 
 ## Phase 1 execution update — 2026-12-17
 
-- Reused existing draft PR [#32](https://github.com/alfredpanakkal/helmology/pull/32) and its existing branch `feat/homepage-phase-1-photography`; no duplicate branch or PR was created. It targets `build/integration` and is currently 6 commits ahead, 0 behind.
+- Reused existing draft PR [#32](https://github.com/alfredpanakkal/helmology/pull/32) and its existing branch `feat/homepage-phase-1-photography`; no duplicate branch or PR was created. It targets `build/integration` and is currently 8 commits ahead, 0 behind (latest live compare).
 - Re-checked individual source pages and commercial-use terms with Parallel. The revised register contains one wide hero candidate (Magda Ehlers, Pexels, 7125 × 4349), three Pexels supporting candidates (open-ocean, aerial cargo vessel and port container ship), and one CC0 supporting image of MSC Irina at Vizhinjam by Giridharseeman.
 - Updated `docs/image-licences.md` with individual source URLs, authors, dimensions, licence terms and planned local WebP filenames. Pexels terms allow commercial website use and modification; attribution is not required. The Vizhinjam Commons file page explicitly declares CC0 1.0.
 - Updated `.github/workflows/prepare-homepage-photography.yml` to target the phase branch, download five originals, convert to WebP and upload a 14-day review artifact. Updated `docs/homepage-photography-review.md` with the crop-review checklist.
@@ -175,3 +175,11 @@ Phase 0 status: Done. The only repository mutation in this recheck is this ledge
 ### Phase 1 status: Partial / review gate open
 
 Remaining: obtain and inspect the five generated WebP files, approve hero and mobile crops, commit the final binaries under `public/images/`, and update this register with actual output dimensions, byte sizes and SHA-256 hashes. Keep PR #32 as draft until those checks are complete. Cloudflare preview remains a separate documented deployment blocker.
+
+
+### Phase 1 follow-up — latest branch verification (2026-12-17)
+
+- Updated the preparation workflow to listen for both PR updates targeting `build/integration` and pushes to the Phase 1 branch. It still has no visible run or uploaded artifact; the connector currently exposes no workflow-dispatch action.
+- Website checks run #215 passed on commit `09061d726ccd00273a4aa78a9c2a1d8a549337ee`. The newer branch head `8be506bd8df3bbae8e20b6b5967b8c8e811ce95c` has no visible workflow run yet, so it is not yet CI-verified.
+- Latest compare: Phase 1 branch is 8 commits ahead of `build/integration`, 0 behind. PR #32 remains open and draft.
+- Phase 1 remains Partial: the source register and workflow are in place, but no binaries are committed and no image crop has been visually approved.
