@@ -32,7 +32,7 @@ Planned phases:
 | Production build | Done (CI baseline) | Run #182 step `Production build` passed. |
 | Bundle-size check | Done (CI baseline) | Run #182 step `Bundle size budget` passed. |
 | PR CI targeting integration | Done | Updated `.github/workflows/website-checks.yml` to trigger on PRs and pushes targeting `build/integration`; push run #183 passed. |
-| Preview deployment | Not verified | Vercel project metadata is available, but no preview for this integration branch exists yet. |
+| Preview deployment | Blocked | Vercel reports that no project is linked to this repository/commit, so no PR preview can be produced. No hosting settings were changed. |
 
 Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, run #182), commit `3bf11f7fa272dc160242ad1eeebace936fe5809a`; job `verify` completed successfully with every listed step green. These are CI results, not local command results.
 
@@ -43,14 +43,16 @@ Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, ru
 | 1. Capture and license assets | Partial | Desktop and mobile captures exist for all six live apps (12 captures). Pexels maritime image source and commercial-use licence were checked. Binary transfer into repository is still blocked; no assets have been committed. |
 | 2. Homepage asset integration | Not started | Requires verified local image files and inspection of existing preview implementation. |
 | 3. Responsive/quality/preview verification | Not started | Must run after implementation. |
-| 4. Whole-codebase review and final integration | Not started | Must include `REVIEW_FINDINGS.md`, review, fixes, and final PR/merge. |
+| 4. Whole-codebase review and final integration | Partial | Preliminary review/fixes are in PR [#31](https://github.com/alfredpanakkal/helmology/pull/31); 6 findings are documented and fixed, with 8 regression tests. Final full review and merge remain gated on a preview and completion of the visual-assets phases. |
 
 ## Decisions and risks
 
 - Ruling: no speculative redesign; retain the current minimal Helmology design system and existing static multi-page architecture.
 - Ruling: only ship locally stored, verified assets; do not use temporary Firecrawl URLs or externally hosted preview screenshots in production.
 - Ruling: mobile screenshots are QA evidence unless the implementation demonstrates a clear need to ship them.
-- Risk: Firecrawl connected-app credits are exhausted until 2026-12-18 05:55 UTC, preventing screenshot/photo binary transfer. Do not retry Firecrawl until the allowance refreshes; pursue another verified transfer path if available.
+- Risk: Firecrawl connected-app credits are exhausted until 2026-12-18 05:55:42 UTC, preventing screenshot/photo binary transfer. The asset transfer attempt was rejected for insufficient credits; do not retry until the allowance refreshes.
+- Risk: Vercel reports no project linked to this repository or commit, so PR preview deployment is unavailable. PR #31 remains open and unmerged despite green CI because preview verification is a required merge gate.
+- Ruling: a preliminary independent codebase-hardening PR was completed while the image-transfer blocker is unresolved. It is kept separate from the homepage visual-assets phase and must pass the preview gate before merging.
 - Risk: local package scripts cannot be executed until a repository-backed shell workspace is available. Use GitHub Actions CI as the verification source meanwhile; do not claim local checks ran.
 - Hosting, DNS, domains, environment variables and production configuration remain out of scope.
 
@@ -60,3 +62,8 @@ Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, ru
 - 2026-12-17: Confirmed baseline CI run #182 green.
 - 2026-12-17: Created `build/integration` from current `main`.
 - 2026-12-17: Added `build/integration` to the Website checks workflow pull-request and push filters. GitHub Actions run #183 completed successfully on commit `57d8565821d185870104b3371f93541dca965dcb` (dependency install, TypeScript, contrast, links, build and bundle budget all passed).
+
+- 2026-12-17: Opened PR [#31](https://github.com/alfredpanakkal/helmology/pull/31) targeting `build/integration` for independent review fixes. Initial TDD runs reproduced missing theme behavior and the 404 contrast defect; final CI run #195 passed all 8 Node tests, TypeScript, contrast, internal links, production build and bundle budget.
+- 2026-12-17: Added `REVIEW_FINDINGS.md` on PR #31; 6 findings (2 Major, 4 Minor) are fixed. Author self-review performed; no fresh reviewer/subagent tool is available.
+- 2026-12-17: Confirmed Vercel has no linked project for this repository/commit; no preview deployment is available. PR #31 is deliberately left open and unmerged pending the required preview.
+- 2026-12-17: Firecrawl asset transfer retry was rejected because connected-app credits are exhausted; no image files or temporary screenshot URLs were added to the repository.
