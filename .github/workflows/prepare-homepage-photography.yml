@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/helmology-source public/images
 
-          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/40543111/pexels-photo-40543111.jpeg?cs=srgb&dl=pexels-magda-ehlers-pexels-40543111.jpg&fm=jpg' -o /tmp/helmology-source/hero.jpg
+          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/29215510/pexels-photo-29215510.jpeg?cs=srgb&dl=pexels-izafi-29215510.jpg&fm=jpg' -o /tmp/helmology-source/hero.jpg
           curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/6876835/pexels-photo-6876835.jpeg?cs=srgb&dl=pexels-quang-nguyen-vinh-222549-6876835.jpg&fm=jpg' -o /tmp/helmology-source/open-ocean.jpg
           curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/12530455/pexels-photo-12530455.jpeg?cs=srgb&dl=pexels-kelly-12530455.jpg&fm=jpg' -o /tmp/helmology-source/aerial-vessel.jpg
           curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/39621568/pexels-photo-39621568.jpeg?cs=srgb&dl=pexels-oleksiy-konstantinidi-2147541276-39621568.jpg&fm=jpg' -o /tmp/helmology-source/port-vessel.jpg
