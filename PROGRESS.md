@@ -37,11 +37,11 @@ Goal: add authentic local previews of the six live Helmology applications and a 
 | Plan file | Partial | `PLAN.md` is absent. Plan reconstructed above; this is a scope limitation. |
 | Progress log | Done | This file is maintained on `build/integration`. |
 | README / agent instructions | Done | Read current `main` versions of `README.md` and `AGENTS.md`; `CLAUDE.md` is absent. |
-| Git history / branches / PRs | Done | Main latest commit `3bf11f7`. `build/integration` is 9 commits ahead and 0 behind `main`. PR #31 is open, targets `build/integration`, and GitHub reports it mergeable; its head branch is 4 commits behind the base. |
-| Dependency install | Done in CI only | Workflow runs #182, #202 and #203 installed dependencies successfully. No repository-backed shell session is available for a local install. |
+| Git history / branches / PRs | Done | Main latest commit `3bf11f7`. `build/integration` is 10 commits ahead and 0 behind `main`. PR #31 is open, targets `build/integration`, and its head branch is 4 commits behind the base. |
+| Dependency install | Done in CI only | Workflow runs #182, #202, #203 and #204 installed dependencies successfully. No repository-backed shell session is available for a local install. |
 | Tests on main baseline | Not configured | Main `package.json` has no `test` script. Do not describe the original baseline as having a unit-test suite. |
 | Tests on theme-review branch | Done in CI | PR workflow run #199 includes the Unit tests step and completed successfully. The branch adds 9 Node built-in regression tests. |
-| TypeScript / contrast / links / build / bundle | Done in CI | Main baseline run #182 and integration runs #202 and #203 passed all five checks. PR branch run #199 passed these plus the 9-test suite. |
+| TypeScript / contrast / links / build / bundle | Done in CI | Main baseline run #182 and integration runs #202, #203 and #204 passed all five checks. PR branch run #199 passed these plus the 9-test suite. |
 | CI on PRs into integration | Done | `.github/workflows/website-checks.yml` on `build/integration` includes `pull_request` and `push` filters for `build/integration`. |
 | Local verification | Not run | No local checkout, terminal or package install is exposed in this session. CI evidence is used instead. |
 | Browser / Playwright QA | Not run | Available browser connector is read-only tab inspection; no Playwright or interactive browser-control tool is exposed. |
@@ -50,7 +50,8 @@ Goal: add authentic local previews of the six live Helmology applications and a 
 Baseline CI evidence:
 - Main baseline: GitHub Actions run #182, ID `50004493773`, commit `3bf11f7fa272dc160242ad1eeebace936fe5809a`; dependency install, TypeScript, contrast, links, production build and bundle budget passed.
 - Integration: run #202, ID `50013536274`, commit `2d3d4db001d8874cfb9b35ffeee79e01d3823981`; dependency install, TypeScript, contrast, links, production build and bundle budget passed.
-- Progress-ledger update: run #203, ID `50029887921`, commit `21e317acfdba0499f956077316d5a75084662020`; dependency install, TypeScript, contrast, links, production build and bundle budget passed.
+- Progress-ledger update: run #203, ID `50029887921`, commit `21e317acfdba0499f956077316d5a75084662020`; all integration checks passed.
+- Progress-ledger update: run #204, ID `50030065141`, commit `ef92f12f5f9730d98272e34e7013de39047748ae`; all integration checks passed.
 - Theme-review PR: run #199, ID `50013077886`, commit `c7525ed84321af398808c58936e2b50547ba18c7`; Unit tests, TypeScript, contrast, links, production build and bundle budget all passed.
 
 ## Phase status
@@ -78,9 +79,9 @@ Baseline CI evidence:
 ## Work log
 
 - 2026-12-17: Re-read repository metadata, recent main history, README, AGENTS, package scripts and the integration progress ledger. Confirmed no `PLAN.md` or `CLAUDE.md`.
-- 2026-12-17: Confirmed `build/integration` is 9 commits ahead of main and not behind it; integration CI runs #202 and #203 are green.
+- 2026-12-17: Confirmed `build/integration` is 10 commits ahead of main and not behind it; integration CI runs #202, #203 and #204 are green.
 - 2026-12-17: Compared `phase/review-theme-hardening` with `build/integration`: the review branch is 28 commits ahead and 4 behind; it contains the 7-row review findings, theme hardening, iframe sandbox and 9 regression tests. It has not been merged into integration.
-- 2026-12-17: Confirmed PR #31 is open, targets `build/integration`, and is currently reported mergeable. PR CI run #199 passed all 9 Node tests, TypeScript, contrast, links, production build and bundle budget.
+- 2026-12-17: Confirmed PR #31 is open, targets `build/integration`, and its checks run #199 passed all 9 Node tests, TypeScript, contrast, links, production build and bundle budget.
 - 2026-12-17: Corrected PR #31 description to record the actual Cloudflare preview failure and current branch status.
 - 2026-12-17: Read the Cloudflare bot comment and fetched the associated build details/logs. Preview failed before compilation because configured root directory `helmology.com` was not found. This is a hosting/build configuration issue; left unchanged.
 - 2026-12-17: Checked Firecrawl current balance; 0 credits remain, with billing period ending 2026-12-28 05:55:42 UTC. No asset transfer attempted after this check.
