@@ -17,7 +17,7 @@ on:
       - docs/homepage-photography-review.md
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: homepage-photography-${{ github.ref }}
@@ -26,9 +26,12 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout phase branch
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
 
       - name: Download licensed source photographs
         run: |
@@ -41,11 +44,11 @@ jobs:
           curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/39621568/pexels-photo-39621568.jpeg?cs=srgb&dl=pexels-oleksiy-konstantinidi-2147541276-39621568.jpg&fm=jpg' -o /tmp/helmology-source/port-vessel.jpg
           curl -fL --retry 3 --retry-delay 2 'https://upload.wikimedia.org/wikipedia/commons/8/8f/MSC_IRINA_TRIVANDRUM_PORT_HD.jpg' -o /tmp/helmology-source/vizhinjam.jpg
 
-      - name: Optimise to WebP
+      - name: Optimise and record asset metadata
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install --yes webp
+          sudo apt-get install --yes webp python3-pil
           cwebp -quiet -q 82 -resize 2400 0 /tmp/helmology-source/hero.jpg -o public/images/hero-cargo-ship.webp
           cwebp -quiet -q 80 -resize 1800 0 /tmp/helmology-source/open-ocean.jpg -o public/images/support-open-ocean-cargo-ship.webp
           cwebp -quiet -q 80 -resize 1800 0 /tmp/helmology-source/aerial-vessel.jpg -o public/images/support-aerial-cargo-ship.webp
@@ -57,6 +60,39 @@ jobs:
           sha256sum public/images/*.webp
           test "$(find public/images -maxdepth 1 -name '*.webp' | wc -l)" -eq 5
 
+          python3 - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          from PIL import Image
+
+          files = sorted(Path("public/images").glob("*.webp"))
+          assert len(files) == 5, f"Expected 5 WebP assets, found {len(files)}"
+          rows = []
+          for path in files:
+              with Image.open(path) as image:
+                  dimensions = f"{image.width} × {image.height}"
+              digest = sha256(path.read_bytes()).hexdigest()
+              rows.append(f"| `{path.name}` | {dimensions} | {path.stat().st_size:,} | `{digest}` |")
+
+          manifest = Path("docs/image-licences.md")
+          content = manifest.read_text()
+          marker = "## Generated asset metadata"
+          if marker in content:
+              content = content.split(marker, 1)[0].rstrip()
+          metadata = [
+              "",
+              marker,
+              "",
+              "Measured from the generated local WebP files in the Phase 1 review workflow.",
+              "",
+              "| File | Dimensions | Bytes | SHA-256 |",
+              "| --- | ---: | ---: | --- |",
+              *rows,
+              "",
+          ]
+          manifest.write_text(content.rstrip() + "\n" + "\n".join(metadata))
+          PY
+
       - name: Upload review artifact
         uses: actions/upload-artifact@v4
         with:
@@ -64,3 +100,18 @@ jobs:
           path: public/images/*.webp
           if-no-files-found: error
           retention-days: 14
+
+      - name: Commit reviewed local assets
+        env:
+          BRANCH_NAME: ${{ github.event.pull_request.head.ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/*.webp docs/image-licences.md
+          if git diff --cached --quiet; then
+            echo "No image asset changes to commit."
+            exit 0
+          fi
+          git commit -m "assets: add licensed maritime photography"
+          git push origin "HEAD:${BRANCH_NAME}"
