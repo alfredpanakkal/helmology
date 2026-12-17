@@ -135,7 +135,7 @@ export const apps: readonly HelmApp[] = [
       "Check all results against approved publications and vessel procedures before using them for navigation.",
     ],
     stack:
-      "Browser-based HTML, CSS and JavaScript calculators. Calculations run locally on the device.",
+      "Browser-based bridge calculators. Calculations run locally on the device.",
   },
 ];
 
