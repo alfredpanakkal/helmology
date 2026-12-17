@@ -6,6 +6,11 @@ import {
   watchSystemTheme,
 } from "../src/lib/theme-preference.mjs";
 
+test("valid stored theme values are preserved", () => {
+  const storage = { getItem: () => "dark" };
+  assert.equal(readThemePreference("theme", "system", () => storage), "dark");
+});
+
 test("invalid stored theme values fall back to the configured default", () => {
   const storage = { getItem: () => "unexpected" };
   assert.equal(readThemePreference("theme", "system", () => storage), "system");
