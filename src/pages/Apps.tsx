@@ -14,7 +14,14 @@ function ProductVisual({
   href: string;
   previewHref?: string;
 }) {
-  if (id !== "warning" && id !== "ports" && id !== "almanac" && id !== "seatime" && id !== "pomodoro") {
+  if (
+    id !== "warning" &&
+    id !== "ports" &&
+    id !== "almanac" &&
+    id !== "seatime" &&
+    id !== "pomodoro" &&
+    id !== "tools"
+  ) {
     return null;
   }
 
@@ -38,7 +45,7 @@ export function Apps() {
             className="mt-4 text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground"
             data-enter="1"
           >
-            Applications for navigational warnings, port research, voyage records and timed focus sessions.
+            Applications for navigational warnings, port research, celestial navigation, bridge calculations and voyage records.
           </h1>
           <p className="reading-measure mt-6 text-[length:var(--type-lead)] leading-relaxed text-muted-foreground" data-enter="2">
             The catalogue below explains what each application currently does, where its information comes from and which limits matter when using it.

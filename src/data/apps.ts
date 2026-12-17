@@ -115,6 +115,28 @@ export const apps: readonly HelmApp[] = [
     stack:
       "Browser-based Pomodoro timer with locally generated focus soundscapes.",
   },
+  {
+    id: "tools",
+    name: "Helm.Tools",
+    status: "Live",
+    href: "https://tools.helmology.com/",
+    summary:
+      "Seven browser-based bridge calculators for ETA, waypoint timing, speed, interpolation, anchorage swing radius, wind and CPA/TCPA.",
+    metadataPrimary: "7 bridge calculators",
+    problem:
+      "Bridge calculations often mean switching between separate references or working through repeated arithmetic. Helm.Tools brings a set of common passage-planning and bridge-work calculators into one browser-based workspace.",
+    features: [
+      "Calculate ETA across multiple speed intervals and estimate arrival times at route waypoints.",
+      "Convert distance, time and speed, and interpolate between two reference values.",
+      "Estimate anchorage swinging radius from ship length and anchor cable paid out.",
+      "Calculate true and apparent wind from ship movement and observed wind.",
+      "Assess relative motion with CPA/TCPA calculations and a visual plot.",
+      "Run calculations locally in the browser.",
+      "Check all results against approved publications and vessel procedures before using them for navigation.",
+    ],
+    stack:
+      "Browser-based bridge calculators. Calculations run locally on the device.",
+  },
 ];
 
 export const seriesProjects: readonly HelmSeriesProject[] = [
