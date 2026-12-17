@@ -178,3 +178,12 @@ Phase 0 status: Done. The only repository mutation in this recheck is this ledge
 ### Next phase: Phase 2 — authentic application screenshots
 
 Capture genuine desktop and mobile screenshots for HELM.Warning, HELM.Ports, HELM.Almanac, HELM.Seatime, HELM.Pomodoro and HELM.Tools. Use a clean browser context, no personal data, consistent 16:9 desktop card captures, and a separate mobile review set. Store only approved optimised local screenshots; no generated mockups or competitor images.
+
+
+## Additional user-selected photography — 2026-12-17
+
+- Added five more Pexels supporting photographs under `public/images/supporting/`: container port, nautical chart/tools, ship radar at sunset, bridge view and container ship underway.
+- Source pages, photographer credits and licence references were verified and recorded in `docs/image-licences.md`.
+- GitHub Actions preparation workflow run #1 downloaded the Pexels originals, generated 1800 px WebP derivatives and committed the five assets. All five were committed successfully; total additional payload is 1,397,780 bytes (approximately 1.33 MiB).
+- The one-off workflow is temporary and will be removed after its output is verified. No homepage code, product cards, DNS, hosting or deployment settings changed.
+- Phase 1 asset library is expanded. Phase 4 still owns placement of selected supporting photos into homepage sections; no image references have been added yet.
