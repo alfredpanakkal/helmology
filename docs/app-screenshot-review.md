@@ -26,6 +26,8 @@ Each app is captured at four viewports:
 
 The desktop captures are converted to WebP for review. Mobile and tablet PNGs are retained in the workflow artifact for responsive inspection.
 
+The capture workflow is triggered by updates to the Phase 2 branch. It uploads a review artifact only; no screenshot binaries are committed until they have been inspected.
+
 ## Review checklist
 
 1. Confirm all six app interfaces loaded successfully and the captures show the actual applications, not error pages or marketing-only fallbacks.
