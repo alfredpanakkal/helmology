@@ -127,7 +127,7 @@ for (const requiredUrl of [
   "https://navarea.helmology.com/",
   "https://ports.helmology.com/",
   "https://seatime.helmology.com/",
-  "https://pomodoro.helmology.com/",
+  "https://pomodoro.helmology.com/",\n  "https://tools.helmology.com/",
 ]) {
   if (!llms.includes(requiredUrl)) {
     failures.push(`public/llms.txt: missing public URL ${requiredUrl}`);
