@@ -4,69 +4,81 @@ Last updated: 2026-12-17 (Asia/Kuala_Lumpur)
 
 ## Scope and plan source
 
-No `PLAN.md` exists on `main`, and the request supplied a placeholder rather than a repository path. This ledger reconstructs the approved homepage visual-assets plan from the preceding project conversation; it does not expand the scope.
+No `PLAN.md` exists on `main`; the request supplied a placeholder instead of a path or pasted plan. This plan is reconstructed from the approved project conversation and is limited to the homepage visual-assets refresh.
 
-Goal: refresh Helmology.com with authentic previews of its six live applications and a properly licensed maritime hero image, while preserving the existing visual system, static multi-page architecture, SEO, accessibility, and performance budgets.
+Goal: add authentic local previews of the six live Helmology applications and a properly licensed maritime hero image, preserving the current minimal design system, static multi-page architecture, SEO, accessibility and performance budgets.
 
-Planned phases:
-1. Capture and source the six product screenshots and maritime photograph; verify image licensing; stage assets locally with a licence manifest.
-2. Integrate the local assets into the homepage/product preview components using existing design tokens and responsive behavior.
-3. Verify desktop/mobile rendering, accessibility, internal links, bundle budgets, CI and preview deployment; resolve findings.
-4. Perform a fresh whole-codebase review, record findings in `REVIEW_FINDINGS.md`, fix Critical/Major issues, and prepare the final integration PR to `main`.
+### Phases and verification
 
-## Step 0 — baseline and repository state
+1. **Capture and license assets**
+   - Capture desktop and mobile views of all six live applications.
+   - Source one maritime hero photograph and verify its reuse licence.
+   - Commit optimized local assets and `docs/image-licences.md`.
+   - Verify file presence, dimensions, formats, attribution/terms and no temporary third-party screenshot URLs.
+2. **Integrate homepage assets**
+   - Inspect the existing homepage and product-preview components.
+   - Add the local assets using existing design tokens and responsive behavior; keep the existing app catalogue as the single source of truth.
+   - Verify all six product previews, responsive layout, image alt text, loading behavior and no unrelated redesign.
+3. **Quality verification**
+   - Run tests, TypeScript, contrast, internal links, production build and bundle-size checks.
+   - Inspect desktop/mobile in a real browser, check keyboard and touch behavior, and verify a successful PR preview.
+   - Fix regressions and record evidence.
+4. **Whole-codebase review and delivery**
+   - Open the final integration PR to `main`.
+   - Obtain a fresh-context review where available; run security review where a suitable tool exists.
+   - Review the entire repository, document findings in `REVIEW_FINDINGS.md`, fix Critical/Major findings and add regression tests.
+   - Re-run checks, review the fixes, merge only after required gates, then verify the main commit and production deployment.
+
+## Step 0 — repository state and baseline
 
 | Item | Status | Evidence |
 |---|---|---|
-| Repository / default branch | Done | `alfredpanakkal/helmology`, default branch `main`. |
-| Plan file | Partial | `PLAN.md` is absent. Plan reconstructed from the approved project conversation and recorded above. |
-| Progress log | Done | Created this `PROGRESS.md` on `build/integration`. |
-| README / agent instructions | Done | Read `README.md` and `AGENTS.md`. `CLAUDE.md` is absent. |
-| Git history / branches / open PRs | Done | Latest main commit `3bf11f7`; no open PRs. `feat/homepage-visual-assets` is empty and identical to main; `feat/live-product-previews` is 32 commits behind and not reused. |
-| Integration branch | Done | Created `build/integration` from `main` at `3bf11f7fa272dc160242ad1eeebace936fe5809a`. |
-| Dependency installation | Done (CI baseline) | Latest `Website checks` run #182 installed dependencies successfully. No local checkout/CLI session was available to repeat locally. |
-| Tests | Done on review branch | Main baseline had no test script; PR #31 adds a Node built-in suite (9 tests) without a third-party framework. |
-| TypeScript check | Done (CI baseline) | Run #182 step `TypeScript check` passed. |
-| Contrast check | Done (CI baseline) | Run #182 step `Theme contrast check` passed. |
-| Internal link check | Done (CI baseline) | Run #182 step `Internal link check` passed. |
-| Production build | Done (CI baseline) | Run #182 step `Production build` passed. |
-| Bundle-size check | Done (CI baseline) | Run #182 step `Bundle size budget` passed. |
-| PR CI targeting integration | Done | Updated `.github/workflows/website-checks.yml` to trigger on PRs and pushes targeting `build/integration`; push run #183 passed. |
-| Preview deployment | Blocked | Vercel reports that no project is linked to this repository/commit, so no PR preview can be produced. No hosting settings were changed. |
+| Repository / default branch | Done | `alfredpanakkal/helmology`; default branch `main`. |
+| Plan file | Partial | `PLAN.md` is absent. Plan reconstructed above; this is a scope limitation. |
+| Progress log | Done | This file is maintained on `build/integration`. |
+| README / agent instructions | Done | Read current `main` versions of `README.md` and `AGENTS.md`; `CLAUDE.md` is absent. |
+| Git history / branches / PRs | Partial | Main latest commit `3bf11f7`. `build/integration` is 8 commits ahead and 0 behind main. Existing `phase/review-theme-hardening` is 28 commits ahead and 4 behind `build/integration`. PR #31 is confirmed by its GitHub conversation URL and Cloudflare bot comment; search indexing did not return it in the open-PR query. |
+| Dependency install | Done in CI only | Workflow run #182 and run #202 installed dependencies successfully. No repository-backed shell session is available for a local install. |
+| Tests on main baseline | Not configured | Main `package.json` has no `test` script. Do not describe the original baseline as having a unit-test suite. |
+| Tests on theme-review branch | Done in CI | PR workflow run #199 includes the Unit tests step and completed successfully. The branch adds 9 Node built-in regression tests. |
+| TypeScript / contrast / links / build / bundle | Done in CI | Main baseline run #182 and integration run #202 passed all five checks. PR branch run #199 passed these plus the 9-test suite. |
+| CI on PRs into integration | Done | `.github/workflows/website-checks.yml` on `build/integration` includes `pull_request` and `push` filters for `build/integration`. |
+| Local verification | Not run | No local checkout, terminal or package install is exposed in this session. CI evidence is used instead. |
+| Browser / Playwright QA | Not run | Available browser connector is read-only tab inspection; no Playwright or interactive browser-control tool is exposed. |
+| PR preview | Blocked | Cloudflare Workers Builds attempted a preview build for PR #31 and failed before build execution: `Failed: root directory not found`. The trigger is configured with root directory `helmology.com`, but the repository content is at the repository root. Correcting that trigger is a hosting/build configuration change and is outside the authorized scope. |
 
-Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, run #182), commit `3bf11f7fa272dc160242ad1eeebace936fe5809a`; job `verify` completed successfully with every listed step green. These are CI results, not local command results.
+Baseline CI evidence:
+- Main baseline: GitHub Actions run #182, ID `50004493773`, commit `3bf11f7fa272dc160242ad1eeebace936fe5809a`; dependency install, TypeScript, contrast, links, production build and bundle budget passed.
+- Integration: run #202, ID `50013536274`, commit `2d3d4db001d8874cfb9b35ffeee79e01d3823981`; dependency install, TypeScript, contrast, links, production build and bundle budget passed. This branch does not yet include the theme-review test suite.
+- Theme-review PR: run #199, ID `50013077886`, commit `c7525ed84321af398808c58936e2b50547ba18c7`; Unit tests, TypeScript, contrast, links, production build and bundle budget all passed.
 
 ## Phase status
 
 | Phase | Status | Evidence / remaining work |
 |---|---|---|
-| 1. Capture and license assets | Partial | Desktop and mobile captures exist for all six live apps (12 captures). Pexels maritime image source and commercial-use licence were checked. Binary transfer into repository is still blocked; no assets have been committed. |
-| 2. Homepage asset integration | Not started | Requires verified local image files and inspection of existing preview implementation. |
-| 3. Responsive/quality/preview verification | Not started | Must run after implementation. |
-| 4. Whole-codebase review and final integration | Partial | Preliminary review/fixes are in PR [#31](https://github.com/alfredpanakkal/helmology/pull/31); 7 findings are documented and fixed, with 9 regression tests. Final full review and merge remain gated on a preview and completion of the visual-assets phases. |
+| 1. Capture and license assets | Partial | 12 desktop/mobile captures were previously captured for the six apps and a Pexels maritime photo/licence was checked. No image binaries have been committed; no licence manifest exists. Firecrawl currently reports 0 remaining credits (1000 plan credits; period ends 2026-12-28 05:55:42 UTC), so asset transfer is blocked. |
+| 2. Homepage asset integration | Not started | Requires the verified local image files from Phase 1. Do not ship temporary Firecrawl URLs or fabricate screenshots. |
+| 3. Responsive / quality / preview verification | Partial | CI is green for the existing branch changes, but no visual QA or successful PR preview has been verified. Cloudflare build fails at root-directory discovery. |
+| 4. Whole-codebase review and delivery | Partial | `REVIEW_FINDINGS.md` on `phase/review-theme-hardening` records 7 findings (2 Major, 5 Minor), all marked fixed. This is author self-review only, not an independent fresh-context review. PR #31's checks pass, but its Cloudflare preview build fails and the branch is 4 commits behind integration. No final PR to main exists. |
 
-## Decisions and risks
+## Decisions, blockers and stop-list boundaries
 
-- Ruling: no speculative redesign; retain the current minimal Helmology design system and existing static multi-page architecture.
-- Ruling: only ship locally stored, verified assets; do not use temporary Firecrawl URLs or externally hosted preview screenshots in production.
-- Ruling: mobile screenshots are QA evidence unless the implementation demonstrates a clear need to ship them.
-- Risk: Firecrawl connected-app credits are exhausted until 2026-12-18 05:55:42 UTC, preventing screenshot/photo binary transfer. The asset transfer attempt was rejected for insufficient credits; do not retry until the allowance refreshes.
-- Risk: Vercel reports no project linked to this repository or commit, and the connected Cloudflare account has no Pages projects. The existing `helmology` Worker deployments are Wrangler-sourced, with no Git-based preview deployment configured. PR #31 remains open and unmerged despite green CI because preview verification is a required merge gate.
-- Ruling: a preliminary independent codebase-hardening PR was completed while the image-transfer blocker is unresolved. It is kept separate from the homepage visual-assets phase and must pass the preview gate before merging.
-- Risk: local package scripts cannot be executed until a repository-backed shell workspace is available. Use GitHub Actions CI as the verification source meanwhile; do not claim local checks ran.
-- Hosting, DNS, domains, environment variables and production configuration remain out of scope.
+- Ruling: preserve the current Helmology design system and static multi-page architecture; do not redesign.
+- Ruling: ship only locally stored, verified assets. Temporary Firecrawl screenshot URLs are not production assets.
+- Ruling: mobile screenshots are QA evidence unless implementation demonstrates a concrete need to ship them.
+- Ruling: use CI evidence where a local repository shell is unavailable; state this limitation rather than claiming local checks ran.
+- Blocker: Firecrawl balance is 0. No asset binaries or licence manifest are in the repository.
+- Blocker: Cloudflare Workers Build trigger root directory is `helmology.com`, which does not exist in the repository. The failed preview build is confirmed by Cloudflare build UUID `0e86290a-ab91-44fb-ad25-8f9258565d89`; logs say `Failed: root directory not found`. The expected correction is to set the trigger root directory to the repository root, but this changes hosting/build settings. No such change was made.
+- Ruling: do not change Cloudflare build triggers, hosting settings, DNS, domains, environment variables, production deployment configuration or secrets without the user's explicit approval.
+- Ruling: do not merge PR #31 while its preview gate is failing. Do not force-push or rewrite the diverged feature branch.
+- No third-party dependencies were added in the existing theme-review branch; its tests use Node's built-in runner.
 
 ## Work log
 
-- 2026-12-17: Inspected repository metadata, recent history, branches, open PRs, README, AGENTS, package scripts, homepage, product preview and catalogue source.
-- 2026-12-17: Confirmed baseline CI run #182 green.
-- 2026-12-17: Created `build/integration` from current `main`.
-- 2026-12-17: Reused the existing empty `feat/homepage-visual-assets` branch and fast-forwarded it to the integration head; no prior work was overwritten.
-- 2026-12-17: Added `build/integration` to the Website checks workflow pull-request and push filters. GitHub Actions run #183 completed successfully on commit `57d8565821d185870104b3371f93541dca965dcb` (dependency install, TypeScript, contrast, links, build and bundle budget all passed).
-
-- 2026-12-17: Opened PR [#31](https://github.com/alfredpanakkal/helmology/pull/31) targeting `build/integration` for independent review fixes. Initial TDD runs reproduced missing theme behavior and the 404 contrast defect; final CI run #199 passed all 9 Node tests, TypeScript, contrast, internal links, production build and bundle budget.
-- 2026-12-17: Added `REVIEW_FINDINGS.md` on PR #31; 7 findings (2 Major, 5 Minor) are fixed. Author self-review performed; no fresh reviewer/subagent tool is available.
-- 2026-12-17: Confirmed Vercel has no linked project for this repository/commit and Cloudflare has no Pages projects. Existing `helmology` Worker deployments are Wrangler-sourced; no Git preview is configured. PR #31 is deliberately left open and unmerged pending the required preview.
-- 2026-12-17: Added a regression test for the unsandboxed product preview iframe, reproduced the missing restriction in CI, and added `sandbox="allow-scripts allow-same-origin allow-forms"`.
-- 2026-12-17: Final PR #31 CI run #199 passed all 9 Node tests, TypeScript, contrast, internal links, production build and bundle budget.
-- 2026-12-17: Firecrawl asset transfer retry was rejected because connected-app credits are exhausted; no image files or temporary screenshot URLs were added to the repository.
+- 2026-12-17: Re-read repository metadata, recent main history, README, AGENTS, package scripts and the integration progress ledger. Confirmed no `PLAN.md` or `CLAUDE.md`.
+- 2026-12-17: Confirmed `build/integration` is 8 commits ahead of main and not behind it; its CI run #202 is green.
+- 2026-12-17: Compared `phase/review-theme-hardening` with `build/integration`: the review branch is 28 commits ahead and 4 behind; it contains the 7-row review findings, theme hardening, iframe sandbox and 9 regression tests. It has not been merged into integration.
+- 2026-12-17: Confirmed PR #31 CI run #199 is green across unit tests, TypeScript, contrast, links, production build and bundle budget.
+- 2026-12-17: Read the Cloudflare bot comment and fetched the associated build details/logs. Preview failed before compilation because configured root directory `helmology.com` was not found. This is a hosting/build configuration issue; left unchanged.
+- 2026-12-17: Checked Firecrawl current balance; 0 credits remain, with billing period ending 2026-12-28 05:55:42 UTC. No asset transfer attempted after this check.
+- 2026-12-17: No production, DNS, hosting, environment or secret changes made.
