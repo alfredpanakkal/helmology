@@ -40,25 +40,12 @@ The photographer has dedicated the work to the public domain under CC0 1.0. Attr
 
 ## Generated asset metadata
 
-Measured from the final local WebP derivatives. SHA-256 values are checksums of the committed files.
+Measured from the generated local WebP files in the Phase 1 review workflow.
 
-| File | Output dimensions | Bytes | SHA-256 |
+| File | Dimensions | Bytes | SHA-256 |
 | --- | ---: | ---: | --- |
 | `hero-cargo-ship.webp` | 2400 × 1379 | 211,816 | `0ea0b5d354a86107fad2b01f4e56821b904a8c3868db8f9abcd3f66e490f5347` |
-| `support-open-ocean-cargo-ship.webp` | 1800 × 1200 | 139,240 | `31292b7916414cdabae93875d97a1747acbe222a2a9d3a7e66133f01ec03035d` |
 | `support-aerial-cargo-ship.webp` | 1800 × 1012 | 453,132 | `7cc35430986007de153ec3d6fc59029fb29b592adb40ffb391b64ae76295eca2` |
-| `support-port-container-ship.webp` | 1800 × 1200 | 118,246 | `0ca3567203b2ed36fd140321eb06c3c9d97b1f065919046ff17124bbe1029e39` |
-| `support-vizhinjam-msc-irina.webp` | 1600 × 744 | 92,508 | `ec8c0eb943db1ee7aa5f6dbb905ac19840b2750058e513247866c8fa4d527e83` |
-
-## Review status
-
-- [x] Individual source pages and reuse terms checked.
-- [x] All five source files downloaded.
-- [x] WebP derivatives generated and dimensions verified.
-- [x] All five images visually inspected; no watermarks found.
-- [x] Hero composition selected after rejecting the first, more distant candidate.
-- [x] Final binary files committed under `public/images/`.
-- [x] Committed Git blob hashes match the reviewed artifact files.
-- [x] Output dimensions, byte sizes and SHA-256 checksums recorded.
-
-These images are approved for later integration into the homepage. Do not add image references to homepage components until the relevant product-card or supporting-imagery phase.
+| `support-open-ocean-cargo-ship.webp` | 1800 × 1200 | 139,240 | `31292b7916414cdabae93875d97a1747acbe222a2a9d3a7e66133f01ec03035d` |
+| `support-sea-shannon-rotterdam.webp` | 1600 × 1200 | 110,354 | `b7319b309ce903fb384269f9d840fd09ff24e54824274771d68492ef6bffed8d` |
+| `support-vantage-outbound.webp` | 1600 × 1200 | 139,974 | `598fc5f7ebd4adbd7e95a57c661d42bb8eb3d2addb59ccf36dea84513999525a` |
