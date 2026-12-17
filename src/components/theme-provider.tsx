@@ -1,4 +1,9 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
+import {
+  readThemePreference,
+  watchSystemTheme,
+  writeThemePreference,
+} from "@/lib/theme-preference.mjs";
 
 type Theme = "dark" | "light" | "system";
 
@@ -27,36 +32,40 @@ export function ThemeProvider({
   defaultTheme = "system",
   storageKey = "vite-ui-theme",
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme
+  const [theme, setThemeState] = useState<Theme>(() =>
+    readThemePreference(storageKey, defaultTheme, () => window.localStorage),
   );
   const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
     const root = window.document.documentElement;
-    root.classList.remove("light", "dark");
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-    let resolved: "dark" | "light" = "light";
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-      resolved = systemTheme;
-    } else {
-      resolved = theme;
-    }
+    const applyTheme = (resolved: "dark" | "light") => {
+      root.classList.remove("light", "dark");
+      root.classList.add(resolved);
+      setResolvedTheme(resolved);
+    };
 
-    root.classList.add(resolved);
-    setResolvedTheme(resolved);
+    const updateTheme = () => {
+      applyTheme(
+        theme === "system" ? (mediaQuery.matches ? "dark" : "light") : theme,
+      );
+    };
+
+    updateTheme();
+    return watchSystemTheme(theme, mediaQuery, applyTheme);
   }, [theme]);
+
+  const setTheme = (newTheme: Theme) => {
+    writeThemePreference(storageKey, newTheme, () => window.localStorage);
+    setThemeState(newTheme);
+  };
 
   const value = {
     theme,
     resolvedTheme,
-    setTheme: (newTheme: Theme) => {
-      localStorage.setItem(storageKey, newTheme);
-      setTheme(newTheme);
-    },
+    setTheme,
   };
 
   return (
