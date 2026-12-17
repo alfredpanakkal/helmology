@@ -2,7 +2,7 @@
 
 Verification date: 2026-12-17
 
-The five photographs below are stored locally under `public/images/` as WebP derivatives. Individual source pages, creators, dimensions and reuse terms were checked before use. Generated file dimensions, byte sizes and SHA-256 checksums are recorded below.
+The original five photographs are stored under `public/images/`; an additional five supporting photographs are stored under `public/images/supporting/`. All are local WebP derivatives. Individual source pages, creators, dimensions and reuse terms are recorded below. Individual source pages, creators, dimensions and reuse terms were checked before use. Generated file dimensions, byte sizes and SHA-256 checksums are recorded below.
 
 ## Licence terms
 
@@ -62,3 +62,19 @@ Total image payload: 1,054,516 bytes (approximately 1.01 MiB). The largest suppo
 - [x] Output dimensions, byte sizes and SHA-256 checksums recorded.
 
 These images are approved for later integration into the homepage. Do not add image references to homepage components until the relevant product-card or supporting-imagery phase.
+
+
+## Additional supporting photographs — uploaded selection
+
+These five additional photographs were selected by the user from the Pexels source pages listed below. The original files supplied in chat were WebP images despite their `.jpg` filenames. Equivalent source images were downloaded from Pexels and optimised as local WebP derivatives by GitHub Actions workflow run #1 (2026-12-17). Pexels free-use licence applies; photographer credits are retained as provenance.
+
+| Local file | Role | Creator | Source page | Output dimensions | Bytes | Licence |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| `support-container-port-cranes.webp` | Container terminal, cranes and logistics | Andrea Musto | https://www.pexels.com/photo/a-port-with-shipping-containers-and-cranes-13025947/ | 1800 × 1200 | 331,328 | Pexels |
+| `support-nautical-chart-tools.webp` | Nautical chart and traditional plotting tools | Lea Guerette | https://www.pexels.com/photo/nautical-chart-with-navigation-tools-flat-lay-31805295/ | 1800 × 1350 | 561,090 | Pexels |
+| `support-ship-radar-sunset.webp` | Shipboard radar equipment at sunset | Michael Wright | https://www.pexels.com/photo/sunset-view-from-a-ship-s-radar-deck-37440710/ | 1800 × 1200 | 82,086 | Pexels |
+| `support-bridge-view.webp` | View from inside a ship's bridge | Mert Kayalı | https://www.pexels.com/photo/interior-of-pilothouse-in-ship-13716807/ | 1800 × 1200 | 167,864 | Pexels |
+| `support-container-ship-underway.webp` | Container ship underway | Siegfried Poepperl | https://www.pexels.com/photo/cargo-ship-sailing-on-the-ocean-11186162/ | 1800 × 1200 | 255,412 | Pexels |
+
+Original Pexels source files were fetched from the corresponding `images.pexels.com` photo IDs and converted to WebP at quality 84, with a maximum dimension of 1800 px. Total additional payload: 1,397,780 bytes (approximately 1.33 MiB). The nautical-chart image is the largest and should be lazy-loaded below the fold.
+
