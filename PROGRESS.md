@@ -144,3 +144,19 @@ The current assistant session can inspect and update GitHub text files, but does
 | 5. Performance and quality | Partial | GitHub Actions baseline passes; Cloudflare integration-head check fails; preview and browser QA remain open. |
 
 No implementation assets, app code, hosting settings, production configuration, or unmerged work were changed in this reconciliation. The only repository mutation was this progress-ledger update. A workflow run for the ledger-only commit was not yet visible when checked; do not treat it as CI-verified.
+
+---
+
+## Phase 0 verification - 2026-12-17 (phased homepage execution plan)
+
+Independent live recheck in a fresh session against the seven-phase homepage execution plan (Phase 0 preparation, Phases 1-5 implementation, Phases 6-7 review and production delivery). All findings re-verified from the GitHub API, not from session notes:
+
+- Branches verified: main @ 3bf11f7f, build/integration @ 846f2254. The integration branch contains main's tip, so it is 0 commits behind and roughly 17 commits ahead (CI workflow wiring plus progress-ledger documentation only). No merge from main is required and no history was rewritten.
+- Branch and PR inventory rechecked: 33 branches, exactly one open PR, PR #31 (head phase/review-theme-hardening @ c7525ed, base build/integration). The integration tip has moved past the PR base 4dddb17 by about 12 ledger-only commits, so PR #31 is behind integration; it remains separate from the homepage visual work and must be reconciled before the final integration review.
+- PR #31 checks: GitHub Actions verify check is green; the Cloudflare Workers Builds: helmology check fails. This is the same pre-existing deployment blocker documented earlier and stays report-only: no hosting configuration changes without explicit approval.
+- CI triggers confirmed from .github/workflows/website-checks.yml: runs on pull_request and push for both main and build/integration; steps are npm install, npm run lint (tsc --noEmit), check:contrast, check:links, npm run build, check:bundle.
+- Current integration baseline: Actions run #210 (commit 846f2254) completed successfully, so TypeScript, contrast, internal-link, production-build and bundle-budget checks pass on the integration head. There is no test script in package.json; unit tests are not configured on the site repo.
+- One-PR-per-phase workflow decision: confirmed above as the controlling instruction. Phase branches will follow the execution-plan table (feat/homepage-phase-1-photography, -2-screenshots, -3-product-cards, -4-supporting-imagery, -5-quality), each merging into build/integration via its own PR.
+- Session limitations unchanged: no local Node/git runtime and no browser capture capability in this environment; verification relies on GitHub Actions evidence and is disclosed as such.
+
+Phase 0 status: Done. The only repository mutation in this recheck is this ledger update; no code, assets, hosting settings or unmerged work were touched.
