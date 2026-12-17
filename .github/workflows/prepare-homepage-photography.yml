@@ -41,8 +41,8 @@ jobs:
           curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/29215510/pexels-photo-29215510.jpeg?cs=srgb&dl=pexels-izafi-29215510.jpg&fm=jpg' -o /tmp/helmology-source/hero.jpg
           curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/6876835/pexels-photo-6876835.jpeg?cs=srgb&dl=pexels-quang-nguyen-vinh-222549-6876835.jpg&fm=jpg' -o /tmp/helmology-source/open-ocean.jpg
           curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/12530455/pexels-photo-12530455.jpeg?cs=srgb&dl=pexels-kelly-12530455.jpg&fm=jpg' -o /tmp/helmology-source/aerial-vessel.jpg
-          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/39621568/pexels-photo-39621568.jpeg?cs=srgb&dl=pexels-oleksiy-konstantinidi-2147541276-39621568.jpg&fm=jpg' -o /tmp/helmology-source/port-vessel.jpg
-          curl -fL --retry 3 --retry-delay 2 'https://upload.wikimedia.org/wikipedia/commons/8/8f/MSC_IRINA_TRIVANDRUM_PORT_HD.jpg' -o /tmp/helmology-source/vizhinjam.jpg
+          curl -fL --retry 3 --retry-delay 2 'https://upload.wikimedia.org/wikipedia/commons/e/e5/Sea_Shannon_approaching_Port_of_Rotterdam.JPG' -o /tmp/helmology-source/sea-shannon.jpg
+          curl -fL --retry 3 --retry-delay 2 'https://upload.wikimedia.org/wikipedia/commons/b/ba/VANTAGE_-_IMO_9375111_-_at_IJmuiden_Hoogovens,_Port_of_Amsterdam_photo-3.jpg' -o /tmp/helmology-source/vantage.jpg
 
       - name: Optimise and record asset metadata
         run: |
@@ -52,8 +52,8 @@ jobs:
           cwebp -quiet -q 82 -resize 2400 0 /tmp/helmology-source/hero.jpg -o public/images/hero-cargo-ship.webp
           cwebp -quiet -q 80 -resize 1800 0 /tmp/helmology-source/open-ocean.jpg -o public/images/support-open-ocean-cargo-ship.webp
           cwebp -quiet -q 80 -resize 1800 0 /tmp/helmology-source/aerial-vessel.jpg -o public/images/support-aerial-cargo-ship.webp
-          cwebp -quiet -q 80 -resize 1800 0 /tmp/helmology-source/port-vessel.jpg -o public/images/support-port-container-ship.webp
-          cwebp -quiet -q 80 -resize 1600 0 /tmp/helmology-source/vizhinjam.jpg -o public/images/support-vizhinjam-msc-irina.webp
+          cwebp -quiet -q 80 -resize 1600 0 /tmp/helmology-source/sea-shannon.jpg -o public/images/support-sea-shannon-rotterdam.webp
+          cwebp -quiet -q 80 -resize 1600 0 /tmp/helmology-source/vantage.jpg -o public/images/support-vantage-outbound.webp
 
           file public/images/*.webp
           du -h public/images/*.webp
