@@ -25,7 +25,7 @@ Planned phases:
 | Git history / branches / open PRs | Done | Latest main commit `3bf11f7`; no open PRs. `feat/homepage-visual-assets` is empty and identical to main; `feat/live-product-previews` is 32 commits behind and not reused. |
 | Integration branch | Done | Created `build/integration` from `main` at `3bf11f7fa272dc160242ad1eeebace936fe5809a`. |
 | Dependency installation | Done (CI baseline) | Latest `Website checks` run #182 installed dependencies successfully. No local checkout/CLI session was available to repeat locally. |
-| Tests | Not configured | `package.json` has no `test` script or separate unit-test framework. |
+| Tests | Done on review branch | Main baseline had no test script; PR #31 adds a Node built-in suite (9 tests) without a third-party framework. |
 | TypeScript check | Done (CI baseline) | Run #182 step `TypeScript check` passed. |
 | Contrast check | Done (CI baseline) | Run #182 step `Theme contrast check` passed. |
 | Internal link check | Done (CI baseline) | Run #182 step `Internal link check` passed. |
@@ -43,7 +43,7 @@ Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, ru
 | 1. Capture and license assets | Partial | Desktop and mobile captures exist for all six live apps (12 captures). Pexels maritime image source and commercial-use licence were checked. Binary transfer into repository is still blocked; no assets have been committed. |
 | 2. Homepage asset integration | Not started | Requires verified local image files and inspection of existing preview implementation. |
 | 3. Responsive/quality/preview verification | Not started | Must run after implementation. |
-| 4. Whole-codebase review and final integration | Partial | Preliminary review/fixes are in PR [#31](https://github.com/alfredpanakkal/helmology/pull/31); 6 findings are documented and fixed, with 8 regression tests. Final full review and merge remain gated on a preview and completion of the visual-assets phases. |
+| 4. Whole-codebase review and final integration | Partial | Preliminary review/fixes are in PR [#31](https://github.com/alfredpanakkal/helmology/pull/31); 7 findings are documented and fixed, with 9 regression tests. Final full review and merge remain gated on a preview and completion of the visual-assets phases. |
 
 ## Decisions and risks
 
@@ -63,7 +63,9 @@ Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, ru
 - 2026-12-17: Created `build/integration` from current `main`.
 - 2026-12-17: Added `build/integration` to the Website checks workflow pull-request and push filters. GitHub Actions run #183 completed successfully on commit `57d8565821d185870104b3371f93541dca965dcb` (dependency install, TypeScript, contrast, links, build and bundle budget all passed).
 
-- 2026-12-17: Opened PR [#31](https://github.com/alfredpanakkal/helmology/pull/31) targeting `build/integration` for independent review fixes. Initial TDD runs reproduced missing theme behavior and the 404 contrast defect; final CI run #195 passed all 8 Node tests, TypeScript, contrast, internal links, production build and bundle budget.
-- 2026-12-17: Added `REVIEW_FINDINGS.md` on PR #31; 6 findings (2 Major, 4 Minor) are fixed. Author self-review performed; no fresh reviewer/subagent tool is available.
+- 2026-12-17: Opened PR [#31](https://github.com/alfredpanakkal/helmology/pull/31) targeting `build/integration` for independent review fixes. Initial TDD runs reproduced missing theme behavior and the 404 contrast defect; final CI run #199 passed all 9 Node tests, TypeScript, contrast, internal links, production build and bundle budget.
+- 2026-12-17: Added `REVIEW_FINDINGS.md` on PR #31; 7 findings (2 Major, 5 Minor) are fixed. Author self-review performed; no fresh reviewer/subagent tool is available.
 - 2026-12-17: Confirmed Vercel has no linked project for this repository/commit; no preview deployment is available. PR #31 is deliberately left open and unmerged pending the required preview.
+- 2026-12-17: Added a regression test for the unsandboxed product preview iframe, reproduced the missing restriction in CI, and added `sandbox="allow-scripts allow-same-origin allow-forms"`.
+- 2026-12-17: Final PR #31 CI run #199 passed all 9 Node tests, TypeScript, contrast, internal links, production build and bundle budget.
 - 2026-12-17: Firecrawl asset transfer retry was rejected because connected-app credits are exhausted; no image files or temporary screenshot URLs were added to the repository.
