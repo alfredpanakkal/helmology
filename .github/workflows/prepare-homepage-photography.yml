@@ -1,6 +1,13 @@
 name: Prepare homepage photography
 
 on:
+  pull_request:
+    branches:
+      - build/integration
+    paths:
+      - .github/workflows/prepare-homepage-photography.yml
+      - docs/image-licences.md
+      - docs/homepage-photography-review.md
   push:
     branches:
       - feat/homepage-phase-1-photography
@@ -48,7 +55,6 @@ jobs:
           file public/images/*.webp
           du -h public/images/*.webp
           sha256sum public/images/*.webp
-
           test "$(find public/images -maxdepth 1 -name '*.webp' | wc -l)" -eq 5
 
       - name: Upload review artifact
