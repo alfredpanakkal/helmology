@@ -1,35 +1,56 @@
 name: Prepare homepage photography
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - feat/homepage-phase-1-photography
+    paths:
+      - .github/workflows/prepare-homepage-photography.yml
+      - docs/image-licences.md
+      - docs/homepage-photography-review.md
 
 permissions:
   contents: read
+
+concurrency:
+  group: homepage-photography-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   prepare:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout integration
+      - name: Checkout phase branch
         uses: actions/checkout@v4
-        with:
-          ref: build/integration
-      - name: Download and optimise licensed source photographs
+
+      - name: Download licensed source photographs
         run: |
           set -euo pipefail
-          mkdir -p public/images
-          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/20821680/pexels-photo-20821680.jpeg?cs=srgb&dl=pexels-martin-hungerbuhler-1419014-20821680.jpg&fm=jpg' -o /tmp/pexels-container-ship.jpg
-          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/6876835/pexels-photo-6876835.jpeg?cs=srgb&dl=pexels-quang-nguyen-vinh-222549-6876835.jpg&fm=jpg' -o /tmp/pexels-open-ocean.jpg
-          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/12530455/pexels-photo-12530455.jpeg?cs=srgb&dl=pexels-kelly-12530455.jpg&fm=jpg' -o /tmp/pexels-aerial-vessel.jpg
-          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/39621568/pexels-photo-39621568.jpeg?cs=srgb&dl=pexels-oleksiy-konstantinidi-2147541276-39621568.jpg&fm=jpg' -o /tmp/pexels-port-vessel.jpg
+          mkdir -p /tmp/helmology-source public/images
+
+          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/40543111/pexels-photo-40543111.jpeg?cs=srgb&dl=pexels-magda-ehlers-pexels-40543111.jpg&fm=jpg' -o /tmp/helmology-source/hero.jpg
+          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/6876835/pexels-photo-6876835.jpeg?cs=srgb&dl=pexels-quang-nguyen-vinh-222549-6876835.jpg&fm=jpg' -o /tmp/helmology-source/open-ocean.jpg
+          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/12530455/pexels-photo-12530455.jpeg?cs=srgb&dl=pexels-kelly-12530455.jpg&fm=jpg' -o /tmp/helmology-source/aerial-vessel.jpg
+          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/39621568/pexels-photo-39621568.jpeg?cs=srgb&dl=pexels-oleksiy-konstantinidi-2147541276-39621568.jpg&fm=jpg' -o /tmp/helmology-source/port-vessel.jpg
+          curl -fL --retry 3 --retry-delay 2 'https://upload.wikimedia.org/wikipedia/commons/8/8f/MSC_IRINA_TRIVANDRUM_PORT_HD.jpg' -o /tmp/helmology-source/vizhinjam.jpg
+
+      - name: Optimise to WebP
+        run: |
+          set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y webp
-          cwebp -quiet -q 82 -resize 2400 0 /tmp/pexels-container-ship.jpg -o public/images/maritime-hero.webp
-          cwebp -quiet -q 80 -resize 1800 0 /tmp/pexels-open-ocean.jpg -o public/images/maritime-open-ocean.webp
-          cwebp -quiet -q 80 -resize 1800 0 /tmp/pexels-aerial-vessel.jpg -o public/images/maritime-aerial-vessel.webp
-          cwebp -quiet -q 80 -resize 1800 0 /tmp/pexels-port-vessel.jpg -o public/images/maritime-port-vessel.webp
+          sudo apt-get install --yes webp
+          cwebp -quiet -q 82 -resize 2400 0 /tmp/helmology-source/hero.jpg -o public/images/hero-cargo-ship.webp
+          cwebp -quiet -q 80 -resize 1800 0 /tmp/helmology-source/open-ocean.jpg -o public/images/support-open-ocean-cargo-ship.webp
+          cwebp -quiet -q 80 -resize 1800 0 /tmp/helmology-source/aerial-vessel.jpg -o public/images/support-aerial-cargo-ship.webp
+          cwebp -quiet -q 80 -resize 1800 0 /tmp/helmology-source/port-vessel.jpg -o public/images/support-port-container-ship.webp
+          cwebp -quiet -q 80 -resize 1600 0 /tmp/helmology-source/vizhinjam.jpg -o public/images/support-vizhinjam-msc-irina.webp
+
           file public/images/*.webp
           du -h public/images/*.webp
+          sha256sum public/images/*.webp
+
+          test "$(find public/images -maxdepth 1 -name '*.webp' | wc -l)" -eq 5
+
       - name: Upload review artifact
         uses: actions/upload-artifact@v4
         with:
