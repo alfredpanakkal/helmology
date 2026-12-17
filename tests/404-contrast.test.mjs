@@ -36,8 +36,8 @@ test("404 primary action meets WCAG AA contrast in light and dark themes", () =>
   assert.ok(foregroundValue, "primary action must declare a text color");
 
   for (const [theme, block] of [["light", lightBlock], ["dark", darkBlock]]) {
-    const foreground = foregroundValue.startsWith("var(")
-      ? readToken(block, foregroundValue.match(/var\\(--([\\w-]+)\\)/)?.[1] ?? "")
+    const foreground = foregroundValue.startsWith("var(--")
+      ? readToken(block, foregroundValue.slice(6, -1))
       : foregroundValue;
     const background = readToken(block, "accent");
     const ratio = contrastRatio(foreground, background);
