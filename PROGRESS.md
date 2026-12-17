@@ -107,3 +107,40 @@ Baseline CI evidence:
 - 2026-12-17: Reconciled phase statuses against the attached five-phase plan. Corrected the earlier four-phase reconstructed ledger.
 - 2026-12-17: Checked Firecrawl balance: 0 credits remain until 2026-12-28 05:55:42 UTC.
 - 2026-12-17: No production, DNS, hosting, environment, secret or database changes made.
+
+
+## Reconciliation update — 2026-12-17 (latest repository verification)
+
+This section supersedes older point-in-time counts and resolves the workflow conflict using the user's current execution instructions.
+
+### Independently rechecked repository state
+
+- `build/integration` is **13 commits ahead of main and 0 behind**, at `e88cd559f3f68fa7f7c87a742ba1b2b755a03f53`. The net compare to main currently shows only `.github/workflows/website-checks.yml` and `PROGRESS.md`; no homepage imagery or product-card implementation has landed.
+- PR [#31](https://github.com/alfredpanakkal/helmology/pull/31) remains open and targets `build/integration`. Its head is `c7525ed84321af398808c58936e2b50547ba18c7`; current compare reports **28 commits ahead and 9 behind** integration. The PR description's earlier "4 commits behind" note is stale. Do not close, delete, or rewrite this work.
+- The current integration-head Cloudflare check `Workers Builds: helmology` (check run `154246618092`) completed with **failure** at `2026-12-17T10:54:39Z`. GitHub Actions website verification run #206 remains green. This means the deployment/preview gate is not satisfied; it is not merely an old historical blocker.
+- The existing `feat/homepage-visual-assets` branch has no commits unique to the current integration branch (5 commits behind, 0 ahead). `feat/live-product-previews` is 32 commits behind main with no unique commits. Neither should be merged.
+- Existing CI on integration PRs is already configured. Do not add duplicate triggers.
+
+### Workflow decisions
+
+- **One PR per phase** is the controlling instruction. This resolves the older one-PR-versus-per-phase ambiguity; the ambiguity is no longer open.
+- A Playwright capture workflow is a proposed *preparation aid*, not a new plan phase. If implemented, keep it within the relevant screenshot phase branch/PR, capture the six real public applications at the required viewports, and upload artifacts. It must not add a runtime dependency to the website or alter hosting settings.
+- The capture workflow alone does not complete Phase 2: the authentic screenshots still need to be reviewed, transferred into the repository as optimised local assets, and checked for private/personal data.
+- The Cloudflare failure remains report-only with respect to configuration: do not change its root directory, hosting, DNS, environment or deployment settings without explicit approval. Until a preview or another explicitly approved equivalent is available, preview verification remains an open gate. Do not silently redefine the approved definition of done.
+- PR #31 remains separate from the visual work. Re-evaluate its ordering and component overlap during independent review; its current 9-commit drift must be reconciled without rewriting history before any merge decision.
+
+### Current execution limitations
+
+The current assistant session can inspect and update GitHub text files, but does not expose a repository-backed Node.js/Playwright browser session or binary asset upload/download workflow. Therefore it cannot honestly claim local npm checks, live screenshot capture, image optimisation, or interactive browser QA. GitHub Actions CI is usable as verification evidence, but artifact generation is not equivalent to having reviewed and committed the image binaries.
+
+### Updated phase status
+
+| Phase | Status | Current gate |
+|---|---|---|
+| 1. Brand and hero photography | Partial | Obtain and verify actual image binaries, optimise locally, and commit the licence manifest. |
+| 2. Real application screenshots | Partial | Capture and review six real app screenshots; make approved local optimised assets available to the repo. |
+| 3. Homepage product cards | Not started | Depends on Phase 2 screenshots. |
+| 4. Supporting maritime imagery | Not started | Depends on Phase 1 licensed assets. |
+| 5. Performance and quality | Partial | GitHub Actions baseline passes; Cloudflare integration-head check fails; preview and browser QA remain open. |
+
+No implementation assets, app code, hosting settings, production configuration, or unmerged work were changed in this reconciliation.
