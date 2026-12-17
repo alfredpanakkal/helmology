@@ -11,6 +11,7 @@ Reviewer mode: author self-review. No subagent/fresh-session reviewer is availab
 | F-003 | Minor | `src/components/InfoSheet.tsx:85-89`; `src/pages/About.tsx:71` | The shared About copy omitted two live products, Helm.Almanac and Helm.Tools, making the product summary incomplete. | Updated both summaries to cover all six live applications. | Fixed |
 | F-004 | Minor | `src/pages/About.tsx:72` | The WordHighlight accent string did not occur in its text, so the intended emphasis was never rendered. | Changed the accent phrase to the exact `NGA World Port Index` wording present in the text. | Fixed |
 | F-005 | Minor | `README.md:96-107`; `docs/architecture.md:57-65` | Documentation still described the repository as having no test command and CI as running only against main. | Documented the Node built-in test suite and the integration-branch CI filters. | Fixed |
+| F-006 | Minor | `public/404.html` (`.action.primary` dark theme) | The dark-theme 404 primary button used white text on `#8FCBA8`, only 1.86:1 contrast, below WCAG AA. | Added theme-specific `--accent-ink` foreground tokens and a regression test that checks both themes. | Fixed |
 
 ## Review notes
 
