@@ -15,7 +15,8 @@ Helmology is the public directory for the Helm series: maritime-first software b
 | Helm.Ports | Searchable world port directory based on NGA Publication 150 | https://ports.helmology.com/ |
 | Helm.Almanac | Browser-based nautical almanac, celestial-navigation and compass-error tools | https://almanac.helmology.com/ |
 | Helm.Seatime | Voyage records and Indian financial-year day-count planning | https://seatime.helmology.com/ |
-| Helm.Pomodoro | Browser-based focus timer and session tracker | https://pomodoro.helmology.com/ |\n| Helm.Tools | Seven browser-based bridge calculators for ETA, waypoint timing, speed, interpolation, anchorage swing radius, wind and CPA/TCPA | https://tools.helmology.com/ |
+| Helm.Pomodoro | Browser-based focus timer and session tracker | https://pomodoro.helmology.com/ |
+| Helm.Tools | Seven browser-based bridge calculators for ETA, waypoint timing, speed, interpolation, anchorage swing radius, wind and CPA/TCPA | https://tools.helmology.com/ |
 
 ### Coming soon
 
