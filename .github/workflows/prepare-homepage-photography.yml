@@ -37,6 +37,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/helmology-source public/images
+          rm -f public/images/*.webp
 
           curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/29215510/pexels-photo-29215510.jpeg?cs=srgb&dl=pexels-izafi-29215510.jpg&fm=jpg' -o /tmp/helmology-source/hero.jpg
           curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/6876835/pexels-photo-6876835.jpeg?cs=srgb&dl=pexels-quang-nguyen-vinh-222549-6876835.jpg&fm=jpg' -o /tmp/helmology-source/open-ocean.jpg
@@ -108,7 +109,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/images/*.webp docs/image-licences.md
+          git add -A public/images docs/image-licences.md
           if git diff --cached --quiet; then
             echo "No image asset changes to commit."
             exit 0
