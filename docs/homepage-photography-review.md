@@ -1,18 +1,28 @@
-# Phase 1 — photography asset review
+# Phase 1 — photography review record
 
-The phase branch runs the **Prepare homepage photography** workflow automatically when the licence register or workflow changes. It downloads the individually checked source files, converts them to WebP, prints file types, dimensions and sizes, and uploads a review artifact.
+Review date: 2026-12-17
 
-## Review procedure
+## Final selection
 
-1. Open the latest **Prepare homepage photography** run on this branch.
-2. Download the `homepage-photography-review` artifact.
-3. Inspect all five images at desktop and mobile crop ratios.
-4. Confirm that the hero has sufficient negative space for the existing homepage copy and that the supporting images are visually distinct.
-5. Check that no image contains a visible watermark or misleading implied endorsement.
-6. Only after review, commit the approved WebP files under `public/images/`.
-7. Update `docs/image-licences.md` with the final dimensions, byte sizes and SHA-256 checksums.
+The initial hero candidate was rejected because the vessel appeared too small and distant. The final hero is the Pexels photograph by Doğan Alpaslan Demir, showing a general cargo vessel underway on open water. Its 2400 × 1379 WebP derivative has enough open sky and sea to support a wide crop without losing the vessel.
 
-## Expected outputs
+Four supporting photographs were retained:
+
+- Quang Nguyen Vinh — cargo ship underway.
+- K (Pexels) — aerial container-vessel view.
+- Oleksiy Konstantinidi — container vessel at an industrial port.
+- Giridharseeman — MSC Irina arriving at Vizhinjam, Kerala (CC0 1.0).
+
+## Visual checks
+
+- All five derivatives were opened and inspected.
+- No watermarks were visible.
+- The hero vessel remains clearly visible in the wide crop.
+- Supporting images provide distinct open-water, aerial, port and regional contexts.
+- Vessel names and livery appear incidentally in documentary photographs; no affiliation, sponsorship or endorsement is implied.
+- The complete image set is approximately 1 MB. The largest support image is 453 KB and should be lazy-loaded when integrated below the fold.
+
+## Final local files
 
 - `public/images/hero-cargo-ship.webp`
 - `public/images/support-open-ocean-cargo-ship.webp`
@@ -20,4 +30,6 @@ The phase branch runs the **Prepare homepage photography** workflow automaticall
 - `public/images/support-port-container-ship.webp`
 - `public/images/support-vizhinjam-msc-irina.webp`
 
-The workflow is preparation tooling only. It adds no website runtime dependency, does not deploy the site, and does not change hosting configuration. The source register is verified; the images remain candidates until the artifact has been visually inspected and the final binaries are committed.
+The source register, output dimensions, byte sizes and SHA-256 checksums are in `docs/image-licences.md`. The Git blob hashes of all five committed files were compared against the reviewed artifact and matched exactly.
+
+This completes the photography asset preparation only. The images are not yet wired into the homepage; that work belongs to the later product-card and supporting-imagery phases.
