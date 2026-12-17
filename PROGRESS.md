@@ -31,7 +31,7 @@ Planned phases:
 | Internal link check | Done (CI baseline) | Run #182 step `Internal link check` passed. |
 | Production build | Done (CI baseline) | Run #182 step `Production build` passed. |
 | Bundle-size check | Done (CI baseline) | Run #182 step `Bundle size budget` passed. |
-| PR CI targeting integration | Not verified | Existing workflow trigger file has not yet been located; must verify before phase PRs. |
+| PR CI targeting integration | Done | Updated `.github/workflows/website-checks.yml` to trigger on PRs and pushes targeting `build/integration`; push run #183 passed. |
 | Preview deployment | Not verified | Vercel project metadata is available, but no preview for this integration branch exists yet. |
 
 Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, run #182), commit `3bf11f7fa272dc160242ad1eeebace936fe5809a`; job `verify` completed successfully with every listed step green. These are CI results, not local command results.
@@ -50,7 +50,7 @@ Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, ru
 - Ruling: no speculative redesign; retain the current minimal Helmology design system and existing static multi-page architecture.
 - Ruling: only ship locally stored, verified assets; do not use temporary Firecrawl URLs or externally hosted preview screenshots in production.
 - Ruling: mobile screenshots are QA evidence unless the implementation demonstrates a clear need to ship them.
-- Risk: Firecrawl browser sessions previously hit a two-concurrent-session limit, preventing screenshot/photo binary transfer. Retry a different transfer path before treating Phase 1 as complete.
+- Risk: Firecrawl connected-app credits are exhausted until 2026-12-18 05:55 UTC, preventing screenshot/photo binary transfer. Do not retry Firecrawl until the allowance refreshes; pursue another verified transfer path if available.
 - Risk: local package scripts cannot be executed until a repository-backed shell workspace is available. Use GitHub Actions CI as the verification source meanwhile; do not claim local checks ran.
 - Hosting, DNS, domains, environment variables and production configuration remain out of scope.
 
@@ -59,3 +59,4 @@ Baseline workflow evidence: GitHub Actions run `50004493773` (Website checks, ru
 - 2026-12-17: Inspected repository metadata, recent history, branches, open PRs, README, AGENTS, package scripts, homepage, product preview and catalogue source.
 - 2026-12-17: Confirmed baseline CI run #182 green.
 - 2026-12-17: Created `build/integration` from current `main`.
+- 2026-12-17: Added `build/integration` to the Website checks workflow pull-request and push filters. GitHub Actions run #183 completed successfully on commit `57d8565821d185870104b3371f93541dca965dcb` (dependency install, TypeScript, contrast, links, build and bundle budget all passed).
