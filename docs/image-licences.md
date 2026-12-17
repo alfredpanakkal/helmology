@@ -48,6 +48,9 @@ The photographer has dedicated the work to the public domain under CC0 1.0. Attr
 
 The source metadata is verified; the assets remain candidates until the workflow artifact is inspected and the final local derivatives are committed. Do not reference these filenames from the homepage until that review is complete.
 
+
+- [x] Replaced the first review's branded Maersk/MSC candidates with unbranded CC0 Sea Shannon and Vantage photographs; the preparation workflow now clears stale WebP outputs before rebuilding the five-file set.
+
 ## Generated asset metadata
 
 Measured from the generated local WebP files in the Phase 1 review workflow.
