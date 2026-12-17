@@ -60,5 +60,5 @@ Measured from the generated local WebP files in the Phase 1 review workflow.
 | `hero-cargo-ship.webp` | 2400 × 1379 | 211,816 | `0ea0b5d354a86107fad2b01f4e56821b904a8c3868db8f9abcd3f66e490f5347` |
 | `support-aerial-cargo-ship.webp` | 1800 × 1012 | 453,132 | `7cc35430986007de153ec3d6fc59029fb29b592adb40ffb391b64ae76295eca2` |
 | `support-open-ocean-cargo-ship.webp` | 1800 × 1200 | 139,240 | `31292b7916414cdabae93875d97a1747acbe222a2a9d3a7e66133f01ec03035d` |
-| `support-port-container-ship.webp` | 1800 × 1200 | 118,246 | `0ca3567203b2ed36fd140321eb06c3c9d97b1f065919046ff17124bbe1029e39` |
-| `support-vizhinjam-msc-irina.webp` | 1600 × 744 | 92,508 | `ec8c0eb943db1ee7aa5f6dbb905ac19840b2750058e513247866c8fa4d527e83` |
+| `support-sea-shannon-rotterdam.webp` | 1600 × 1200 | 110,354 | `b7319b309ce903fb384269f9d840fd09ff24e54824274771d68492ef6bffed8d` |
+| `support-vantage-outbound.webp` | 1600 × 1200 | 139,974 | `598fc5f7ebd4adbd7e95a57c661d42bb8eb3d2addb59ccf36dea84513999525a` |
