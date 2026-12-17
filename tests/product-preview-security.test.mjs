@@ -8,7 +8,9 @@ const source = readFileSync(
 );
 
 test("embedded product previews restrict top-level navigation", () => {
-  const iframe = source.match(/<iframe[\\s\\S]*?\\/>/)?.[0];
+  const start = source.indexOf("<iframe");
+  const end = source.indexOf("/>", start);
+  const iframe = start >= 0 && end >= start ? source.slice(start, end + 2) : "";
   assert.ok(iframe, "product preview iframe must exist");
   assert.match(
     iframe,
