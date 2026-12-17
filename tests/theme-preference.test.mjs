@@ -20,6 +20,14 @@ test("unavailable storage does not prevent the app from loading", () => {
   );
 });
 
+test("theme changes are persisted when browser storage is available", () => {
+  let saved;
+  writeThemePreference("theme", "dark", () => ({
+    setItem: (key, value) => { saved = [key, value]; },
+  }));
+  assert.deepEqual(saved, ["theme", "dark"]);
+});
+
 test("theme changes still apply when browser storage is unavailable", () => {
   assert.doesNotThrow(() =>
     writeThemePreference("theme", "dark", () => {
