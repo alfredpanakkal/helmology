@@ -1,0 +1,39 @@
+name: Prepare homepage photography
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout integration
+        uses: actions/checkout@v4
+        with:
+          ref: build/integration
+      - name: Download and optimise licensed source photographs
+        run: |
+          set -euo pipefail
+          mkdir -p public/images
+          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/20821680/pexels-photo-20821680.jpeg?cs=srgb&dl=pexels-martin-hungerbuhler-1419014-20821680.jpg&fm=jpg' -o /tmp/pexels-container-ship.jpg
+          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/6876835/pexels-photo-6876835.jpeg?cs=srgb&dl=pexels-quang-nguyen-vinh-222549-6876835.jpg&fm=jpg' -o /tmp/pexels-open-ocean.jpg
+          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/12530455/pexels-photo-12530455.jpeg?cs=srgb&dl=pexels-kelly-12530455.jpg&fm=jpg' -o /tmp/pexels-aerial-vessel.jpg
+          curl -fL --retry 3 --retry-delay 2 'https://images.pexels.com/photos/39621568/pexels-photo-39621568.jpeg?cs=srgb&dl=pexels-oleksiy-konstantinidi-2147541276-39621568.jpg&fm=jpg' -o /tmp/pexels-port-vessel.jpg
+          sudo apt-get update
+          sudo apt-get install -y webp
+          cwebp -quiet -q 82 -resize 2400 0 /tmp/pexels-container-ship.jpg -o public/images/maritime-hero.webp
+          cwebp -quiet -q 80 -resize 1800 0 /tmp/pexels-open-ocean.jpg -o public/images/maritime-open-ocean.webp
+          cwebp -quiet -q 80 -resize 1800 0 /tmp/pexels-aerial-vessel.jpg -o public/images/maritime-aerial-vessel.webp
+          cwebp -quiet -q 80 -resize 1800 0 /tmp/pexels-port-vessel.jpg -o public/images/maritime-port-vessel.webp
+          file public/images/*.webp
+          du -h public/images/*.webp
+      - name: Upload review artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: homepage-photography-review
+          path: public/images/*.webp
+          if-no-files-found: error
+          retention-days: 14
