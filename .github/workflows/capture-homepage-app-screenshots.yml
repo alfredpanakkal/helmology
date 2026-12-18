@@ -1,0 +1,79 @@
+name: Capture Helmology application screenshots
+
+on:
+  pull_request:
+    branches:
+      - build/integration
+    paths:
+      - .github/workflows/capture-homepage-app-screenshots.yml
+      - scripts/capture-homepage-app-screenshots.mjs
+      - docs/app-screenshot-review.md
+  push:
+    branches:
+      - feat/homepage-phase-2-screenshots
+    paths:
+      - .github/workflows/capture-homepage-app-screenshots.yml
+      - scripts/capture-homepage-app-screenshots.mjs
+      - docs/app-screenshot-review.md
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out phase branch
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Install temporary Playwright dependency
+        run: npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.66.0
+
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Capture six live applications
+        id: capture
+        continue-on-error: true
+        env:
+          OUTPUT_DIR: /tmp/helmology-app-captures
+        run: node scripts/capture-homepage-app-screenshots.mjs
+
+      - name: Convert desktop captures to WebP
+        if: always()
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes webp
+          mkdir -p /tmp/helmology-app-captures/desktop-webp
+          if compgen -G '/tmp/helmology-app-captures/desktop/*.png' > /dev/null; then
+            for file in /tmp/helmology-app-captures/desktop/*.png; do
+              name="$(basename "$file" .png)"
+              cwebp -quiet -q 90 -m 6 -metadata none "$file" -o "/tmp/helmology-app-captures/desktop-webp/$name.webp"
+            done
+          fi
+          file /tmp/helmology-app-captures/desktop-webp/*.webp || true
+          du -h /tmp/helmology-app-captures/desktop-webp/*.webp || true
+
+      - name: Upload screenshot review artifact
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: helmology-app-screenshots
+          path: /tmp/helmology-app-captures/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Fail if any application capture failed
+        if: steps.capture.outcome == 'failure'
+        run: exit 1
