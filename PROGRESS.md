@@ -160,3 +160,73 @@ Independent live recheck in a fresh session against the seven-phase homepage exe
 - Session limitations unchanged: no local Node/git runtime and no browser capture capability in this environment; verification relies on GitHub Actions evidence and is disclosed as such.
 
 Phase 0 status: Done. The only repository mutation in this recheck is this ledger update; no code, assets, hosting settings or unmerged work were touched.
+
+
+## Step 0 — fresh-session takeover audit (2026-12-18)
+
+This audit supersedes the older point-in-time state and phase-status tables above. It is based on the current GitHub repository, branch, PR, workflow and artifact records.
+
+### Repository and instructions
+
+- Repository: `alfredpanakkal/helmology`; default branch: `main`.
+- `main`: `3bf11f7fa272dc160242ad1eeebace936fe5809a`.
+- `build/integration`: `2cafc02a280d3249bc82c74287b42033f889de34`; GitHub compare reports 17 commits ahead, 0 behind main. No sync or history rewrite is needed.
+- Read `README.md`, `AGENTS.md`, `package.json`, `src/pages/Home.tsx`, `src/data/apps.ts`, `src/components/ProductPreview.tsx`, `vite.config.ts`, `.github/workflows/website-checks.yml`, and this progress log.
+- `CLAUDE.md` and `PLAN.md` are absent. The approved plan is the Library attachment “Helmology homepage — visual asset implementation plan”; it is reconciled here into the five implementation phases already approved in this log.
+- Architecture is a static multi-page React 19 / TypeScript / Vite / Tailwind v4 site. The six live applications are held in the single catalogue `src/data/apps.ts`. Preserve this architecture and data source.
+- No repository shell, Node runtime or local browser is available in this session. Local dependency installation, local tests, lint, type check and local production build cannot be run here.
+
+### Branches, PRs and history
+
+- Existing `build/integration` reused; no new integration branch created.
+- Open PRs verified individually:
+  - [#31 theme / embed / accessibility hardening](https://github.com/alfredpanakkal/helmology/pull/31), branch `phase/review-theme-hardening`, base `build/integration`. Preserve; unrelated to the five-phase visual plan.
+  - [#32 Phase 1 photography assets](https://github.com/alfredpanakkal/helmology/pull/32), branch `feat/homepage-phase-1-photography`, base `build/integration`. Draft; ten prepared maritime images and licence/review documentation are on this branch, not yet in integration.
+  - [#33 Phase 2 application screenshots](https://github.com/alfredpanakkal/helmology/pull/33), branch `feat/homepage-phase-2-screenshots`, base `build/integration`. Draft; capture script, workflow and review checklist are present. No screenshots are committed.
+- No branch was deleted, closed, force-pushed or rewritten.
+- The existing integration CI workflow already runs for pull requests and pushes targeting both `main` and `build/integration`; no duplicate trigger is required.
+
+### Baseline verification
+
+- Integration baseline: GitHub Actions run #211, ID `50089915039`, on `2cafc02a280d3249bc82c74287b42033f889de34`: success. The configured workflow installed dependencies and passed TypeScript (`npm run lint`), contrast, internal links, production build and bundle-size budget.
+- `package.json` has no `test` or `test:*` script and no separate unit-test framework. Do not report a unit-test suite.
+- Latest Phase 1 head: GitHub Actions Website checks run #238, ID `50118624831`, on `2aa165256d19f5234ef705966059c8e18ddb73c2`: success. The one-off photo preparation run #1, ID `50118413326`, also succeeded.
+- Phase 2 head `0d7fabc134c51ecfaf3b965320fc9be6179b890d`: Website checks run #50094208206 succeeded. Screenshot capture workflow runs #50094208088 (pull_request) and #50094192447 (push) uploaded artifacts but failed the final capture validation.
+- No local commands have been run; CI results above are the only verified dependency/build/check evidence.
+
+### Screenshot artifact diagnosis
+
+- Downloaded and inspected artifact `17134798366` from run #50094208088. It contains 24 images (six applications × four viewports) plus `capture-manifest.json`.
+- The captures are not application screenshots. All six public app domains returned Cloudflare security challenge HTTP 403 responses to the GitHub-hosted Playwright runner; the manifest records challenge pages, `Just a moment...` titles and failed challenge-platform requests.
+- A visual contact sheet confirmed every desktop WebP is a Cloudflare challenge page. These files must not be committed or used as product previews.
+- This is an access/security challenge, not a Playwright installation or script execution problem. Do not attempt to bypass Cloudflare, spoof identities, or change Cloudflare security/hosting settings. A Cloudflare allow-list/security change is outside this code-only plan and would require explicit maintainer approval.
+- The capture script and workflow are useful reusable infrastructure, but Phase 2 remains incomplete until authentic app UI captures can be obtained and reviewed. Artifact retention ends 2026-12-31; it is diagnostic evidence only.
+
+### Phase status after takeover audit
+
+| Phase | Status | Evidence and remaining acceptance work |
+|---|---|---|
+| 1. Brand and hero photography | Partial | Ten optimised local WebP assets and source/photographer/licence records exist on PR #32; latest website CI passes. Not merged into integration; preview gate is unresolved. |
+| 2. Real application screenshots | Partial / blocked | Playwright script and GitHub Action execute and upload artifacts, but Cloudflare returns HTTP 403 challenge pages for all six apps. Need an approved capture route that returns genuine product UI, then visual review and commit six desktop WebP files. |
+| 3. Homepage product cards | Not started | Existing home cards remain icon-only; depends on authentic Phase 2 screenshots. |
+| 4. Supporting maritime imagery | Not started | Supporting photos exist on PR #32 but have not been placed in About/product-story sections; phase work depends on Phase 1 assets being available in integration. |
+| 5. Performance and quality verification | Partial | Baseline CI and PR #32/#33 Website checks pass. Image-specific performance checks, real screenshot integration, desktop/mobile browser QA and preview inspection remain incomplete. |
+
+### Blockers and constraints
+
+- The Cloudflare Workers Builds check previously failed on the integration/PR preview path. No successful preview deployment has been evidenced in this audit. Repository instructions prohibit hosting changes without explicit approval; do not change Cloudflare or Vercel settings.
+- A Vercel project is not linked to this repository according to prior verified progress. Do not change Vercel project or hosting configuration.
+- The GitHub Actions screenshot runner is blocked by Cloudflare's challenge. Do not publish its challenge screenshots.
+- No user data, application data, production database, DNS, hosting, environment variables or secrets were changed.
+- Continue with independent code/documentation work where it does not depend on unavailable assets, but do not merge a phase PR until the required checks and preview gate pass.
+
+Step 0 status: **Done**. This is a repository audit/progress-ledger update only; no application code or hosting configuration was changed.
+
+
+## Phase 1 photography assets — 2026-12-18
+
+- PR #32 contributes ten locally hosted WebP maritime photographs: one hero candidate and nine supporting images.
+- Source pages, creator credits, licence terms, dimensions, file sizes and SHA-256 checksums are recorded in `docs/image-licences.md`; visual selection notes are in `docs/homepage-photography-review.md`.
+- Assets are prepared for later homepage integration. This phase intentionally does not change homepage components or product cards; those belong to Phases 3 and 4.
+- The Cloudflare preview build succeeds, but the preview is expected to look unchanged until the assets are referenced by homepage components.
+- Phase 1 asset preparation is complete. Phase 2 genuine application screenshots and later homepage integration remain separate gates.
