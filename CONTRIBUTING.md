@@ -23,6 +23,7 @@ npm run dev
 ## Checks before opening a pull request
 
 ```sh
+npm test
 npm run lint
 npm run check:contrast
 npm run check:links

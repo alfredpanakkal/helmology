@@ -84,8 +84,9 @@ export function InfoSheet({
             <p className="text-base leading-relaxed text-muted-foreground">
               Helmology is a collection of independent software projects. Helm.Warning
               maps NAVAREA warnings, Helm.Ports makes the NGA World Port Index
-              searchable, Helm.Seatime tracks voyage records and day counts,
-              and Helm.Pomodoro provides a focus timer.
+              searchable, Helm.Almanac supports celestial-navigation work,
+              Helm.Tools provides bridge calculators, Helm.Seatime tracks voyage
+              records and day counts, and Helm.Pomodoro provides a focus timer.
             </p>
           </Section>
 

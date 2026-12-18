@@ -54,14 +54,15 @@ When adding or renaming a page, update its HTML entry, page selection, internal 
 
 ## Build and quality checks
 
+- `npm test` runs the regression suite with Node's built-in test runner.
 - `npm run lint` runs the TypeScript compiler without emitting files.
 - `npm run check:contrast` runs the theme contrast check.
 - `npm run check:links` checks internal routes, catalogue URL formats and SEO asset/policy requirements.
 - `npm run build` creates the production site in `dist/`.
 - `npm run check:bundle` enforces the configured bundle-size budget.
-- GitHub Actions runs all five checks for pull requests targeting `main` and pushes to `main`.
+- GitHub Actions runs the test suite and all five repository checks for pull requests targeting `main` or `build/integration`, and pushes to either branch.
 
-These are repository quality checks, not a separate unit-test suite. The static link check does not prove that external services are healthy or that every interactive browser behavior works.
+The Node test suite covers the theme-preference helpers. The static link check does not prove that external services are healthy or that every interactive browser behavior works.
 
 ## Hosting boundary
 

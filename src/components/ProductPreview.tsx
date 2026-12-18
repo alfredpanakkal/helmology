@@ -36,6 +36,7 @@ export function ProductPreview({
         src={previewHref ?? href}
         title={title}
         loading={loading}
+        sandbox="allow-scripts allow-same-origin allow-forms"
         referrerPolicy="strict-origin-when-cross-origin"
         className="block h-[22rem] w-full min-w-0 border-0 bg-background sm:h-[27rem]"
       />

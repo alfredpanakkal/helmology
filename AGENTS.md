@@ -55,6 +55,7 @@ Follow `docs/writing-guidelines.md` whenever writing or editing public-facing co
 Run these commands after a relevant code change:
 
 ```sh
+npm test
 npm run lint
 npm run check:contrast
 npm run check:links

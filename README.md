@@ -93,6 +93,7 @@ Vite prints the local development URL in the terminal.
 Run the repository's checks before opening a pull request:
 
 ```sh
+npm test           # Node built-in regression tests
 npm run lint          # TypeScript check (tsc --noEmit)
 npm run check:contrast
 npm run check:links
@@ -101,9 +102,9 @@ npm run check:bundle  # Bundle-size budget
 npm run preview       # Serve the built output locally
 ```
 
-GitHub Actions runs the TypeScript, contrast, link, production-build and bundle-budget checks for pull requests targeting `main` and pushes to `main`.
+GitHub Actions runs the Node test suite, TypeScript, contrast, link, production-build and bundle-budget checks for pull requests targeting `main` or `build/integration`, and pushes to either branch.
 
-There is currently no separate unit-test framework or `npm test` script. Do not describe the checks above as unit tests.
+The regression tests use Node's built-in test runner; no third-party test framework is required.
 
 ## Deployment and previews
 
