@@ -221,3 +221,11 @@ This audit supersedes the older point-in-time state and phase-status tables abov
 - Continue with independent code/documentation work where it does not depend on unavailable assets, but do not merge a phase PR until the required checks and preview gate pass.
 
 Step 0 status: **Done**. This is a repository audit/progress-ledger update only; no application code or hosting configuration was changed.
+
+## Phase 1 photography assets — 2026-12-18
+
+- PR #32 contributes ten locally hosted WebP maritime photographs: one hero candidate and nine supporting images.
+- Source pages, creator credits, licence terms, dimensions, file sizes and SHA-256 checksums are recorded in `docs/image-licences.md`; visual selection notes are in `docs/homepage-photography-review.md`.
+- Assets are prepared for later homepage integration. This phase intentionally does not change homepage components or product cards; those belong to Phases 3 and 4.
+- The Cloudflare preview build succeeds, but the preview is expected to look unchanged until the assets are referenced by homepage components.
+- Phase 1 asset preparation is complete. Phase 2 genuine application screenshots and later homepage integration remain separate gates.
