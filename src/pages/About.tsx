@@ -75,6 +75,20 @@ export function About() {
             <p className="text-base leading-relaxed text-foreground">
               I build and maintain the applications independently, with each project shaped by the task it is meant to handle.
             </p>
+            <figure className="overflow-hidden rounded-xl border border-border">
+              <img
+                src="/images/supporting/support-bridge-view.webp"
+                alt="View across the bridge of a ship, with navigation and control equipment."
+                width="1800"
+                height="1200"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[3/2] w-full object-cover"
+              />
+              <figcaption className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
+                A view from a ship’s bridge · Photo: Mert Kayalı / Pexels
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
