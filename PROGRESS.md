@@ -381,3 +381,40 @@ The approved six-phase release plan was supplied in the conversation; no standal
 4. PR #37 must remain unmerged. Production remains untouched.
 
 Next action after maintainer approval: correct the existing integration trigger root directory to `/`, build the exact updated integration head, complete browser QA, obtain independent review, and only then consider the final PR #37 merge.
+
+
+## Direct source-audit checkpoint — 2026-12-22
+
+This is a fresh pass over the GitHub source and PR metadata within the current assistant session. It is not an independent human review or a second reviewer acceptance.
+
+### Repository and CI evidence
+
+- PR #37 remains open and unmerged, targeting `main`.
+- The current integration head at the time of this entry is `efd87d665ba12728ca7c993eab0acfb0fbc3af51`.
+- GitHub compare against `main`: 108 commits ahead, 0 behind; 39 changed files.
+- Run #276 passed all checks on commit `33bd75ccd8acacda8761c80c376df19b53a32b44`: dependency install, Node tests, TypeScript, theme contrast, internal links, production build and bundle budget.
+- The current head includes additional focused edits after #276; fresh CI for the exact current head must pass before release.
+- Cloudflare build `6ce309e0-dc20-4971-9e3b-a36fc04740a8` succeeded for commit `33bd75c` using the existing preview trigger rooted at `/`. Preview: https://dd24a84e-helmology.alfredpanakkal.workers.dev.
+- A new manual Cloudflare build was queued for `ee403905` but was not yet completed when checked. A build for the latest head must be run after CI.
+- The existing automatic `build/integration` trigger still has `root_directory=helmology.com`; it was not modified. Manual preview uses a separate existing root-`/` trigger. No hosting or DNS settings were changed.
+
+### Focused fixes from the source audit
+
+- Corrected stale Vercel deployment descriptions in `src/data/apps.ts`.
+- Updated `README.md` and `AGENTS.md` to describe Cloudflare Workers as this repository's deployment/preview path and to identify `vercel.json` as legacy configuration.
+- Fixed the theme toggle's initial resolved-theme state: it now derives from the saved preference and system color scheme before the first effect, avoiding a brief incorrect theme action label/state on initial render.
+- Added pure helper coverage for explicit and system theme resolution in `tests/theme-preference.test.mjs`.
+- These changes are confined to existing source, test and documentation files; no dependencies were added.
+
+### Remaining release gates
+
+| Gate | Status | Notes |
+|---|---|---|
+| Automated CI | Pending exact latest head | Run #276 passed on the previous head; rerun for `efd87d6` and any subsequent documentation checkpoint. |
+| Cloudflare preview | Partial | Root-`/` preview trigger works, but a build for the latest head is still required. |
+| Six authentic app screenshots | Incomplete | Five app cards have local screenshots; Helm.Tools has no screenshot and still renders the icon fallback. The approved visual-assets plan requires all six genuine app screenshots. |
+| Responsive/browser QA | Incomplete | No interactive browser context is available; desktop/tablet/mobile screenshots, keyboard/touch walkthrough, and live iframe form/navigation behavior remain unverified. |
+| Independent review | Incomplete | No separate reviewer has submitted a review. This assistant source audit is not represented as independent acceptance. |
+| Production merge/deploy | Not started | PR #37 remains open; `main`, production domains, DNS and production deployment are unchanged. |
+
+Firecrawl browser/scrape requests could not be completed because the connected account exhausted its daily and team credits. The browser connector also requires an originating browser context unavailable in this session. Do not claim runtime browser QA based on source inspection or build success.
