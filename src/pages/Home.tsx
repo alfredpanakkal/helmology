@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Anchor, Calculator, Compass, Ship, Star, Timer } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { apps, seriesProjects } from "@/data/apps";
-import { ProductPreview } from "@/components/ProductPreview";
 
 const productIcons: Record<string, LucideIcon> = {
   warning: Compass,
@@ -21,7 +20,7 @@ export function Home() {
     <>
       <section className="relative isolate overflow-hidden border-b border-border bg-background">
         <div aria-hidden className="pointer-events-none absolute inset-0 hero-grid" />
-        <div className="site-container relative z-10 grid min-h-[min(760px,calc(100svh_-_4rem))] items-center gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,0.82fr)] lg:gap-16">
+        <div className="site-container relative z-10 grid min-h-[min(760px,calc(100svh_-_4rem))] items-center gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(19rem,0.82fr)] lg:gap-16">
           <div className="max-w-3xl">
             <p className="eyebrow" data-enter="1">Independent tools · The Helm series</p>
             <h1 className="mt-6 max-w-[15ch] text-[length:var(--type-display)] font-medium leading-[1.04] tracking-[-0.045em] text-foreground" data-enter="2">
@@ -41,9 +40,19 @@ export function Home() {
             </div>
           </div>
           <div data-enter-media>
-            <ProductPreview name={featured.name} href={featured.href} previewHref={featured.previewHref} title="Helm.Warning live NAVAREA map preview" loading="eager" />
+            <a href={featured.href} target="_blank" rel="noreferrer" aria-label="Open Helm.Warning application" className="group block overflow-hidden rounded-xl border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+              <img
+                src={featured.screenshot}
+                alt={featured.screenshotAlt}
+                width="746"
+                height="1346"
+                fetchPriority="high"
+                decoding="async"
+                className="mx-auto block max-h-[34rem] w-full object-contain object-top"
+              />
+            </a>
             <div className="mt-4 flex items-center justify-between gap-4 text-sm">
-              <div><p className="font-medium text-foreground">{featured.name}</p><p className="text-muted-foreground">Featured application · Live</p></div>
+              <div><p className="font-medium text-foreground">{featured.name}</p><p className="text-muted-foreground">Featured application · Mobile view</p></div>
               <a href={featured.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Open app <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" /></a>
             </div>
           </div>
@@ -55,23 +64,43 @@ export function Home() {
           <div className="max-w-2xl">
             <p className="eyebrow">The applications</p>
             <h2 id="products-heading" className="mt-3 text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">One place for the tools you need.</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">Each application solves a specific task. Open one to explore its features and start using it.</p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">Explore the applications from their mobile interfaces. Each solves a specific task and opens as a separate app.</p>
           </div>
           <a href="/apps" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">View application details <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" /></a>
         </header>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {apps.map((app) => {
             const Icon = productIcons[app.id] ?? Compass;
             return (
-              <article key={app.id} className="group flex min-h-full flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-ring/50">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-secondary text-accent-foreground"><Icon aria-hidden className="h-5 w-5" /></span>
-                  <span className="eyebrow rounded-full border border-border px-3 py-1">{app.status}</span>
+              <article key={app.id} className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-ring/50">
+                {app.screenshot ? (
+                  <div className="flex justify-center overflow-hidden border-b border-border bg-background px-3 pt-3">
+                    <img
+                      src={app.screenshot}
+                      alt={app.screenshotAlt ?? `${app.name} mobile application screenshot.`}
+                      width="746"
+                      height="1346"
+                      loading="lazy"
+                      decoding="async"
+                      className="block max-h-[32rem] w-full object-contain object-top"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex min-h-48 items-center justify-center border-b border-border bg-secondary/40">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-border bg-card text-accent-foreground">
+                      <Icon aria-hidden className="h-8 w-8" />
+                    </span>
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="eyebrow">{app.metadataPrimary}</p>
+                    <span className="eyebrow rounded-full border border-border px-3 py-1">{app.status}</span>
+                  </div>
+                  <h3 className="mt-3 text-xl font-medium tracking-tight text-foreground">{app.name}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{app.summary}</p>
+                  <a href={app.href} target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 border-t border-border pt-4 text-sm font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-label={`Open ${app.name}`}>Open application <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" /></a>
                 </div>
-                <p className="eyebrow mt-6">{app.metadataPrimary}</p>
-                <h3 className="mt-2 text-xl font-medium tracking-tight text-foreground">{app.name}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{app.summary}</p>
-                <a href={app.href} target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 border-t border-border pt-4 text-sm font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-label={`Open ${app.name}`}>Open application <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" /></a>
               </article>
             );
           })}

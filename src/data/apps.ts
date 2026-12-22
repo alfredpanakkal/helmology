@@ -4,6 +4,8 @@ export interface HelmApp {
   status: "Live";
   href: string;
   previewHref?: string;
+  screenshot?: string;
+  screenshotAlt?: string;
   summary: string;
   metadataPrimary: string;
   problem: string;
@@ -24,6 +26,8 @@ export const apps: readonly HelmApp[] = [
     status: "Live",
     href: "https://navarea.helmology.com/",
     previewHref: "https://navarea.helmology.com/?embed=map",
+    screenshot: "/images/apps/navarea-mobile.webp",
+    screenshotAlt: "Helm.Warning mobile interface showing the global NAVAREA warnings map.",
     summary:
       "View NAVAREA navigational warnings on a world map. Helm.Warning brings together warnings from all 21 NAVAREA regions using its configured hydrographic sources.",
     metadataPrimary: "21 regions",
@@ -43,6 +47,8 @@ export const apps: readonly HelmApp[] = [
     name: "Helm.Ports",
     status: "Live",
     href: "https://ports.helmology.com/",
+    screenshot: "/images/apps/ports-mobile.webp",
+    screenshotAlt: "Helm.Ports mobile interface showing searchable port records and port details.",
     summary:
       "Search a digital directory based on the NGA Publication 150 World Port Index. Filter ports by name, country, size and facilities, then inspect available port, tide, weather and sun-moon information.",
     metadataPrimary: "NGA Pub 150",
@@ -62,6 +68,8 @@ export const apps: readonly HelmApp[] = [
     name: "Helm.Almanac",
     status: "Live",
     href: "https://almanac.helmology.com/",
+    screenshot: "/images/apps/almanac-mobile.webp",
+    screenshotAlt: "Helm.Almanac mobile interface showing sunrise, twilight and a celestial sky view.",
     summary:
       "Browser-based nautical almanac and celestial-navigation tools for working with astronomical data, planning observations and checking compass error.",
     metadataPrimary: "Celestial navigation",
@@ -82,6 +90,8 @@ export const apps: readonly HelmApp[] = [
     name: "Helm.Seatime",
     status: "Live",
     href: "https://seatime.helmology.com/",
+    screenshot: "/images/apps/seatime-mobile.webp",
+    screenshotAlt: "Helm.Seatime mobile dashboard showing NRI day-count progress and voyage records.",
     summary:
       "Keep voyage records and review days outside India by Indian financial year. Helm.Seatime also estimates how a planned contract may affect progress towards a selected NRI day target.",
     metadataPrimary: "Voyage & NRI tracker",
@@ -101,6 +111,8 @@ export const apps: readonly HelmApp[] = [
     name: "Helm.Pomodoro",
     status: "Live",
     href: "https://pomodoro.helmology.com/",
+    screenshot: "/images/apps/pomodoro-mobile.webp",
+    screenshotAlt: "Helm.Pomodoro mobile focus timer showing a 25-minute focus session.",
     summary:
       "Set a focus interval, choose a break schedule and track completed sessions. Optional soundscapes play in the browser.",
     metadataPrimary: "Focus timer",
