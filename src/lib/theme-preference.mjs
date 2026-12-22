@@ -1,3 +1,7 @@
+export function resolveThemePreference(theme, prefersDark) {
+  return theme === "system" ? (prefersDark ? "dark" : "light") : theme;
+}
+
 const VALID_THEMES = new Set(["light", "dark", "system"]);
 
 export function readThemePreference(storageKey, fallback, getStorage) {
