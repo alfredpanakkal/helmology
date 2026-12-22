@@ -300,3 +300,35 @@ Status: **Partial / blocked on external review and visual QA**.
 - Cloudflare's automatic PR preview build failed before build execution: `Failed: root directory not found` (build `eb1db2a2-c283-489f-ad03-2489cb1e5a0c`). This is a pre-existing trigger root-directory issue; no hosting/build settings were changed.
 - A manual preview build was queued for the exact PR head `04834d3421a0730007eccfc40e12a36567990111` using the existing root-`/` trigger (build `a49523db-95e5-4487-bf5d-c8acde65ad4d`). It was still queued at the time of recording; result pending.
 - RV-002 (independent code/security review) remains open because no fresh-context reviewer or dedicated review command is available. PR #37 remains unmerged. Production remains unchanged.
+
+
+## PR #37 review preparation — 2026-12-22
+
+### Phase 1 — prepare the independent review package
+
+Status: **Complete**.
+
+- Rechecked PR #37: open, not merged; base `main`, head `build/integration`; current head `99773f52596e261577c476c286c52d7292117ebf`.
+- Latest GitHub Actions Website checks for that exact head: run #262 completed successfully.
+- Updated the PR description to state current CI evidence, review scope, and outstanding release gates. Removed stale claims that the latest CI run was pending and that an older manual Cloudflare build was still awaiting completion.
+- Review scope explicitly calls out architecture, homepage assets, external links, iframe sandbox, theme resilience, accessibility, SEO, licensing and regression risks.
+- The user-approved visual preview is recorded as visual approval only; keyboard testing remains outstanding.
+- Cloudflare automatic preview for the current PR head failed before compilation with `Failed: root directory not found`. No deployment was produced. No Cloudflare settings were changed.
+- No independent review has been submitted yet. Phase 1 prepares the PR for that review; it does not claim to complete it.
+
+### Phase 1 documentation/code audit
+
+Changes made in this phase:
+- PR #37 description only; no application source, runtime configuration or production settings changed.
+- This progress-ledger entry records the exact current PR/CI/preview state.
+
+Audit results:
+- Corrected stale CI and manual-preview status in the PR description.
+- Confirmed base/head, current SHA and latest CI outcome against GitHub.
+- Explicitly distinguished user visual approval from keyboard QA and author review from independent review.
+- Kept Cloudflare configuration untouched because the failure is a preview-trigger/root-directory issue and changing hosting configuration is outside the approved scope.
+- No additional code fix is indicated by this documentation-only phase.
+
+### Next phase
+
+Phase 2: obtain independent code and security review of PR #37. The review must be submitted by someone other than the author. Address any actionable findings in a focused follow-up change and rerun CI before proceeding.
