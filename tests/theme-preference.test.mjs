@@ -71,3 +71,13 @@ test("explicit themes do not subscribe to operating-system changes", () => {
   unsubscribe();
   assert.equal(subscribed, false);
 });
+
+test("initial theme resolution respects an explicit saved preference", () => {
+  assert.equal(resolveThemePreference("dark", false), "dark");
+  assert.equal(resolveThemePreference("light", true), "light");
+});
+
+test("initial system theme resolution follows the operating-system preference", () => {
+  assert.equal(resolveThemePreference("system", true), "dark");
+  assert.equal(resolveThemePreference("system", false), "light");
+});
