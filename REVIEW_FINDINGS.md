@@ -36,7 +36,7 @@ Reviewer mode: author self-review. No subagent/fresh-session reviewer is availab
 
 | ID | Severity | File and line | Problem | Required action | Status |
 |---|---|---|---|---|---|
-| RV-001 | Minor | `src/pages/Home.tsx:38-48,96-125` | The final preview was content-fetched, but an actual visual inspection at 390, 430, 768, 1024 and 1440 px and keyboard-focus walkthrough could not be run because no browser-control context was available. | Inspect the deployed preview at the listed widths and check keyboard focus, image crops and horizontal overflow. | Open — manual QA |
+| RV-001 | Minor | `src/pages/Home.tsx:38-48,96-125` | Keyboard-focus walkthrough and automated viewport screenshots were not run. The user has now inspected the Cloudflare preview and confirmed that it looks good. | User visual approval recorded; keyboard walkthrough remains a recommended manual check. | Partially resolved — visual approval received |
 | RV-002 | Major | Repository-wide | The available session has no fresh-context reviewer/subagent and no `/code-review` or `/security-review` command. The author cannot represent a self-review as independent review. | Obtain a reviewer who did not author the changes; request security review before merging the final PR to `main`. | Open — independent review unavailable |
 
 ### Findings disposition
@@ -46,3 +46,12 @@ Reviewer mode: author self-review. No subagent/fresh-session reviewer is availab
 - No production deployment, database migration, security-policy change, secret, DNS or hosting configuration was changed.
 - The PR to `main` is a review vehicle only. Do not merge it while RV-001 and RV-002 remain open.
 - The session did not run local shell commands. GitHub Actions run #253 is the fresh automated verification evidence for the homepage feature commit; it is not a substitute for independent code review or visual browser QA.
+
+
+## Review checkpoint update — 2026-12-22
+
+- User inspected the deployed homepage preview and explicitly confirmed that it looks good. This closes the user-facing visual approval portion of RV-001. Keyboard navigation was not exercised and remains a recommended manual check.
+- PR #37 has no submitted review and no review threads. Its GitHub Actions Website checks run #259 passed.
+- Cloudflare's automatic PR preview check for PR #37 failed before build execution with `Failed: root directory not found` (build `eb1db2a2-c283-489f-ad03-2489cb1e5a0c`). This is a trigger configuration issue, not an application compile failure. No Cloudflare settings were changed.
+- A manual preview build was queued for the exact PR head `04834d3421a0730007eccfc40e12a36567990111` using the existing root-`/` trigger (build `a49523db-95e5-4487-bf5d-c8acde65ad4d`). At the time of this update it remained queued; no result is claimed.
+- RV-002 remains open: no independent reviewer or dedicated code/security review tool is available in this session. Do not merge PR #37 until that independent review is obtained. The current author review is not a substitute.
