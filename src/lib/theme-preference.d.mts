@@ -18,3 +18,8 @@ export function watchSystemTheme(
   mediaQuery: MediaQueryList,
   onChange: (theme: ResolvedTheme) => void,
 ): () => void;
+
+export function resolveThemePreference(
+  theme: ThemePreference,
+  prefersDark: boolean,
+): ResolvedTheme;
