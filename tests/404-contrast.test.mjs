@@ -25,15 +25,20 @@ function contrastRatio(foreground, background) {
 
 test("404 primary action meets WCAG AA contrast in light and dark themes", () => {
   const lightBlock = html.match(/:root\{([^}]+)\}/)?.[1];
-  const darkBlock = html.match(/@media\(prefers-color-scheme:dark\)\{:root\{([^}]+)\}\}/)?.[1];
+  const darkBlock = html.match(/:root\.dark\{([^}]+)\}/)?.[1];
+  const systemDarkBlock = html.match(/@media\(prefers-color-scheme:dark\)\{:root:not\(\.light\):not\(\.dark\)\{([^}]+)\}\}/)?.[1];
   const primaryRule = html.match(/\.action\.primary\{([^}]+)\}/)?.[1];
 
   assert.ok(lightBlock, "missing light theme tokens");
-  assert.ok(darkBlock, "missing dark theme tokens");
+  assert.ok(darkBlock, "missing explicit dark theme tokens");
+  assert.ok(systemDarkBlock, "missing system dark theme tokens");
   assert.ok(primaryRule, "missing primary action styles");
 
   const foregroundValue = primaryRule.match(/(?:^|;)color:([^;]+)/)?.[1];
   assert.ok(foregroundValue, "primary action must declare a text color");
+
+  assert.equal(readToken(systemDarkBlock, "accent"), readToken(darkBlock, "accent"));
+  assert.equal(readToken(systemDarkBlock, "accent-ink"), readToken(darkBlock, "accent-ink"));
 
   for (const [theme, block] of [["light", lightBlock], ["dark", darkBlock]]) {
     const foreground = foregroundValue.startsWith("var(--")
