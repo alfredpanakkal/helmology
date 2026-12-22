@@ -65,7 +65,7 @@ npm run check:bundle
 
 For navigation, routing, responsive layout or interactive UI changes, also inspect affected pages in a browser or Cloudflare preview at desktop and mobile widths. Check keyboard focus and touch usability where relevant.
 
-Do not claim a check passed unless it was actually run. There is no separate unit-test framework configured at present.
+Do not claim a check passed unless it was actually run. The regression suite uses Node's built-in test runner; no third-party test framework is configured.
 
 ## Pull request and release discipline
 
