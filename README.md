@@ -108,9 +108,9 @@ The regression tests use Node's built-in test runner; no third-party test framew
 
 ## Deployment and previews
 
-- Pull requests use the connected Vercel integration to generate preview deployments when the integration is available and configured.
-- `vercel.json` enables clean URLs and disables trailing slashes.
-- A successful preview does not, by itself, establish which provider serves the production apex domain. Confirm the active production hosting configuration before making deployment changes.
+- Production and preview deployments use Cloudflare Workers static assets, configured in `wrangler.jsonc` to publish `dist/`.
+- Cloudflare Workers Builds must run from the repository root (`/`), where `package.json`, Vite configuration and `wrangler.jsonc` are located.
+- `vercel.json` is legacy configuration and is not used by the Cloudflare deployment. Clean-URL behavior must be verified against the deployed Cloudflare preview before changing routing.
 
 Do not change production domains, DNS, deployment settings, secrets or hosting configuration as part of an ordinary code change.
 
@@ -120,6 +120,6 @@ Do not change production domains, DNS, deployment settings, secrets or hosting c
 - Keep the application catalogue in `src/data/apps.ts`; do not duplicate app metadata in page components.
 - Publish an application link only after its public deployment has been checked.
 - Preserve the maritime safety disclaimer and its `noindex` status.
-- Keep internal navigation links aligned with the HTML entry points and Vercel clean-URL behavior.
+- Keep internal navigation links aligned with the root-level HTML entry points and Cloudflare static-asset routing.
 - Maintain accessible navigation, visible keyboard focus and touch targets of at least 44px.
 - Follow `AGENTS.md` and `CONTRIBUTING.md` for code changes and review.
