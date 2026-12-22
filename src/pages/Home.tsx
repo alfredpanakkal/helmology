@@ -13,9 +13,6 @@ const productIcons: Record<string, LucideIcon> = {
 };
 
 export function Home() {
-  const featured = apps.find((app) => app.id === "warning");
-  if (!featured) return null;
-
   return (
     <>
       <section className="relative isolate overflow-hidden border-b border-border bg-background">
