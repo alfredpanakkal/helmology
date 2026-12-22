@@ -6,7 +6,7 @@ import { runInNewContext } from "node:vm";
 const html = readFileSync(new URL("../public/404.html", import.meta.url), "utf8");
 
 function runThemeBootstrap(storedTheme, prefersDark, storageAvailable = true) {
-  const script = html.match(/<script>([\\s\\S]*?)<\\/script>/)?.[1];
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
   assert.ok(script, "404 page must bootstrap the saved theme before first paint");
 
   const classes = new Set();
@@ -52,7 +52,7 @@ test("404 page falls back without throwing when browser storage is unavailable",
   assert.doesNotThrow(() => runThemeBootstrap(null, true, false));
   assert.match(
     html,
-    /@media\\(prefers-color-scheme:dark\\)\\{\\:root:not\\(\\.light\\):not\\(\\.dark\\)\\{/,
+    /@media\(prefers-color-scheme:dark\)\{:root:not\(\.light\):not\(\.dark\)\{/,
     "system-theme CSS must remain active when storage cannot be read",
   );
 });
