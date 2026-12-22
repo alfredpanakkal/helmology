@@ -332,3 +332,52 @@ Audit results:
 ### Next phase
 
 Phase 2: obtain independent code and security review of PR #37. The review must be submitted by someone other than the author. Address any actionable findings in a focused follow-up change and rerun CI before proceeding.
+
+
+## PR #37 release verification — 2026-12-22 (current execution checkpoint)
+
+The approved six-phase release plan was supplied in the conversation; no standalone `PLAN.md` exists in the repository.
+
+### Step 0 — build-stop and repository baseline
+
+- Read `README.md`, `AGENTS.md`, `PROGRESS.md`, `REVIEW_FINDINGS.md`, package scripts, CI workflow, architecture notes, current source, tests and repository history.
+- `CLAUDE.md` and `CODEOWNERS` are not present.
+- `main` remains at `3bf11f7fa272dc160242ad1eeebace936fe5809a`.
+- Existing `build/integration` branch is reused; it is 104 commits ahead of `main` and 0 behind. No history rewrite or force-push was performed.
+- PR #37 remains open and unmerged, targeting `main`, at reviewed head `3ee3887bc49ec992fb0891620b4842a561425813`.
+- PR #31 and PR #36 are merged. At the start of this execution, PR #37 was the only open PR. PR #38 was subsequently opened for the focused Phase 4 correction described below.
+- GitHub Actions run #268 passed on the exact PR #37 head `3ee3887`: dependency install, Node tests, TypeScript, theme contrast, internal links, production build and bundle-size budget all succeeded.
+- The CI install step is the dependency-install baseline. A local repository checkout/shell was not available, so no local full-suite command is claimed.
+- The current PR #37 Cloudflare build `8900af62-d8a9-47e8-b88c-de4bbf2445ff` was tied to the exact head `3ee3887` and failed before compilation with `Failed: root directory not found`. Its trigger has `root_directory: helmology.com`, while the Vite project and `wrangler.jsonc` are at repository root.
+- `AGENTS.md` still says to use Vercel for preview inspection and not Cloudflare. The current user-approved release plan explicitly requires a Cloudflare preview, so that newer instruction was followed. No Vercel or Cloudflare hosting settings were changed.
+
+### Phase tracker
+
+| Phase | Status | Evidence / remaining gate |
+|---|---|---|
+| 1 — Verification baseline | **Done** | PR #37 head, base, open state, branch history and run #268 verified. |
+| 2 — Current-head Cloudflare preview | **Partial / blocked** | Exact PR #37 head build failed on the integration trigger's wrong root directory. PR #38 has a successful Cloudflare preview for its newer head `47ca987`, but that is not the exact PR #37 head. |
+| 3 — Responsive/browser QA | **Not complete** | Source and automated checks reviewed. The connected browser tool requires an originating browser context, which is unavailable; no current-head viewport screenshots, touch walkthrough or keyboard walkthrough are claimed. |
+| 4 — Iframe and theme verification | **Partial** | Iframe sandbox source and regression test reviewed. A 404 saved-theme inconsistency was fixed on PR #38; its tests and preview build pass. Actual browser-level parent-navigation, form and cross-page interaction checks remain pending. |
+| 5 — Review and release readiness | **Partial / blocked** | Findings updated. No independent fresh-context reviewer or dedicated `/code-review` / `/security-review` command is available; author review is not represented as independent acceptance. |
+| 6 — Merge and production verification | **Not started** | No merge to `main`, production deployment, DNS change or production setting change has occurred. |
+
+### Phase 4 correction — PR #38
+
+- Opened [PR #38](https://github.com/alfredpanakkal/helmology/pull/38) from `phase/pr37-404-theme-consistency` to `build/integration`.
+- Added regression tests first. After correcting the test matcher, run #270 failed for the expected behavior: the standalone 404 page had no saved-theme bootstrap.
+- Updated `public/404.html` to apply explicit saved light/dark preferences before first paint. System mode remains CSS-media-query driven; storage-denied mode falls back to the system media query.
+- Updated the 404 contrast test to verify both explicit dark and system dark token sets.
+- GitHub Actions run #271 passed on exact PR #38 head `47ca987d0dcc0d9b361129f17bc8b75d776bc330`: dependency install, tests, TypeScript, contrast, internal links, production build and bundle budget.
+- Targeted Node tests were also run in an isolated temporary directory using the exact committed 404 and test-file contents: 5 passed, 0 failed. This is not claimed as a full local repository test run.
+- Cloudflare build `6df88e8d-c15a-4699-90cd-f139ee90d0cb` succeeded for exact PR #38 head `47ca987`, using a branch-specific trigger with `root_directory: /`. Preview: https://bd3c1e47-helmology.alfredpanakkal.workers.dev
+- PR #38 remains open and unmerged. Its preview is a newer integration superset, not the exact PR #37 head.
+
+### Remaining release blockers and decisions
+
+1. The existing `build/integration` Cloudflare trigger is configured with `root_directory: helmology.com`; the only trigger for that branch fails before build. Correcting it to `/` changes hosting/build configuration and requires explicit maintainer approval. No change has been made.
+2. The browser connection cannot be used without its originating browser context. The public web fetch path also could not access the `workers.dev` preview. Therefore responsive, keyboard, touch, iframe navigation and form behavior remain unverified in a real browser.
+3. Independent review remains outstanding. No external reviewer has submitted acceptance; no self-review is described as independent.
+4. PR #37 must remain unmerged. Production remains untouched.
+
+Next action after maintainer approval: correct the existing integration trigger root directory to `/`, build the exact updated integration head, complete browser QA, obtain independent review, and only then consider the final PR #37 merge.
