@@ -282,3 +282,12 @@ Status: **Partial / blocked on external review and visual QA**.
 - The connected browser requires an originating browser extension context; no browser screenshot or interactive test could be run. The Cloudflare preview is deployed and its rendered text/content was fetched.
 - Local dependency installation and shell commands are unavailable in this session. CI run #253 is the current authoritative automated verification.
 - Production remains unchanged. Do not merge to `main` until independent review and mobile/desktop visual QA are completed or explicitly waived by the maintainer.
+
+
+## Final PR checkpoint — 2026-12-22
+
+- Opened [PR #37](https://github.com/alfredpanakkal/helmology/pull/37) from `build/integration` to `main` for the final integration review, as required.
+- PR #37 is intentionally **not merged**.
+- The final PR includes 38 changed files across the existing integration work; no production branch changes have been made.
+- Review gates RV-001 (visual mobile/desktop and keyboard QA) and RV-002 (independent fresh-context code/security review) remain open in `REVIEW_FINDINGS.md`.
+- Await the PR #37 CI run and independent review before considering any merge to `main`.
