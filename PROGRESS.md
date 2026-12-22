@@ -229,3 +229,34 @@ Step 0 status: **Done**. This is a repository audit/progress-ledger update only;
 - Assets are prepared for later homepage integration. This phase intentionally does not change homepage components or product cards; those belong to Phases 3 and 4.
 - The Cloudflare preview build succeeds, but the preview is expected to look unchanged until the assets are referenced by homepage components.
 - Phase 1 asset preparation is complete. Phase 2 genuine application screenshots and later homepage integration remain separate gates.
+
+
+## Homepage takeover — resumed 2026-12-22
+
+### Reconciled phase status
+
+| Phase | Status | Evidence / remaining gate |
+|---|---|---|
+| 1. Brand and hero photography | Done | Hero WebP and source/licence record exist in integration; hero is now wired into the homepage in this phase branch. |
+| 2. Application screenshots | Done for current homepage scope | Five authentic mobile screenshots are committed under `public/images/apps/` and used by the five corresponding app cards. Helm.Tools intentionally retains its existing icon placeholder because no screenshot was supplied. PR #33 was closed as obsolete; its failed Cloudflare challenge captures were not used. |
+| 3. Homepage product cards | Done | Six catalogue-driven cards render; five use committed mobile screenshots, Helm.Tools uses the existing icon fallback. Existing responsive grid is retained. |
+| 4. Supporting maritime imagery | Implemented; verification pending | Homepage now uses the five user-selected local photos in a responsive gallery after product cards. Hero uses `hero-cargo-ship.webp`. Credits, alt text, dimensions and lazy loading are included. See `docs/homepage-photography-review.md`. |
+| 5. Performance and quality verification | Partial | Awaiting fresh PR CI, preview deployment and real responsive browser inspection. No local dependency install, lint, test, type-check or build has been run in this connector-only environment. |
+
+### Phase 4 implementation
+
+- Branch: `feat/homepage-maritime-photography`, based on current `build/integration`.
+- Files changed: `src/pages/Home.tsx`, `docs/homepage-photography-review.md`.
+- Hero photograph replaces only the hero's featured app screenshot. The Helm.Warning screenshot remains in the product card.
+- Five supporting photographs are inserted after the product-card section and before the existing “Why Helmology exists” section.
+- Mobile defaults to one column; the gallery becomes two columns at the existing `md` breakpoint. The dominant ship image spans two rows only at that breakpoint.
+- Existing copy, CTAs, statistics, app catalogue, product screenshots, shared design tokens and unrelated pages are unchanged.
+- No dependency, global CSS, hosting, DNS, secret, environment, database or production setting changes.
+- Verification required: `npm test`, `npm run lint`, `npm run check:contrast`, `npm run check:links`, `npm run build`, `npm run check:bundle`; inspect PR checks and Cloudflare preview; visually inspect mobile/tablet/desktop and keyboard focus before merging.
+- No tests or deployments are claimed as run by this update.
+
+### PR #33 disposition
+
+- Closed unmerged on 2026-12-22 because the required authentic mobile screenshots already exist in the repository and are in use.
+- Branch `feat/homepage-phase-2-screenshots` and its commits were preserved.
+- The failed capture artifacts contained Cloudflare challenge pages and were not used.
