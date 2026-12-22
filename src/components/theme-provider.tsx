@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import {
   readThemePreference,
+  resolveThemePreference,
   watchSystemTheme,
   writeThemePreference,
 } from "@/lib/theme-preference.mjs";
@@ -35,7 +36,16 @@ export function ThemeProvider({
   const [theme, setThemeState] = useState<Theme>(() =>
     readThemePreference(storageKey, defaultTheme, () => window.localStorage),
   );
-  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">("light");
+  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">(() => {
+    try {
+      return resolveThemePreference(
+        theme,
+        window.matchMedia("(prefers-color-scheme: dark)").matches,
+      );
+    } catch {
+      return resolveThemePreference(theme, false);
+    }
+  });
 
   useEffect(() => {
     const root = window.document.documentElement;
@@ -48,9 +58,7 @@ export function ThemeProvider({
     };
 
     const updateTheme = () => {
-      applyTheme(
-        theme === "system" ? (mediaQuery.matches ? "dark" : "light") : theme,
-      );
+      applyTheme(resolveThemePreference(theme, mediaQuery.matches));
     };
 
     updateTheme();
