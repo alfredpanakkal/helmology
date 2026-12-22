@@ -40,7 +40,7 @@ export const apps: readonly HelmApp[] = [
       "Flags warnings with ambiguous coordinates for human review rather than plotting an uncertain position.",
     ],
     stack:
-      "Vanilla JS public portal, React admin console, Supabase (PostGIS), Python ingestion pipelines on GitHub Actions, deployed on Vercel.",
+      "Vanilla JS public portal, React admin console, Supabase (PostGIS), Python ingestion pipelines on GitHub Actions; hosted on Cloudflare.",
   },
   {
     id: "ports",
@@ -61,7 +61,7 @@ export const apps: readonly HelmApp[] = [
       "Provides access to the original NGA record alongside the directory's searchable fields.",
     ],
     stack:
-      "React 19, Vite, MapLibre GL, Express/Vercel serverless functions. Data from NGA Publication 150.",
+      "React 19, Vite, MapLibre GL and serverless API functions. Data from NGA Publication 150.",
   },
   {
     id: "almanac",
