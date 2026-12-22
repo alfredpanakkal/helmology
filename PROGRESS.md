@@ -308,8 +308,8 @@ Status: **Partial / blocked on external review and visual QA**.
 
 Status: **Complete**.
 
-- Rechecked PR #37: open, not merged; base `main`, head `build/integration`; current head `99773f52596e261577c476c286c52d7292117ebf`.
-- Latest GitHub Actions Website checks for that exact head: run #262 completed successfully.
+- Rechecked PR #37: open, not merged; base `main`, head `build/integration`; current head `3b0e6c38787765a01a86bc5a6a5cf8be81d2b1b4`.
+- GitHub Actions run #262 passed on the preceding documentation head `99773f52596e261577c476c286c52d7292117ebf`. A fresh run #264 was queued for the current head when checked; its result is not yet known.
 - Updated the PR description to state current CI evidence, review scope, and outstanding release gates. Removed stale claims that the latest CI run was pending and that an older manual Cloudflare build was still awaiting completion.
 - Review scope explicitly calls out architecture, homepage assets, external links, iframe sandbox, theme resilience, accessibility, SEO, licensing and regression risks.
 - The user-approved visual preview is recorded as visual approval only; keyboard testing remains outstanding.
