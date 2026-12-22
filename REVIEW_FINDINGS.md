@@ -59,8 +59,8 @@ Reviewer mode: author self-review. No subagent/fresh-session reviewer is availab
 
 ## Phase 1 review-package audit — 2026-12-22
 
-- PR #37 metadata rechecked: open, unmerged, base `main`, head `build/integration`, head SHA `99773f52596e261577c476c286c52d7292117ebf`.
-- Latest CI run #262 for the exact head completed successfully.
+- PR #37 metadata rechecked: open, unmerged, base `main`, head `build/integration`, head SHA `3b0e6c38787765a01a86bc5a6a5cf8be81d2b1b4`.
+- CI run #262 passed on the preceding documentation head `99773f52596e261577c476c286c52d7292117ebf`; fresh run #264 was queued for the current head when checked, with outcome pending.
 - PR description refreshed to remove stale pending-run and queued-manual-preview statements.
 - Current Cloudflare preview status is accurately stated: automatic PR build failed before compilation with `Failed: root directory not found`; no current-head preview deployment exists.
 - No source-code files were changed in this phase. This phase changed review documentation only.
