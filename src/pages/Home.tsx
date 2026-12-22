@@ -40,21 +40,10 @@ export function Home() {
             </div>
           </div>
           <div data-enter-media>
-            <a href={featured.href} target="_blank" rel="noreferrer" aria-label="Open Helm.Warning application" className="group block overflow-hidden rounded-xl border border-border bg-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-              <img
-                src={featured.screenshot}
-                alt={featured.screenshotAlt}
-                width="746"
-                height="1346"
-                fetchPriority="high"
-                decoding="async"
-                className="mx-auto block max-h-[34rem] w-full object-contain object-top"
-              />
-            </a>
-            <div className="mt-4 flex items-center justify-between gap-4 text-sm">
-              <div><p className="font-medium text-foreground">{featured.name}</p><p className="text-muted-foreground">Featured application · Mobile view</p></div>
-              <a href={featured.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 font-medium text-accent-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Open app <ArrowUpRight aria-hidden data-arrow className="h-4 w-4" /></a>
+            <div className="overflow-hidden rounded-xl border border-border bg-card">
+              <img src="/images/hero-cargo-ship.webp" alt="General cargo vessel underway on open water." width="2400" height="1379" fetchPriority="high" decoding="async" className="block aspect-[16/11] w-full object-cover object-center sm:aspect-[16/10] lg:aspect-[5/4]" />
             </div>
+            <p className="mt-3 text-right text-xs text-muted-foreground">Photo: Doğan Alpaslan Demir / Pexels</p>
           </div>
         </div>
       </section>
@@ -104,6 +93,38 @@ export function Home() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="border-b border-border bg-background py-[var(--section-space)]" aria-labelledby="at-sea-heading">
+        <div className="site-container">
+          <header className="mb-8 max-w-2xl">
+            <p className="eyebrow">Made for life at sea</p>
+            <h2 id="at-sea-heading" className="mt-3 text-[length:var(--type-h2)] font-medium leading-tight tracking-tight text-foreground">Built around real work at sea.</h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">From the bridge to passage planning, the work is grounded in the places and routines seafarers know.</p>
+          </header>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <figure className="min-w-0 overflow-hidden rounded-xl border border-border bg-card md:row-span-2">
+              <img src="/images/supporting/support-container-ship-underway.webp" alt="Container ship underway at sea." width="1800" height="1200" loading="lazy" decoding="async" className="block aspect-[4/3] h-full max-h-[34rem] w-full object-cover" />
+              <figcaption className="px-4 py-3 text-xs text-muted-foreground">Photo: Siegfried Poepperl / Pexels</figcaption>
+            </figure>
+            <figure className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
+              <img src="/images/supporting/support-bridge-view.webp" alt="View from a ship bridge." width="1800" height="1200" loading="lazy" decoding="async" className="block aspect-[16/9] w-full object-cover" />
+              <figcaption className="px-4 py-3 text-xs text-muted-foreground">Photo: Mert Kayalı / Pexels</figcaption>
+            </figure>
+            <figure className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
+              <img src="/images/supporting/support-nautical-chart-tools.webp" alt="Nautical chart and plotting tools used for navigation." width="1800" height="1350" loading="lazy" decoding="async" className="block aspect-[16/9] w-full object-cover" />
+              <figcaption className="px-4 py-3 text-xs text-muted-foreground">Photo: Lea Guerette / Pexels</figcaption>
+            </figure>
+            <figure className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
+              <img src="/images/supporting/support-ship-radar-sunset.webp" alt="Ship radar display at sunset." width="1800" height="1200" loading="lazy" decoding="async" className="block aspect-[16/9] w-full object-cover" />
+              <figcaption className="px-4 py-3 text-xs text-muted-foreground">Photo: Michael Wright / Pexels</figcaption>
+            </figure>
+            <figure className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
+              <img src="/images/supporting/support-container-port-cranes.webp" alt="Container port cranes alongside a commercial harbour." width="1800" height="1200" loading="lazy" decoding="async" className="block aspect-[16/9] w-full object-cover" />
+              <figcaption className="px-4 py-3 text-xs text-muted-foreground">Photo: Andrea Musto / Pexels</figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 
