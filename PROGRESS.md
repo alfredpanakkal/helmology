@@ -291,3 +291,12 @@ Status: **Partial / blocked on external review and visual QA**.
 - The final PR includes 38 changed files across the existing integration work; no production branch changes have been made.
 - Review gates RV-001 (visual mobile/desktop and keyboard QA) and RV-002 (independent fresh-context code/security review) remain open in `REVIEW_FINDINGS.md`.
 - Await the PR #37 CI run and independent review before considering any merge to `main`.
+
+
+## User preview approval and PR #37 check — 2026-12-22
+
+- User inspected the deployed homepage preview and confirmed it looks good. Record the visual approval as received; keyboard navigation remains untested.
+- PR #37 Website checks run #259 passed.
+- Cloudflare's automatic PR preview build failed before build execution: `Failed: root directory not found` (build `eb1db2a2-c283-489f-ad03-2489cb1e5a0c`). This is a pre-existing trigger root-directory issue; no hosting/build settings were changed.
+- A manual preview build was queued for the exact PR head `04834d3421a0730007eccfc40e12a36567990111` using the existing root-`/` trigger (build `a49523db-95e5-4487-bf5d-c8acde65ad4d`). It was still queued at the time of recording; result pending.
+- RV-002 (independent code/security review) remains open because no fresh-context reviewer or dedicated review command is available. PR #37 remains unmerged. Production remains unchanged.
