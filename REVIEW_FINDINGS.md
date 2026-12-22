@@ -14,6 +14,8 @@ Reviewer mode: author self-review. No subagent/fresh-session reviewer is availab
 | F-006 | Minor | `public/404.html` (`.action.primary` dark theme) | The dark-theme 404 primary button used white text on `#8FCBA8`, only 1.86:1 contrast, below WCAG AA. | Added theme-specific `--accent-ink` foreground tokens and a regression test that checks both themes. | Fixed |
 | F-007 | Minor | `src/components/ProductPreview.tsx:30-36` | Embedded product applications had no iframe sandbox, allowing an embedded origin to attempt top-level navigation. | Added a minimal sandbox preserving scripts, same-origin app storage and forms while withholding top-level navigation permission; added a regression test. | Fixed |
 
+| F-008 | Minor | `public/404.html:10-15,18-20` | The standalone 404 page followed the operating-system theme but ignored a saved manual light/dark preference, causing a mismatch with the other static pages. | Added a pre-paint saved-theme bootstrap and explicit `.light` / `.dark` theme handling while retaining system CSS fallback. Added regression tests for saved modes, system mode, storage-denied behavior and contrast. | Fixed in PR #38; run #271 passed and Cloudflare preview deployed |
+
 ## Review notes
 
 - No database, authentication, production environment, secret, DNS or hosting changes were made.
@@ -36,7 +38,7 @@ Reviewer mode: author self-review. No subagent/fresh-session reviewer is availab
 
 | ID | Severity | File and line | Problem | Required action | Status |
 |---|---|---|---|---|---|
-| RV-001 | Minor | `src/pages/Home.tsx:38-48,96-125` | Keyboard-focus walkthrough and automated viewport screenshots were not run. The user has now inspected the Cloudflare preview and confirmed that it looks good. | User visual approval recorded; keyboard walkthrough remains a recommended manual check. | Partially resolved — visual approval received |
+| RV-001 | Minor | `src/pages/Home.tsx:38-48,96-125`; current PR preview | The earlier user visual approval does not verify the current PR #37 head. Current-head desktop/tablet/mobile screenshots, keyboard focus and touch walkthrough remain unverified. | Complete responsive, touch and keyboard QA on the current-head preview and record evidence. | Open — current-head browser QA pending |
 | RV-002 | Major | Repository-wide | The available session has no fresh-context reviewer/subagent and no `/code-review` or `/security-review` command. The author cannot represent a self-review as independent review. | Obtain a reviewer who did not author the changes; request security review before merging the final PR to `main`. | Open — independent review unavailable |
 
 ### Findings disposition
@@ -67,3 +69,20 @@ Reviewer mode: author self-review. No subagent/fresh-session reviewer is availab
 - No independent reviewer has submitted a review. RV-002 remains open.
 - RV-001 remains partially resolved: visual approval received; keyboard navigation/focus testing still outstanding.
 - No code defects were introduced by this documentation-only phase. No source fix was necessary.
+
+
+## PR #37 release-gate findings update — 2026-12-22
+
+| ID | Severity | File and line | Problem | Fix / required action | Status |
+|---|---|---|---|---|---|
+| RV-003 | Major | Cloudflare Workers Builds trigger `build/integration` (outside repository); `root_directory=helmology.com` | The build for exact PR #37 head `3ee3887` stops before compilation with `Failed: root directory not found`. The Vite project is at repository root. A separate PR #38 branch trigger using `root_directory=/` successfully built and deployed, confirming the code can build with the correct root. | With explicit maintainer approval, change only the existing `build/integration` trigger root directory to `/`, then build the exact current integration head. | Open — awaiting approval to change hosting/build settings |
+
+### Current evidence and disposition
+
+- PR #37 head `3ee3887bc49ec992fb0891620b4842a561425813`: GitHub Actions run #268 passed; Cloudflare build #8900af62 failed before compilation due to the trigger root directory.
+- PR #38 head `47ca987d0dcc0d9b361129f17bc8b75d776bc330`: GitHub Actions run #271 passed; Cloudflare build #6df88e8d succeeded and deployed preview `https://bd3c1e47-helmology.alfredpanakkal.workers.dev`.
+- The PR #38 preview is a newer integration superset, not the exact PR #37 head. Do not record it as exact-head verification for PR #37.
+- Browser-level responsive, keyboard, touch, iframe navigation and embedded-form checks remain outstanding because the connected browser requires an originating browser context that is not available in this session.
+- No independent fresh-context code/security reviewer is available. RV-002 remains open; the author review is not independent acceptance.
+- No Critical or Major application-code defect is confirmed open by the source review. RV-003 is an external release-configuration blocker, not an application source defect.
+- PR #38 remains unmerged. PR #37 remains unmerged. Production and `main` remain untouched.
