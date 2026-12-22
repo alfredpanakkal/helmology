@@ -7,9 +7,17 @@
 <meta name="theme-color" content="#FAFAF7">
 <title>Page not found · Helmology</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+try {
+  var theme = localStorage.getItem("helmology-theme") || "system";
+  if (theme === "dark") document.documentElement.classList.add("dark");
+  else if (theme === "light") document.documentElement.classList.add("light");
+} catch (e) {}
+</script>
 <style>
-:root{color-scheme:light dark;--bg:#FAFAF7;--surface:#FFFFFF;--ink:#1D211E;--muted:#5D665F;--line:rgba(29,33,30,.14);--accent:#2F6B4F;--accent-ink:#FFFFFF;--accent-soft:#EAF2EB;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#0E1210;--surface:#151A17;--ink:#E9EDE9;--muted:#A7B0A8;--line:rgba(233,237,233,.14);--accent:#8FCBA8;--accent-ink:#0E1210;--accent-soft:#1C2A22}}
+:root{color-scheme:light;--bg:#FAFAF7;--surface:#FFFFFF;--ink:#1D211E;--muted:#5D665F;--line:rgba(29,33,30,.14);--accent:#2F6B4F;--accent-ink:#FFFFFF;--accent-soft:#EAF2EB;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root.dark{color-scheme:dark;--bg:#0E1210;--surface:#151A17;--ink:#E9EDE9;--muted:#A7B0A8;--line:rgba(233,237,233,.14);--accent:#8FCBA8;--accent-ink:#0E1210;--accent-soft:#1C2A22}
+@media(prefers-color-scheme:dark){:root:not(.light):not(.dark){color-scheme:dark;--bg:#0E1210;--surface:#151A17;--ink:#E9EDE9;--muted:#A7B0A8;--line:rgba(233,237,233,.14);--accent:#8FCBA8;--accent-ink:#0E1210;--accent-soft:#1C2A22}}
 *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{min-height:100svh;margin:0;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 main{width:min(100%,690px);margin:auto}.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:12px;font-weight:600;letter-spacing:.13em;text-decoration:none;text-transform:uppercase}.brand-mark{width:26px;height:26px;color:var(--accent)}
 .visual{display:block;width:min(100%,520px);height:auto;margin:40px auto 30px;color:var(--accent)}
