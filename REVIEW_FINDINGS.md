@@ -86,3 +86,32 @@ Reviewer mode: author self-review. No subagent/fresh-session reviewer is availab
 - No independent fresh-context code/security reviewer is available. RV-002 remains open; the author review is not independent acceptance.
 - No Critical or Major application-code defect is confirmed open by the source review. RV-003 is an external release-configuration blocker, not an application source defect.
 - PR #38 remains unmerged. PR #37 remains unmerged. Production and `main` remain untouched.
+
+
+## Direct source-audit findings — 2026-12-22
+
+This is an additional source review performed in the current assistant session using GitHub repository files, PR diff, compare metadata and CI records. It is not an independent human review.
+
+### Fixed during this pass
+
+| ID | Severity | File and line | Issue | Disposition |
+|---|---|---|---|---|
+| F-009 | Minor | `src/components/theme-provider.tsx:38` | `resolvedTheme` initially defaulted to light even when a saved dark preference or dark system preference was already active. Before the first effect, the theme toggle could expose the wrong action label and a click could reapply the current theme instead of switching it. | Added `resolveThemePreference` and initialized the resolved theme from saved/system state. Added regression tests for explicit and system modes. |
+| F-010 | Minor | `src/data/apps.ts:42-64`; `README.md:109-123`; `AGENTS.md:35,66,76` | Public technical copy and contributor instructions still described Vercel as the deployment/preview path after this repository moved to Cloudflare Workers. | Corrected the application stack descriptions and deployment guidance. The legacy `vercel.json` file remains in the repository but is documented as unused by Cloudflare deployment. |
+
+### Open release gates (not yet cleared)
+
+| ID | Severity | File / area | Issue | Required action | Status |
+|---|---|---|---|---|---|
+| RV-004 | Minor | `src/data/apps.ts:131-150`; `src/pages/Home.tsx:62-80` | Helm.Tools has no local authentic screenshot, so its homepage card renders the generic icon fallback. The approved visual-assets plan requires genuine screenshots for all six live apps. | Capture a real Helm.Tools mobile interface screenshot, verify it contains no personal data, optimise it as a local image, add its alt text and rerun CI/preview QA. | Open — screenshot asset unavailable in this session |
+| RV-005 | Major | Repository-wide | No reviewer other than the author has submitted a review. The current assistant's direct source audit is not independent reviewer acceptance. | Obtain a review from a maintainer or engineer who did not author the changes. | Open |
+| RV-006 | Minor | Current Cloudflare preview | Interactive browser QA remains incomplete: responsive viewport inspection, keyboard focus order, touch targets, and actual iframe form/navigation behavior have not been exercised. | Run browser QA on the latest exact-head preview and record evidence. | Open — browser context and Firecrawl credits unavailable |
+| RV-007 | Major | Cloudflare Workers Builds trigger for `build/integration` | The automatic integration trigger still uses `root_directory=helmology.com` and fails before compilation. A separate existing root-`/` preview trigger succeeds for manual builds. | With explicit maintainer approval, update only the integration trigger root directory to `/`; otherwise continue using the existing manual preview trigger for release evidence. | Open — automatic preview trigger not changed |
+
+### Audit disposition
+
+- GitHub Actions run #276 passed on commit `33bd75c`; the exact latest head after the additional theme/docs fixes still needs its own successful CI run.
+- Cloudflare build `6ce309e0-dc20-4971-9e3b-a36fc04740a8` succeeded for `33bd75c` using root `/`; latest-head preview still needs to be built.
+- No confirmed Critical application-code defect was found in the files reviewed.
+- The iframe source uses `sandbox="allow-scripts allow-same-origin allow-forms"`. Current app targets are separate subdomains from `helmology.com`, so the same-origin token does not currently give the embedded apps access to the parent origin. Keep app preview URLs on separate origins; do not add same-origin app paths without a new sandbox review.
+- No merge to `main` or production deployment is approved by this review checkpoint.
