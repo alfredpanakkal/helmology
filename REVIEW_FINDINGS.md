@@ -21,3 +21,28 @@ Reviewer mode: author self-review. No subagent/fresh-session reviewer is availab
 - The repository's static multi-page architecture and existing visual tokens were preserved.
 - The full homepage visual-assets plan remains incomplete because image binaries cannot currently be transferred from the exhausted Firecrawl account. This pass does not mark those phases complete.
 - Preview deployment is not yet available for this PR; Vercel currently returns no deployment for the feature branch. The phase PR must remain unmerged until preview availability is resolved or explicitly waived.
+
+
+## Final integration review checkpoint — 2026-12-22
+
+### Scope and evidence
+
+- Reviewed the integration diff against `main` (95 commits ahead, 0 behind before this review record update), including the homepage, app catalogue, shared shell, theme provider, embedded product preview, About page, static HTML entry points, CI workflow, tests, package scripts and photography/licence records.
+- Re-read the repository's `AGENTS.md` constraints: preserve the static multi-page architecture, shared app catalogue, maritime disclaimer and noindex behavior; do not alter hosting, DNS, secrets or production data.
+- Confirmed existing findings F-001 through F-007 remain recorded as fixed, with regression coverage for the theme, contrast and iframe-sandbox changes.
+- Phase 4 homepage photo integration is limited to `src/pages/Home.tsx` plus its documentation. Its latest commit passed GitHub Actions run #253 and deployed successfully to the Cloudflare preview. The rendered preview content was fetched and checked for the hero, six app cards, five supporting photo captions and existing lower sections.
+
+### Remaining review gates (not code defects)
+
+| ID | Severity | File and line | Problem | Required action | Status |
+|---|---|---|---|---|---|
+| RV-001 | Minor | `src/pages/Home.tsx:38-48,96-125` | The final preview was content-fetched, but an actual visual inspection at 390, 430, 768, 1024 and 1440 px and keyboard-focus walkthrough could not be run because no browser-control context was available. | Inspect the deployed preview at the listed widths and check keyboard focus, image crops and horizontal overflow. | Open — manual QA |
+| RV-002 | Major | Repository-wide | The available session has no fresh-context reviewer/subagent and no `/code-review` or `/security-review` command. The author cannot represent a self-review as independent review. | Obtain a reviewer who did not author the changes; request security review before merging the final PR to `main`. | Open — independent review unavailable |
+
+### Findings disposition
+
+- No new Critical or Major code defect was confirmed during the available source/diff review.
+- F-001 to F-007 are marked fixed in the earlier review table; their fixes remain present in the integration tree.
+- No production deployment, database migration, security-policy change, secret, DNS or hosting configuration was changed.
+- The PR to `main` is a review vehicle only. Do not merge it while RV-001 and RV-002 remain open.
+- The session did not run local shell commands. GitHub Actions run #253 is the fresh automated verification evidence for the homepage feature commit; it is not a substitute for independent code review or visual browser QA.
