@@ -52,3 +52,17 @@ Five further Pexels photographs selected by the user were added under `public/im
 - Container ship underway — Siegfried Poepperl.
 
 GitHub Actions preparation run #1 completed the download, WebP conversion and commit successfully. The five derivatives are 1800 px on the long edge and total 1,397,780 bytes (approximately 1.33 MiB). They are asset-library additions only; no homepage references were added in this phase.
+
+
+## Homepage integration — 2026-12-22
+
+The selected local photography is now integrated into the homepage implementation on the feature branch:
+
+- Hero: `/images/hero-cargo-ship.webp` by Doğan Alpaslan Demir / Pexels. It replaces the previous Helm.Warning mobile screenshot in the hero only; the Helm.Warning screenshot remains in its application card.
+- Supporting gallery: the five user-selected images under `public/images/supporting/` are displayed after the application cards.
+- The gallery uses a single-column mobile layout and a two-column tablet/desktop layout, with the underway container ship spanning two rows at wider widths.
+- All images have descriptive alternative text, explicit intrinsic dimensions and asynchronous decoding. The hero is high-priority; below-fold gallery images are lazy-loaded.
+- Creator credits are displayed with the corresponding photographs. Licence provenance remains in `docs/image-licences.md`.
+- No new dependencies, global styles, product catalogue data, routes, hosting configuration or unrelated pages were changed.
+
+Verification still required before merge: current PR CI, production build/bundle checks, preview deployment and responsive browser inspection at 390, 430, 768, 1024 and 1440 CSS-pixel widths. No browser preview is claimed by this record.
