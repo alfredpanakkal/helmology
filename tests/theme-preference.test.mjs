@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   readThemePreference,
+  resolveThemePreference,
   writeThemePreference,
   watchSystemTheme,
 } from "../src/lib/theme-preference.mjs";
