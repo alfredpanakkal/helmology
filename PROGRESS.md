@@ -260,3 +260,25 @@ Step 0 status: **Done**. This is a repository audit/progress-ledger update only;
 - Closed unmerged on 2026-12-22 because the required authentic mobile screenshots already exist in the repository and are in use.
 - Branch `feat/homepage-phase-2-screenshots` and its commits were preserved.
 - The failed capture artifacts contained Cloudflare challenge pages and were not used.
+
+
+## Phase 4 completion — 2026-12-22
+
+- **Phase 4 complete.** PR #36 merged into `build/integration` by squash; merge commit `887c5580caa6c842ae4ea2822c46cc5d4d990438`.
+- Latest source commit: `704672b5cc779816c7ca5dd2df9df59e7cfefd81`.
+- GitHub Actions Website checks run #253 passed on the latest source commit. The workflow runs `npm test`, `npm run lint`, `npm run check:contrast`, `npm run check:links`, `npm run build` and `npm run check:bundle`.
+- Cloudflare preview for the latest source commit deployed successfully (build `f4a75fde-7668-4ab1-b679-2ec8d8424384`).
+- Preview URL: `https://c6e704fe-helmology.alfredpanakkal.workers.dev`.
+- A live page-content fetch verified the hero copy/photo alt and credit, all six application cards, all five supporting photo alt/caption entries, and the existing lower homepage sections.
+- No interactive browser screenshot, visual viewport comparison, or keyboard navigation test was available from this session. Do not treat content extraction as a substitute for visual QA.
+
+## Phase 5 — final review and release gate
+
+Status: **Partial / blocked on external review and visual QA**.
+
+- Current `build/integration` is 95 commits ahead of `main`, 0 behind after PR #36.
+- The required final PR from `build/integration` to `main` must be opened after the repository-wide review inventory is recorded.
+- No fresh-context reviewer/subagent or `/code-review` / `/security-review` command is exposed by the available tools. The author cannot honestly claim independent review.
+- The connected browser requires an originating browser extension context; no browser screenshot or interactive test could be run. The Cloudflare preview is deployed and its rendered text/content was fetched.
+- Local dependency installation and shell commands are unavailable in this session. CI run #253 is the current authoritative automated verification.
+- Production remains unchanged. Do not merge to `main` until independent review and mobile/desktop visual QA are completed or explicitly waived by the maintainer.
