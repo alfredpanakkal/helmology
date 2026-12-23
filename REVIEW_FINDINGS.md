@@ -166,3 +166,17 @@ The remaining deferred gates are RV-004 (authentic Helm.Tools screenshot), RV-00
 - Browser-rendered direct navigation returned HTTP 200 for all six linked applications (Warning, Ports, Almanac, Seatime, Pomodoro, Tools).
 - Non-blocking naming mismatch: Pomodoro app document title is `Helm.Productivity — Pomodoro timer`, while the Helmology catalogue calls the app `Helm.Pomodoro`. Left unchanged because this is a separate app and not a confirmed release defect in this repository.
 - Apps-page iframe elements all fired load events, but embedded content was not visually confirmed in the browser-rendering capture. Keep iframe content/navigation/form QA open.
+
+
+## RV-006 — responsive, keyboard and iframe browser QA
+**Status: Substantially verified; limited app-specific interaction remains.**
+- Chromium checks at 390, 768 and 1440 px found no horizontal overflow.
+- Keyboard focus order starts with the skip link and proceeds through named navigation and controls.
+- Mobile navigation opened by touch, closed with Escape, returned focus to its trigger, and the Apps link navigated while closing the menu.
+- Theme toggle persisted dark preference after reload.
+- All six app iframes loaded non-empty cross-origin content after lazy frames were scrolled into view. Their sandbox does not grant top-level navigation or popups.
+- A harmless Ports search-input fill was accepted without navigating the parent page.
+- No form elements were present in the six iframe documents during this test; no form submission or app-specific state mutation was attempted. App-specific iframe navigation/workflow interaction remains outside the completed checks.
+- No browser console errors were reported in the tested homepage session.
+
+RV-004 (authentic Helm.Tools screenshot) and RV-005 (independent review) remain deferred at the user's request. RV-007 (Cloudflare integration trigger) and RV-008 (custom 404 routing) remain fixed and verified.

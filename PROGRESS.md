@@ -581,3 +581,37 @@ Cross-app metadata note: the Pomodoro URL currently reports the title `Helm.Prod
 - Browser screenshots covered mobile/tablet/desktop; clean routes and branded 404 were verified. However, keyboard and touch interaction remain untested.
 - All six iframe load events fired in the preview, but the browser-rendering screenshot showed blank iframe surfaces and the accessibility tree did not expose nested cross-origin app content. The live embedded app content and iframe form/navigation behavior therefore remain **unverified**.
 - Do not merge PR #37 or deploy production. `main` remains unchanged.
+
+
+## 2026-12-23 — interactive browser QA checkpoint
+
+### Playwright browser checks
+A Cloudflare Browser Rendering Playwright run exercised the actual preview in Chromium.
+
+- Homepage: HTTP 200, expected title, no browser console errors reported.
+- Responsive overflow: `document.documentElement.scrollWidth === innerWidth` at 390 × 844, 768 × 1024 and 1440 × 900; no horizontal overflow.
+- Keyboard focus order begins with the skip-to-main-content link, then brand/home, Home, Apps, About, Disclaimer, information control and theme control.
+- Mobile menu opened from touch input, closed with Escape, and returned focus to its trigger.
+- Mobile Apps navigation link navigated to `/apps` and closed the menu.
+- Theme toggle switched to dark mode and the preference persisted after page reload.
+- The branded 404 route returned HTTP 404, title `Page not found · Helmology`, and heading `You've drifted off the chart.`.
+
+### Embedded application previews
+- `/apps` rendered six iframe elements.
+- After scrolling each lazy iframe into view, all six cross-origin frames loaded and exposed non-empty document content.
+- All six iframe elements use the same restrictive sandbox: `allow-scripts allow-same-origin allow-forms`; none grants top-level navigation or popups.
+- A harmless text entry (`Singapore`) in the Ports preview input was accepted, and the parent page remained on `/apps`.
+- No form elements were present in the six embedded documents at the time of inspection; no external form submission or app-specific state mutation was attempted.
+- The earlier full-page screenshot showed blank lazy iframe surfaces because it did not scroll/load each frame first. Playwright scrolling confirmed the embedded documents render; this is not recorded as a product defect.
+
+### Linked app availability
+Browser-rendered direct navigation returned HTTP 200 for all six application domains: NAVAREA, Ports, Almanac, Seatime, Pomodoro and Tools.
+- Cross-app naming note remains: Pomodoro's document title is `Helm.Productivity — Pomodoro timer`, while the Helmology catalogue calls it `Helm.Pomodoro`. No separate app repository was changed.
+
+### QA disposition
+- Responsive, keyboard focus order, mobile menu Escape/focus return, touch activation, theme persistence, clean routes, branded 404, six iframe loads and iframe input isolation: **verified**.
+- App-specific iframe navigation and workflow interactions beyond the harmless Ports input: **not exercised**.
+- Helm.Tools screenshot: deferred until user upload.
+- Independent review: deferred until user supplies it.
+- Formal PR review: final step after implementation is complete.
+- No merge or production deployment. `main` remains unchanged.
