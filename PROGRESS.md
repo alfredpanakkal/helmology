@@ -742,3 +742,37 @@ Cloudflare's Worker Domains API confirms:
 - Contributor deployment-preview guidance is corrected to Cloudflare.
 - Current PR head is `e1ab6d5`; a fresh CI result and exact-head preview are still required after the latest review-ledger update.
 - The production deployment gap, authentic Helm.Tools screenshot, independent review, 1024px browser check and Impeccable CLI workflow remain open gates.
+
+
+## 2026-12-23 — final PR #39 checkpoint
+
+- Latest source-and-test commit before this documentation checkpoint: `1c648b5e1209e7ef6c2b1bcc8992e4a3f05a909d`.
+- GitHub Actions run #315 passed on that commit: dependency installation, unit tests, TypeScript, contrast, internal links, production build and bundle-size budget.
+- Runs #312 and #313 also passed on the earlier contributor-guide and review-ledger commits.
+- This final checkpoint changes only `PROGRESS.md`; it does not change application code. A new GitHub Actions run is expected for the updated documentation head.
+- PR #39 remains open and unmerged.
+
+### Preview status and branch policy
+
+- The Cloudflare trigger inventory shows exactly one preview trigger for this Worker. It includes only `build/integration`, uses `npm run build`, and deploys with `npx wrangler preview`.
+- Two manual attempts to build PR #39 commits were accepted by Cloudflare but remain queued with only the “Initializing build environment...” event. The account has not reached its build-minute limit.
+- No exact-head preview has completed. No preview URL is available for PR #39.
+- Adding feature branches to the Cloudflare trigger or changing its deploy command would change hosting/build settings. No such change was made. Keep PR #39 unmerged until a supported preview path is available.
+
+### Final gate disposition
+
+| Gate | Status |
+|---|---|
+| PR #37 merged into main | Done |
+| build/integration fast-forwarded to main | Done |
+| PR #39 test-first regression fix | Done; red run #308, green run #309 |
+| Full GitHub CI on latest source commit | Done; run #315 passed |
+| Contributor preview guidance corrected | Done |
+| Exact-head Cloudflare preview | Blocked; manual builds remain queued |
+| Authentic Helm.Tools screenshot | Deferred until user supplies it |
+| Independent fresh-context code/security review | Blocked; no reviewer/subagent or review command available |
+| Impeccable install/init/document/audit/critique/polish | Blocked; no repository terminal or outbound package access |
+| 1024px fresh browser verification | Blocked; no originating browser context |
+| Production deploy after PR #37 | Blocked; production Worker remains on version 28 from 2026-12-17, with SPA 404 behavior; merged main uses `404-page` |
+
+No PR was merged in this checkpoint. The production Worker was not changed. No Cloudflare trigger, domain, DNS, environment, secret, database or production data setting was changed.
