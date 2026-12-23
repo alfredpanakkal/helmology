@@ -793,7 +793,7 @@ No PR was merged in this checkpoint. The production Worker was not changed. No C
 
 ### Phase completion
 
-<badge color="success">Phase PR #39 complete</badge>
+**Phase PR #39 complete**
 
 - PR #39 merged into `build/integration` at merge commit `35243e06e4e94c15b6f82b2a45b4fd2fb7b80076` on 2026-12-23 13:08:17 UTC.
 - The phase delivered the non-redundant hero metrics, regression test, corrected Cloudflare preview guidance, and reconciled progress/review ledgers.
