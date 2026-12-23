@@ -217,7 +217,6 @@ This is an author-side static review using GitHub source and CI evidence. It is 
 
 | ID | Severity | File and line | Problem | Fix / required action | Status |
 |---|---|---|---|---|---|
-| F-012 | Minor | `src/pages/Home.tsx` hero metrics | The third hero metric, “One / Independent product series”, repeats the site identity instead of giving visitors a useful product fact. It weakens the otherwise concrete NAVAREA and live-app figures. | Removed the redundant metric and added `tests/homepage-metrics.test.mjs` to guard the hero against reintroducing it. | Fixed in PR #39; CI result pending |
 | F-013 | Minor | `src/data/apps.ts` Helm.Tools entry; `src/pages/Home.tsx` screenshot fallback | Helm.Tools has no authentic local screenshot, so the card still displays an icon fallback rather than a genuine product UI preview. | Add a real, privacy-checked screenshot from the user; do not synthesize a screenshot or use a generic stock image. | Open — user-deferred asset |
 | F-014 | Minor | `package.json`; repository root | No package lockfile is committed. CI uses `npm install --no-package-lock`, so transitive dependency resolution can drift. | Generate the authoritative lockfile with the selected package manager, switch CI to deterministic installation, pin the Wrangler toolchain where applicable, then verify CI and Cloudflare preview. | Open — local package-manager execution unavailable |
 
@@ -233,11 +232,11 @@ This is an author-side static review using GitHub source and CI evidence. It is 
 ### Review disposition
 
 - No new Critical application-code defect was confirmed in the static source inspected.
-- F-012 was fixed with a narrowly scoped homepage change; its regression test is committed before the implementation change, but runtime red/green evidence is still pending.
+- F-012 was fixed with a narrowly scoped homepage change; RED #308 and GREEN #309/#317 are verified in GitHub Actions.
 - F-013 is intentionally not “fixed” with fabricated imagery; the existing icon fallback is retained until the genuine Helm.Tools screenshot is available.
-- F-014 is not changed without package-manager execution and a deterministic lockfile.
+- F-011 (dependency installation reproducibility) remains open; do not create a second finding for the same missing lockfile.
 - RV-005 remains open: this author-side review does not satisfy the independent-review requirement.
-- RV-006 and RV-009 remain open; prior QA and deployment records are not represented as fresh current-session verification.
+- RV-006 remains open because fresh browser screenshots were unavailable. RV-009 is a current, confirmed production deployment gap.
 - RV-010 remains open; no Impeccable command is claimed to have run.
 
 
@@ -245,4 +244,4 @@ This is an author-side static review using GitHub source and CI evidence. It is 
 
 | ID | Severity | File and line | Problem | Fix / required action | Status |
 |---|---|---|---|---|---|
-| F-015 | Minor | `CONTRIBUTING.md:34,57` | Contributor guidance still directed UI/routing reviewers to Vercel previews, although this repository's preview workflow uses Cloudflare Workers Builds. | Updated both references to the Cloudflare Workers Builds preview and retained the requirement to test known and unknown routes. | Fixed in PR #39; latest CI pending |
+| F-015 | Minor | `CONTRIBUTING.md:34,57` | Contributor guidance still directed UI/routing reviewers to Vercel previews, although this repository's preview workflow uses Cloudflare Workers Builds. | Updated both references to the Cloudflare Workers Builds preview and retained the requirement to test known and unknown routes. | Fixed in PR #39; CI #317 passed |
