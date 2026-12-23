@@ -132,3 +132,15 @@ This is an additional source review performed in the current assistant session u
 - **RV-005 — independent review:** Deferred at the user's request. No independent acceptance is claimed.
 - **RV-006 — interactive browser QA:** Still open. Responsive viewport, keyboard/focus, touch and iframe navigation/form behavior were not exercised because the connected browser requires an originating browser context. Build success is not browser QA.
 - Formal PR-by-PR code review is deferred until the implementation PRs are complete, as requested. This document remains an author-side findings ledger, not a submitted GitHub review.
+
+
+## 2026-12-23 — automatic trigger acceptance update
+
+**RV-007 status: Fixed and verified.**
+- The `build/integration` Cloudflare trigger now uses root `/`, build command `npm run build`, and preview deploy command `npx wrangler preview`.
+- Manual build `d3e426f1-d67a-4713-addf-61cccfdb76d5` succeeded.
+- Automatic push-triggered build `e7852e7e-fd5a-4080-9a67-a70d82ecdf37` succeeded on commit `27403344eaee8aa65a630d45b8652458873e29c7`; the corresponding GitHub Cloudflare check is green.
+- Preview alias: https://build-integration-helmology.alfredpanakkal.workers.dev
+- No production build configuration, DNS, domain, secret or environment setting was changed.
+
+The remaining deferred gates are RV-004 (authentic Helm.Tools screenshot), RV-005 (independent review), and RV-006 (interactive browser QA). The user has asked to defer the screenshot and independent review; browser QA remains pending because the browser context is unavailable. Formal per-PR review will be done at the final review stage.

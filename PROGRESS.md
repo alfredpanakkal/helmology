@@ -476,3 +476,37 @@ Verification:
 - The successful build's output reported 48 files in `dist`; Vite reported a 350.24 kB JS bundle (107.59 kB gzip) and 42.67 kB CSS (8.91 kB gzip). The build command completed successfully.
 - Cloudflare reported no committed package lockfile and therefore skipped dependency caching. This is a reproducibility/hardening item to assess during the remaining repository audit; it is not a failed build.
 - The previous Firecrawl exhaustion and browser-origin-context limitations remain. Do not use those unavailable paths as a reason to claim browser QA was completed.
+
+
+## 2026-12-23 — automatic Cloudflare trigger verification
+
+### Phase 2 acceptance
+**Status: Complete.** The corrected integration trigger has now passed both manual and automatic build paths.
+
+- Trigger `build/integration` (`5f780b48-6aca-47be-84fa-52dec8f4932d`) is configured with:
+  - Root directory: `/`
+  - Build command: `npm run build`
+  - Deploy command: `npx wrangler preview`
+  - Branch include: `build/integration`
+- Manual exact-head build `d3e426f1-d67a-4713-addf-61cccfdb76d5` succeeded for the pre-documentation PR head `27403344eaee8aa65a630d45b8652458873e29c7`.
+- The documentation commit `27403344eaee8aa65a630d45b8652458873e29c7` then caused a real automatic `push_event` build: `e7852e7e-fd5a-4080-9a67-a70d82ecdf37`.
+- Automatic build outcome: **success**. Logs confirm dependency installation, `npm run build`, Vite output, `npx wrangler preview`, and successful deployment.
+- GitHub check `Workers Builds: helmology` on the same commit completed successfully.
+- Stable preview alias: https://build-integration-helmology.alfredpanakkal.workers.dev
+- Unique preview deployment: https://1f105f70-helmology.alfredpanakkal.workers.dev
+- The corrected trigger is therefore verified for automatic branch pushes, not just manual builds.
+
+### Latest automated verification
+- Current branch/PR #37 head: `27403344eaee8aa65a630d45b8652458873e29c7`.
+- GitHub Actions run #292 passed on this commit for both push and pull-request events. Dependency installation, Node tests, TypeScript, contrast, internal links, production build and bundle-size checks passed.
+- No local npm command is claimed; all automated evidence is from GitHub Actions and Cloudflare Workers Builds.
+
+### Targeted source/configuration audit
+Rechecked the changed homepage and shared implementation areas: app catalogue and six-card rendering, screenshot fallback, image loading/alt text, About and Apps content, theme storage-key consistency across static HTML and React provider, 404 theme bootstrap, iframe sandbox attributes, page metadata/canonical URLs, sitemap/robots policy, and Cloudflare static-asset configuration. No new confirmed application-code defect was found in these targeted checks. This is not the formal PR-by-PR review; that remains deferred to the final review stage per the user's instruction.
+
+### Remaining work
+- Complete the wider repository audit and reconcile any further findings.
+- Interactive browser QA remains unverified: desktop/mobile/tablet layouts, keyboard focus, touch targets, and iframe form/navigation behavior require an available browser context.
+- Helm.Tools authentic screenshot remains deferred until user upload.
+- Independent review and formal review of each PR remain deferred until the final review stage.
+- Do not merge PR #37 or deploy production. `main` remains unchanged.
