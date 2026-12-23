@@ -239,3 +239,10 @@ This is an author-side static review using GitHub source and CI evidence. It is 
 - RV-005 remains open: this author-side review does not satisfy the independent-review requirement.
 - RV-006 and RV-009 remain open; prior QA and deployment records are not represented as fresh current-session verification.
 - RV-010 remains open; no Impeccable command is claimed to have run.
+
+
+### Additional documentation finding — PR #39
+
+| ID | Severity | File and line | Problem | Fix / required action | Status |
+|---|---|---|---|---|---|
+| F-015 | Minor | `CONTRIBUTING.md:34,57` | Contributor guidance still directed UI/routing reviewers to Vercel previews, although this repository's preview workflow uses Cloudflare Workers Builds. | Updated both references to the Cloudflare Workers Builds preview and retained the requirement to test known and unknown routes. | Fixed in PR #39; latest CI pending |
