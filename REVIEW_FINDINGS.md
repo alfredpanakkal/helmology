@@ -203,3 +203,39 @@ RV-004 (authentic Helm.Tools screenshot) and RV-005 (independent review) remain 
 - App-specific iframe navigation/workflows were not exhaustively exercised.
 - Helm.Tools screenshot and independent review remain deferred at the user's request.
 - This is the assistant's final code review summary, not an independent reviewer approval or a submitted GitHub approval.
+
+
+## 2026-12-23 — repository takeover source review
+
+### Scope and limitations
+
+Reviewed the repository tree and the current source for the multi-page shell, homepage, Apps/About/Disclaimer pages, app catalogue, ProductPreview iframe, theme provider and preference utilities, shared dialog/button primitives, global CSS tokens, static HTML metadata, branded 404, Cloudflare configuration, Vite/TypeScript configuration, CI workflow, test files, verification scripts, architecture/design guidance, image licence register, README, AGENTS.md and existing review history.
+
+This is an author-side static review using GitHub source and CI evidence. It is not an independent review. No local dependency installation, local test/build command, full browser session, package audit or full production-origin verification was possible in this environment.
+
+### Findings
+
+| ID | Severity | File and line | Problem | Fix / required action | Status |
+|---|---|---|---|---|---|
+| F-012 | Minor | `src/pages/Home.tsx` hero metrics | The third hero metric, “One / Independent product series”, repeats the site identity instead of giving visitors a useful product fact. It weakens the otherwise concrete NAVAREA and live-app figures. | Removed the redundant metric and added `tests/homepage-metrics.test.mjs` to guard the hero against reintroducing it. | Fixed in PR #39; CI result pending |
+| F-013 | Minor | `src/data/apps.ts` Helm.Tools entry; `src/pages/Home.tsx` screenshot fallback | Helm.Tools has no authentic local screenshot, so the card still displays an icon fallback rather than a genuine product UI preview. | Add a real, privacy-checked screenshot from the user; do not synthesize a screenshot or use a generic stock image. | Open — user-deferred asset |
+| F-014 | Minor | `package.json`; repository root | No package lockfile is committed. CI uses `npm install --no-package-lock`, so transitive dependency resolution can drift. | Generate the authoritative lockfile with the selected package manager, switch CI to deterministic installation, pin the Wrangler toolchain where applicable, then verify CI and Cloudflare preview. | Open — local package-manager execution unavailable |
+
+### Remaining review gates
+
+| ID | Severity | Area | Problem | Required action | Status |
+|---|---|---|---|---|---|
+| RV-005 | Major | Repository-wide | No independent reviewer has reviewed the current merged tree or PR #39. | Obtain a fresh-context review from an engineer who did not author the changes. The available session has no subagent dispatch tool or separate reviewer context. | Open |
+| RV-006 | Minor | Browser QA | Previous browser evidence covers 390, 768 and 1440px, keyboard navigation, mobile drawer, Escape/focus return, theme persistence, routes, branded 404, iframe loading and a harmless Ports input. The current session cannot attach to a browser context; 1024px and app-specific iframe workflows are not verified. | Run a fresh Playwright/Chromium pass at 1440, 1024, 768 and 390px, including keyboard, touch and representative app workflows. | Open |
+| RV-009 | Major | Production deployment | The available Cloudflare API shows the `helmology` Worker script's latest 100%-traffic deployment as version 28 created 2026-12-17. The API inventory did not establish that this script is the current `helmology.com` origin; the post-PR-#37 production commit is therefore not verified. | Confirm the production origin and deployment commit using the connected production browser/origin or the correct Cloudflare deployment record. Do not deploy or change hosting settings without confirming the target. | Open — origin mapping not established |
+| RV-010 | Minor | Impeccable tooling | The requested Impeccable CLI and command sequence have not run because this environment has no repository-mounted terminal or outbound package access. | Run `npx impeccable install`, init/document/audit/critique, the approved targeted refinements and polish from a terminal attached to this repository; record actual outputs. | Open — execution environment unavailable |
+
+### Review disposition
+
+- No new Critical application-code defect was confirmed in the static source inspected.
+- F-012 was fixed with a narrowly scoped homepage change; its regression test is committed before the implementation change, but runtime red/green evidence is still pending.
+- F-013 is intentionally not “fixed” with fabricated imagery; the existing icon fallback is retained until the genuine Helm.Tools screenshot is available.
+- F-014 is not changed without package-manager execution and a deterministic lockfile.
+- RV-005 remains open: this author-side review does not satisfy the independent-review requirement.
+- RV-006 and RV-009 remain open; prior QA and deployment records are not represented as fresh current-session verification.
+- RV-010 remains open; no Impeccable command is claimed to have run.
