@@ -1,0 +1,636 @@
+# Helmology homepage visual asset implementation progress
+
+Last updated: 2026-12-17 (Asia/Kuala_Lumpur)
+
+## Approved plan source
+
+The user-provided attachment "Helmology homepage — visual asset implementation plan" is the authoritative plan. It has five implementation phases and must not be replaced by a broader redesign.
+
+Objective: make the homepage feel like a professional maritime software platform through (1) locally hosted, individually licence-verified maritime photography and (2) genuine screenshots of the six live Helmology applications. Preserve the current minimal design system, React/TypeScript/Vite static multi-page architecture, existing app catalogue data source, accessibility and performance budgets.
+
+### Plan phases and verification
+
+1. **Brand and hero photography**
+   - Select a strong maritime hero image; source 3–5 suitable maritime photographs for the image library.
+   - Verify original source, photographer, commercial-use licence and restrictions.
+   - Optimise and store local WebP/AVIF assets; add `docs/image-licences.md`.
+   - Verify each asset's provenance, file type, dimensions, size and licence record.
+2. **Real application screenshots**
+   - Capture all six deployed applications using their real interfaces.
+   - Use consistent aspect ratios and useful application states; remove browser chrome and personal data.
+   - Store optimised local screenshots; use descriptive alt text.
+   - Verify all six apps are represented by authentic screenshots and no temporary third-party screenshot URLs are used.
+3. **Homepage product cards**
+   - Replace icon-only cards with real product previews while retaining names, concise descriptions and open-app links.
+   - Keep six-app catalogue and `src/data/apps.ts` as the single source of truth.
+   - Verify responsive layout, consistent image dimensions, restrained hover effects, alt text and loading behavior.
+4. **Supporting maritime imagery**
+   - Add a small number of relevant images to About and product-story sections only where they improve the page.
+   - Avoid filling every section with stock photography.
+   - Verify visual restraint, licence documentation, accessibility and responsive behavior.
+5. **Performance and quality verification**
+   - Review desktop and mobile layouts.
+   - Lazy-load below-the-fold imagery; prioritise the hero image.
+   - Verify image dimensions, formats and file sizes.
+   - Run `npm run lint`, `npm run check:contrast`, `npm run check:links`, `npm run build`, and `npm run check:bundle`.
+   - Inspect a preview before merging; check keyboard, touch and responsive behavior.
+
+Implementation constraints from the approved plan:
+- Use locally hosted, individually licence-verified photography.
+- Product imagery must be genuine screenshots of the actual applications.
+- Use WebP/AVIF, one primary hero photograph, consistent product screenshot ratios and no new dependencies unless necessary.
+- Do not change DNS, hosting or deployment configuration.
+- Preserve the existing design and architecture; no speculative redesign.
+
+## Step 0 — repository state and baseline
+
+| Item | Status | Evidence |
+|---|---|---|
+| Repository / default branch | Done | `alfredpanakkal/helmology`; default branch `main`. |
+| Approved plan | Done | Read the user-provided attachment; no repository `PLAN.md` exists. |
+| Progress log | Done | This ledger is maintained on `build/integration`. |
+| README / agent instructions | Done | Read `README.md` and `AGENTS.md`; `CLAUDE.md` is absent. |
+| Git history / branches / open PRs | Done | Latest main commit `3bf11f7fa272dc160242ad1eeebace936fe5809a`. One open PR: #31. |
+| Integration branch | Done | `build/integration` is 12 commits ahead of `main`, 0 behind. |
+| Existing asset branch | Done | `feat/homepage-visual-assets` contains no commits beyond those already incorporated into integration; no visual assets were added. |
+| Existing live-preview branch | Reviewed | `feat/live-product-previews` is 32 commits behind main and is not safe to merge wholesale. |
+| Dependency installation | Done in CI only | Main baseline run #182 and integration run #206 installed dependencies. No repository-backed shell/CLI is exposed for a local install. |
+| Unit-test baseline | Not configured | `package.json` on main and integration has no `test` script. |
+| TypeScript check | Done in CI | Main run #182 and integration run #206 passed `npm run lint` (the script runs `tsc --noEmit`). |
+| Contrast check | Done in CI | Runs #182 and #206 passed. |
+| Internal link check | Done in CI | Runs #182 and #206 passed. |
+| Production build | Done in CI | Runs #182 and #206 passed. |
+| Bundle-size check | Done in CI | Runs #182 and #206 passed. |
+| CI on PRs into integration | Done | `.github/workflows/website-checks.yml` on integration includes `pull_request` and `push` filters for `build/integration`. |
+| Local verification | Not run | No local checkout, terminal or package install is available in this session. Do not report local commands as run. |
+| Browser / Playwright QA | Not run | Browser integration cannot provide an interactive browser session here; no Playwright tool is exposed. User supplied desktop screenshots of the homepage, but not the six deployed application screenshots or mobile QA captures. |
+| Preview deployment | Blocked | Previous preview attempts failed: Vercel has no Git project linked to this repository; a Cloudflare Workers Build trigger was configured with a nonexistent `helmology.com` root directory. Correcting hosting/build settings is outside scope and requires explicit approval. |
+
+Baseline CI evidence:
+- Main baseline: GitHub Actions run #182, ID `50004493773`, commit `3bf11f7fa272dc160242ad1eeebace936fe5809a`; dependency install, TypeScript, contrast, internal links, production build and bundle budget passed.
+- Integration baseline: GitHub Actions run #206, ID `50030317982`, commit `37ceb81370158b2e418dda3579d75ba940d5677a`; dependency install, TypeScript, contrast, internal links, production build and bundle budget passed.
+- These are CI results, not local command results.
+
+## Phase status
+
+| Phase | Status | Evidence / remaining work |
+|---|---|---|
+| 1. Brand and hero photography | Partial | One Pexels candidate was previously checked for commercial-use licensing. No verified photograph binary, 3–5 image library, optimised local assets or licence manifest is committed. |
+| 2. Real application screenshots | Partial | A previous progress record reports 12 desktop/mobile captures across six applications, but no screenshot binaries are in the repository or accessible as local assets in this session. Need recover the actual captures or recapture all six live apps; verify no browser chrome/personal data. |
+| 3. Homepage product cards | Not started | Current `src/pages/Home.tsx` still renders icon-only product cards. No screenshot cards are implemented. |
+| 4. Supporting maritime imagery | Not started | No approved supporting image assets are committed or integrated into About/product-story sections. |
+| 5. Performance and quality verification | Partial | Existing CI baseline is green. Image-specific performance, mobile/browser inspection, keyboard/touch QA and a successful PR preview remain unverified. |
+
+## Existing unrelated work — preserve separately
+
+- PR [#31](https://github.com/alfredpanakkal/helmology/pull/31) is open, unmerged and targets `build/integration`. It changes theme preference handling, preview iframe security, 404 contrast, About/info content, docs and adds 9 Node regression tests. It is not the homepage visual-assets implementation.
+- PR #31 CI run #199 passed its 9 tests, TypeScript, contrast, links, build and bundle-size checks. No submitted review or inline review threads exist. It has no successful preview and is 4 commits behind integration. Do not merge it as part of this visual-refresh task.
+- The latest integration CI run #206 passed all configured checks, but the integration branch itself does not yet include the PR #31 test suite.
+
+## Decisions, risks and blockers
+
+- Preserve the existing homepage design system and static multi-page architecture. No redesign.
+- Ship only local, verified images. Never embed temporary Firecrawl screenshot URLs or stock/reference images as product screenshots.
+- Product screenshots must come from the actual six live apps, not competitors or visual references.
+- Mobile captures are QA evidence unless a concrete implementation need justifies shipping them.
+- Firecrawl balance checked 2026-12-17: 0 of 1000 credits remain; billing period ends 2026-12-28 05:55:42 UTC. Do not retry paid/credit-consuming capture operations while the balance is zero.
+- No local shell is available; rely on CI evidence and clearly disclose the limitation.
+- Vercel has no linked Git project for this repository. Cloudflare preview failure was previously traced to the configured root directory `helmology.com` not existing in the repository. Do not change hosting/build settings, DNS, domains, environment variables or production configuration without explicit approval.
+- **Workflow contradiction requiring user decision before opening implementation PRs:** the approved visual-assets plan says one focused PR for the complete visual refresh, with asset sourcing and screenshot capture as preparation tasks. The current execution instructions say one branch and one PR per phase. Both cannot be followed simultaneously for phases 1–4. No implementation branch/PR strategy will be chosen until this conflict is resolved.
+- No unmerged work has been deleted, closed or rewritten.
+
+## Work log
+
+- 2026-12-17: Re-read repository metadata, recent main history, branches, README, AGENTS, package scripts, homepage, product-preview component and application catalogue.
+- 2026-12-17: Confirmed `build/integration` is 12 commits ahead of main and 0 behind; CI run #206 is green.
+- 2026-12-17: Confirmed open PR #31 is unrelated to the approved visual-assets plan; its CI is green but it has no independent review or successful preview.
+- 2026-12-17: Reconciled phase statuses against the attached five-phase plan. Corrected the earlier four-phase reconstructed ledger.
+- 2026-12-17: Checked Firecrawl balance: 0 credits remain until 2026-12-28 05:55:42 UTC.
+- 2026-12-17: No production, DNS, hosting, environment, secret or database changes made.
+
+
+## Reconciliation update — 2026-12-17 (latest repository verification)
+
+This section supersedes older point-in-time counts and resolves the workflow conflict using the user's current execution instructions.
+
+### Independently rechecked repository state
+
+- `build/integration` was **13 commits ahead of main and 0 behind** at the time of inspection (`e88cd559f3f68fa7f7c87a742ba1b2b755a03f53`). Two subsequent progress-ledger-only commits were added during this reconciliation; use the live GitHub compare as the authoritative current count. The net compare to main currently shows only `.github/workflows/website-checks.yml` and `PROGRESS.md`; no homepage imagery or product-card implementation has landed.
+- PR [#31](https://github.com/alfredpanakkal/helmology/pull/31) remains open and targets `build/integration`. Its head is `c7525ed84321af398808c58936e2b50547ba18c7`; current compare reports **28 commits ahead and 9 behind** integration. The PR description's earlier "4 commits behind" note is stale. Do not close, delete, or rewrite this work.
+- The current integration-head Cloudflare check `Workers Builds: helmology` (check run `154246618092`) completed with **failure** at `2026-12-17T10:54:39Z`. GitHub Actions website verification run #206 remains green. This means the deployment/preview gate is not satisfied; it is not merely an old historical blocker.
+- The existing `feat/homepage-visual-assets` branch has no commits unique to the current integration branch (5 commits behind, 0 ahead). `feat/live-product-previews` is 32 commits behind main with no unique commits. Neither should be merged.
+- Existing CI on integration PRs is already configured. Do not add duplicate triggers.
+
+### Workflow decisions
+
+- **One PR per phase** is the controlling instruction. This resolves the older one-PR-versus-per-phase ambiguity; the ambiguity is no longer open.
+- A Playwright capture workflow is a proposed *preparation aid*, not a new plan phase. If implemented, keep it within the relevant screenshot phase branch/PR, capture the six real public applications at the required viewports, and upload artifacts. It must not add a runtime dependency to the website or alter hosting settings.
+- The capture workflow alone does not complete Phase 2: the authentic screenshots still need to be reviewed, transferred into the repository as optimised local assets, and checked for private/personal data.
+- The Cloudflare failure remains report-only with respect to configuration: do not change its root directory, hosting, DNS, environment or deployment settings without explicit approval. Until a preview or another explicitly approved equivalent is available, preview verification remains an open gate. Do not silently redefine the approved definition of done.
+- PR #31 remains separate from the visual work. Re-evaluate its ordering and component overlap during independent review; its current 9-commit drift must be reconciled without rewriting history before any merge decision.
+
+### Current execution limitations
+
+The current assistant session can inspect and update GitHub text files, but does not expose a repository-backed Node.js/Playwright browser session or binary asset upload/download workflow. Therefore it cannot honestly claim local npm checks, live screenshot capture, image optimisation, or interactive browser QA. GitHub Actions CI is usable as verification evidence, but artifact generation is not equivalent to having reviewed and committed the image binaries.
+
+### Updated phase status
+
+| Phase | Status | Current gate |
+|---|---|---|
+| 1. Brand and hero photography | Partial | Obtain and verify actual image binaries, optimise locally, and commit the licence manifest. |
+| 2. Real application screenshots | Partial | Capture and review six real app screenshots; make approved local optimised assets available to the repo. |
+| 3. Homepage product cards | Not started | Depends on Phase 2 screenshots. |
+| 4. Supporting maritime imagery | Not started | Depends on Phase 1 licensed assets. |
+| 5. Performance and quality | Partial | GitHub Actions baseline passes; Cloudflare integration-head check fails; preview and browser QA remain open. |
+
+No implementation assets, app code, hosting settings, production configuration, or unmerged work were changed in this reconciliation. The only repository mutation was this progress-ledger update. A workflow run for the ledger-only commit was not yet visible when checked; do not treat it as CI-verified.
+
+---
+
+## Phase 0 verification - 2026-12-17 (phased homepage execution plan)
+
+Independent live recheck in a fresh session against the seven-phase homepage execution plan (Phase 0 preparation, Phases 1-5 implementation, Phases 6-7 review and production delivery). All findings re-verified from the GitHub API, not from session notes:
+
+- Branches verified: main @ 3bf11f7f, build/integration @ 846f2254. The integration branch contains main's tip, so it is 0 commits behind and roughly 17 commits ahead (CI workflow wiring plus progress-ledger documentation only). No merge from main is required and no history was rewritten.
+- Branch and PR inventory rechecked: 33 branches, exactly one open PR, PR #31 (head phase/review-theme-hardening @ c7525ed, base build/integration). The integration tip has moved past the PR base 4dddb17 by about 12 ledger-only commits, so PR #31 is behind integration; it remains separate from the homepage visual work and must be reconciled before the final integration review.
+- PR #31 checks: GitHub Actions verify check is green; the Cloudflare Workers Builds: helmology check fails. This is the same pre-existing deployment blocker documented earlier and stays report-only: no hosting configuration changes without explicit approval.
+- CI triggers confirmed from .github/workflows/website-checks.yml: runs on pull_request and push for both main and build/integration; steps are npm install, npm run lint (tsc --noEmit), check:contrast, check:links, npm run build, check:bundle.
+- Current integration baseline: Actions run #210 (commit 846f2254) completed successfully, so TypeScript, contrast, internal-link, production-build and bundle-budget checks pass on the integration head. There is no test script in package.json; unit tests are not configured on the site repo.
+- One-PR-per-phase workflow decision: confirmed above as the controlling instruction. Phase branches will follow the execution-plan table (feat/homepage-phase-1-photography, -2-screenshots, -3-product-cards, -4-supporting-imagery, -5-quality), each merging into build/integration via its own PR.
+- Session limitations unchanged: no local Node/git runtime and no browser capture capability in this environment; verification relies on GitHub Actions evidence and is disclosed as such.
+
+Phase 0 status: Done. The only repository mutation in this recheck is this ledger update; no code, assets, hosting settings or unmerged work were touched.
+
+
+## Step 0 — fresh-session takeover audit (2026-12-18)
+
+This audit supersedes the older point-in-time state and phase-status tables above. It is based on the current GitHub repository, branch, PR, workflow and artifact records.
+
+### Repository and instructions
+
+- Repository: `alfredpanakkal/helmology`; default branch: `main`.
+- `main`: `3bf11f7fa272dc160242ad1eeebace936fe5809a`.
+- `build/integration`: `2cafc02a280d3249bc82c74287b42033f889de34`; GitHub compare reports 17 commits ahead, 0 behind main. No sync or history rewrite is needed.
+- Read `README.md`, `AGENTS.md`, `package.json`, `src/pages/Home.tsx`, `src/data/apps.ts`, `src/components/ProductPreview.tsx`, `vite.config.ts`, `.github/workflows/website-checks.yml`, and this progress log.
+- `CLAUDE.md` and `PLAN.md` are absent. The approved plan is the Library attachment “Helmology homepage — visual asset implementation plan”; it is reconciled here into the five implementation phases already approved in this log.
+- Architecture is a static multi-page React 19 / TypeScript / Vite / Tailwind v4 site. The six live applications are held in the single catalogue `src/data/apps.ts`. Preserve this architecture and data source.
+- No repository shell, Node runtime or local browser is available in this session. Local dependency installation, local tests, lint, type check and local production build cannot be run here.
+
+### Branches, PRs and history
+
+- Existing `build/integration` reused; no new integration branch created.
+- Open PRs verified individually:
+  - [#31 theme / embed / accessibility hardening](https://github.com/alfredpanakkal/helmology/pull/31), branch `phase/review-theme-hardening`, base `build/integration`. Preserve; unrelated to the five-phase visual plan.
+  - [#32 Phase 1 photography assets](https://github.com/alfredpanakkal/helmology/pull/32), branch `feat/homepage-phase-1-photography`, base `build/integration`. Draft; ten prepared maritime images and licence/review documentation are on this branch, not yet in integration.
+  - [#33 Phase 2 application screenshots](https://github.com/alfredpanakkal/helmology/pull/33), branch `feat/homepage-phase-2-screenshots`, base `build/integration`. Draft; capture script, workflow and review checklist are present. No screenshots are committed.
+- No branch was deleted, closed, force-pushed or rewritten.
+- The existing integration CI workflow already runs for pull requests and pushes targeting both `main` and `build/integration`; no duplicate trigger is required.
+
+### Baseline verification
+
+- Integration baseline: GitHub Actions run #211, ID `50089915039`, on `2cafc02a280d3249bc82c74287b42033f889de34`: success. The configured workflow installed dependencies and passed TypeScript (`npm run lint`), contrast, internal links, production build and bundle-size budget.
+- `package.json` has no `test` or `test:*` script and no separate unit-test framework. Do not report a unit-test suite.
+- Latest Phase 1 head: GitHub Actions Website checks run #238, ID `50118624831`, on `2aa165256d19f5234ef705966059c8e18ddb73c2`: success. The one-off photo preparation run #1, ID `50118413326`, also succeeded.
+- Phase 2 head `0d7fabc134c51ecfaf3b965320fc9be6179b890d`: Website checks run #50094208206 succeeded. Screenshot capture workflow runs #50094208088 (pull_request) and #50094192447 (push) uploaded artifacts but failed the final capture validation.
+- No local commands have been run; CI results above are the only verified dependency/build/check evidence.
+
+### Screenshot artifact diagnosis
+
+- Downloaded and inspected artifact `17134798366` from run #50094208088. It contains 24 images (six applications × four viewports) plus `capture-manifest.json`.
+- The captures are not application screenshots. All six public app domains returned Cloudflare security challenge HTTP 403 responses to the GitHub-hosted Playwright runner; the manifest records challenge pages, `Just a moment...` titles and failed challenge-platform requests.
+- A visual contact sheet confirmed every desktop WebP is a Cloudflare challenge page. These files must not be committed or used as product previews.
+- This is an access/security challenge, not a Playwright installation or script execution problem. Do not attempt to bypass Cloudflare, spoof identities, or change Cloudflare security/hosting settings. A Cloudflare allow-list/security change is outside this code-only plan and would require explicit maintainer approval.
+- The capture script and workflow are useful reusable infrastructure, but Phase 2 remains incomplete until authentic app UI captures can be obtained and reviewed. Artifact retention ends 2026-12-31; it is diagnostic evidence only.
+
+### Phase status after takeover audit
+
+| Phase | Status | Evidence and remaining acceptance work |
+|---|---|---|
+| 1. Brand and hero photography | Partial | Ten optimised local WebP assets and source/photographer/licence records exist on PR #32; latest website CI passes. Not merged into integration; preview gate is unresolved. |
+| 2. Real application screenshots | Partial / blocked | Playwright script and GitHub Action execute and upload artifacts, but Cloudflare returns HTTP 403 challenge pages for all six apps. Need an approved capture route that returns genuine product UI, then visual review and commit six desktop WebP files. |
+| 3. Homepage product cards | Not started | Existing home cards remain icon-only; depends on authentic Phase 2 screenshots. |
+| 4. Supporting maritime imagery | Not started | Supporting photos exist on PR #32 but have not been placed in About/product-story sections; phase work depends on Phase 1 assets being available in integration. |
+| 5. Performance and quality verification | Partial | Baseline CI and PR #32/#33 Website checks pass. Image-specific performance checks, real screenshot integration, desktop/mobile browser QA and preview inspection remain incomplete. |
+
+### Blockers and constraints
+
+- The Cloudflare Workers Builds check previously failed on the integration/PR preview path. No successful preview deployment has been evidenced in this audit. Repository instructions prohibit hosting changes without explicit approval; do not change Cloudflare or Vercel settings.
+- A Vercel project is not linked to this repository according to prior verified progress. Do not change Vercel project or hosting configuration.
+- The GitHub Actions screenshot runner is blocked by Cloudflare's challenge. Do not publish its challenge screenshots.
+- No user data, application data, production database, DNS, hosting, environment variables or secrets were changed.
+- Continue with independent code/documentation work where it does not depend on unavailable assets, but do not merge a phase PR until the required checks and preview gate pass.
+
+Step 0 status: **Done**. This is a repository audit/progress-ledger update only; no application code or hosting configuration was changed.
+
+## Phase 1 photography assets — 2026-12-18
+
+- PR #32 contributes ten locally hosted WebP maritime photographs: one hero candidate and nine supporting images.
+- Source pages, creator credits, licence terms, dimensions, file sizes and SHA-256 checksums are recorded in `docs/image-licences.md`; visual selection notes are in `docs/homepage-photography-review.md`.
+- Assets are prepared for later homepage integration. This phase intentionally does not change homepage components or product cards; those belong to Phases 3 and 4.
+- The Cloudflare preview build succeeds, but the preview is expected to look unchanged until the assets are referenced by homepage components.
+- Phase 1 asset preparation is complete. Phase 2 genuine application screenshots and later homepage integration remain separate gates.
+
+
+## Homepage takeover — resumed 2026-12-22
+
+### Reconciled phase status
+
+| Phase | Status | Evidence / remaining gate |
+|---|---|---|
+| 1. Brand and hero photography | Done | Hero WebP and source/licence record exist in integration; hero is now wired into the homepage in this phase branch. |
+| 2. Application screenshots | Done for current homepage scope | Five authentic mobile screenshots are committed under `public/images/apps/` and used by the five corresponding app cards. Helm.Tools intentionally retains its existing icon placeholder because no screenshot was supplied. PR #33 was closed as obsolete; its failed Cloudflare challenge captures were not used. |
+| 3. Homepage product cards | Done | Six catalogue-driven cards render; five use committed mobile screenshots, Helm.Tools uses the existing icon fallback. Existing responsive grid is retained. |
+| 4. Supporting maritime imagery | Implemented; verification pending | Homepage now uses the five user-selected local photos in a responsive gallery after product cards. Hero uses `hero-cargo-ship.webp`. Credits, alt text, dimensions and lazy loading are included. See `docs/homepage-photography-review.md`. |
+| 5. Performance and quality verification | Partial | Awaiting fresh PR CI, preview deployment and real responsive browser inspection. No local dependency install, lint, test, type-check or build has been run in this connector-only environment. |
+
+### Phase 4 implementation
+
+- Branch: `feat/homepage-maritime-photography`, based on current `build/integration`.
+- Files changed: `src/pages/Home.tsx`, `docs/homepage-photography-review.md`.
+- Hero photograph replaces only the hero's featured app screenshot. The Helm.Warning screenshot remains in the product card.
+- Five supporting photographs are inserted after the product-card section and before the existing “Why Helmology exists” section.
+- Mobile defaults to one column; the gallery becomes two columns at the existing `md` breakpoint. The dominant ship image spans two rows only at that breakpoint.
+- Existing copy, CTAs, statistics, app catalogue, product screenshots, shared design tokens and unrelated pages are unchanged.
+- No dependency, global CSS, hosting, DNS, secret, environment, database or production setting changes.
+- Verification required: `npm test`, `npm run lint`, `npm run check:contrast`, `npm run check:links`, `npm run build`, `npm run check:bundle`; inspect PR checks and Cloudflare preview; visually inspect mobile/tablet/desktop and keyboard focus before merging.
+- No tests or deployments are claimed as run by this update.
+
+### PR #33 disposition
+
+- Closed unmerged on 2026-12-22 because the required authentic mobile screenshots already exist in the repository and are in use.
+- Branch `feat/homepage-phase-2-screenshots` and its commits were preserved.
+- The failed capture artifacts contained Cloudflare challenge pages and were not used.
+
+
+## Phase 4 completion — 2026-12-22
+
+- **Phase 4 complete.** PR #36 merged into `build/integration` by squash; merge commit `887c5580caa6c842ae4ea2822c46cc5d4d990438`.
+- Latest source commit: `704672b5cc779816c7ca5dd2df9df59e7cfefd81`.
+- GitHub Actions Website checks run #253 passed on the latest source commit. The workflow runs `npm test`, `npm run lint`, `npm run check:contrast`, `npm run check:links`, `npm run build` and `npm run check:bundle`.
+- Cloudflare preview for the latest source commit deployed successfully (build `f4a75fde-7668-4ab1-b679-2ec8d8424384`).
+- Preview URL: `https://c6e704fe-helmology.alfredpanakkal.workers.dev`.
+- A live page-content fetch verified the hero copy/photo alt and credit, all six application cards, all five supporting photo alt/caption entries, and the existing lower homepage sections.
+- No interactive browser screenshot, visual viewport comparison, or keyboard navigation test was available from this session. Do not treat content extraction as a substitute for visual QA.
+
+## Phase 5 — final review and release gate
+
+Status: **Partial / blocked on external review and visual QA**.
+
+- Current `build/integration` is 95 commits ahead of `main`, 0 behind after PR #36.
+- The required final PR from `build/integration` to `main` must be opened after the repository-wide review inventory is recorded.
+- No fresh-context reviewer/subagent or `/code-review` / `/security-review` command is exposed by the available tools. The author cannot honestly claim independent review.
+- The connected browser requires an originating browser extension context; no browser screenshot or interactive test could be run. The Cloudflare preview is deployed and its rendered text/content was fetched.
+- Local dependency installation and shell commands are unavailable in this session. CI run #253 is the current authoritative automated verification.
+- Production remains unchanged. Do not merge to `main` until independent review and mobile/desktop visual QA are completed or explicitly waived by the maintainer.
+
+
+## Final PR checkpoint — 2026-12-22
+
+- Opened [PR #37](https://github.com/alfredpanakkal/helmology/pull/37) from `build/integration` to `main` for the final integration review, as required.
+- PR #37 is intentionally **not merged**.
+- The final PR includes 38 changed files across the existing integration work; no production branch changes have been made.
+- Review gates RV-001 (visual mobile/desktop and keyboard QA) and RV-002 (independent fresh-context code/security review) remain open in `REVIEW_FINDINGS.md`.
+- Await the PR #37 CI run and independent review before considering any merge to `main`.
+
+
+## User preview approval and PR #37 check — 2026-12-22
+
+- User inspected the deployed homepage preview and confirmed it looks good. Record the visual approval as received; keyboard navigation remains untested.
+- PR #37 Website checks run #259 passed.
+- Cloudflare's automatic PR preview build failed before build execution: `Failed: root directory not found` (build `eb1db2a2-c283-489f-ad03-2489cb1e5a0c`). This is a pre-existing trigger root-directory issue; no hosting/build settings were changed.
+- A manual preview build was queued for the exact PR head `04834d3421a0730007eccfc40e12a36567990111` using the existing root-`/` trigger (build `a49523db-95e5-4487-bf5d-c8acde65ad4d`). It was still queued at the time of recording; result pending.
+- RV-002 (independent code/security review) remains open because no fresh-context reviewer or dedicated review command is available. PR #37 remains unmerged. Production remains unchanged.
+
+
+## PR #37 review preparation — 2026-12-22
+
+### Phase 1 — prepare the independent review package
+
+Status: **Complete**.
+
+- Rechecked PR #37: open, not merged; base `main`, head `build/integration`; current head `3b0e6c38787765a01a86bc5a6a5cf8be81d2b1b4`.
+- GitHub Actions run #262 passed on the preceding documentation head `99773f52596e261577c476c286c52d7292117ebf`. A fresh run #264 was queued for the current head when checked; its result is not yet known.
+- Updated the PR description to state current CI evidence, review scope, and outstanding release gates. Removed stale claims that the latest CI run was pending and that an older manual Cloudflare build was still awaiting completion.
+- Review scope explicitly calls out architecture, homepage assets, external links, iframe sandbox, theme resilience, accessibility, SEO, licensing and regression risks.
+- The user-approved visual preview is recorded as visual approval only; keyboard testing remains outstanding.
+- Cloudflare automatic preview for the current PR head failed before compilation with `Failed: root directory not found`. No deployment was produced. No Cloudflare settings were changed.
+- No independent review has been submitted yet. Phase 1 prepares the PR for that review; it does not claim to complete it.
+
+### Phase 1 documentation/code audit
+
+Changes made in this phase:
+- PR #37 description only; no application source, runtime configuration or production settings changed.
+- This progress-ledger entry records the exact current PR/CI/preview state.
+
+Audit results:
+- Corrected stale CI and manual-preview status in the PR description.
+- Confirmed base/head, current SHA and latest CI outcome against GitHub.
+- Explicitly distinguished user visual approval from keyboard QA and author review from independent review.
+- Kept Cloudflare configuration untouched because the failure is a preview-trigger/root-directory issue and changing hosting configuration is outside the approved scope.
+- No additional code fix is indicated by this documentation-only phase.
+
+### Next phase
+
+Phase 2: obtain independent code and security review of PR #37. The review must be submitted by someone other than the author. Address any actionable findings in a focused follow-up change and rerun CI before proceeding.
+
+
+## PR #37 release verification — 2026-12-22 (current execution checkpoint)
+
+The approved six-phase release plan was supplied in the conversation; no standalone `PLAN.md` exists in the repository.
+
+### Step 0 — build-stop and repository baseline
+
+- Read `README.md`, `AGENTS.md`, `PROGRESS.md`, `REVIEW_FINDINGS.md`, package scripts, CI workflow, architecture notes, current source, tests and repository history.
+- `CLAUDE.md` and `CODEOWNERS` are not present.
+- `main` remains at `3bf11f7fa272dc160242ad1eeebace936fe5809a`.
+- Existing `build/integration` branch is reused; it is 104 commits ahead of `main` and 0 behind. No history rewrite or force-push was performed.
+- PR #37 remains open and unmerged, targeting `main`, at reviewed head `3ee3887bc49ec992fb0891620b4842a561425813`.
+- PR #31 and PR #36 are merged. At the start of this execution, PR #37 was the only open PR. PR #38 was subsequently opened for the focused Phase 4 correction described below.
+- GitHub Actions run #268 passed on the exact PR #37 head `3ee3887`: dependency install, Node tests, TypeScript, theme contrast, internal links, production build and bundle-size budget all succeeded.
+- The CI install step is the dependency-install baseline. A local repository checkout/shell was not available, so no local full-suite command is claimed.
+- The current PR #37 Cloudflare build `8900af62-d8a9-47e8-b88c-de4bbf2445ff` was tied to the exact head `3ee3887` and failed before compilation with `Failed: root directory not found`. Its trigger has `root_directory: helmology.com`, while the Vite project and `wrangler.jsonc` are at repository root.
+- `AGENTS.md` still says to use Vercel for preview inspection and not Cloudflare. The current user-approved release plan explicitly requires a Cloudflare preview, so that newer instruction was followed. No Vercel or Cloudflare hosting settings were changed.
+
+### Phase tracker
+
+| Phase | Status | Evidence / remaining gate |
+|---|---|---|
+| 1 — Verification baseline | **Done** | PR #37 head, base, open state, branch history and run #268 verified. |
+| 2 — Current-head Cloudflare preview | **Partial / blocked** | Exact PR #37 head build failed on the integration trigger's wrong root directory. PR #38 has a successful Cloudflare preview for its newer head `47ca987`, but that is not the exact PR #37 head. |
+| 3 — Responsive/browser QA | **Not complete** | Source and automated checks reviewed. The connected browser tool requires an originating browser context, which is unavailable; no current-head viewport screenshots, touch walkthrough or keyboard walkthrough are claimed. |
+| 4 — Iframe and theme verification | **Partial** | Iframe sandbox source and regression test reviewed. A 404 saved-theme inconsistency was fixed on PR #38; its tests and preview build pass. Actual browser-level parent-navigation, form and cross-page interaction checks remain pending. |
+| 5 — Review and release readiness | **Partial / blocked** | Findings updated. No independent fresh-context reviewer or dedicated `/code-review` / `/security-review` command is available; author review is not represented as independent acceptance. |
+| 6 — Merge and production verification | **Not started** | No merge to `main`, production deployment, DNS change or production setting change has occurred. |
+
+### Phase 4 correction — PR #38
+
+- Opened [PR #38](https://github.com/alfredpanakkal/helmology/pull/38) from `phase/pr37-404-theme-consistency` to `build/integration`.
+- Added regression tests first. After correcting the test matcher, run #270 failed for the expected behavior: the standalone 404 page had no saved-theme bootstrap.
+- Updated `public/404.html` to apply explicit saved light/dark preferences before first paint. System mode remains CSS-media-query driven; storage-denied mode falls back to the system media query.
+- Updated the 404 contrast test to verify both explicit dark and system dark token sets.
+- GitHub Actions run #271 passed on exact PR #38 head `47ca987d0dcc0d9b361129f17bc8b75d776bc330`: dependency install, tests, TypeScript, contrast, internal links, production build and bundle budget.
+- Targeted Node tests were also run in an isolated temporary directory using the exact committed 404 and test-file contents: 5 passed, 0 failed. This is not claimed as a full local repository test run.
+- Cloudflare build `6df88e8d-c15a-4699-90cd-f139ee90d0cb` succeeded for exact PR #38 head `47ca987`, using a branch-specific trigger with `root_directory: /`. Preview: https://bd3c1e47-helmology.alfredpanakkal.workers.dev
+- PR #38 remains open and unmerged. Its preview is a newer integration superset, not the exact PR #37 head.
+
+### Remaining release blockers and decisions
+
+1. The existing `build/integration` Cloudflare trigger is configured with `root_directory: helmology.com`; the only trigger for that branch fails before build. Correcting it to `/` changes hosting/build configuration and requires explicit maintainer approval. No change has been made.
+2. The browser connection cannot be used without its originating browser context. The public web fetch path also could not access the `workers.dev` preview. Therefore responsive, keyboard, touch, iframe navigation and form behavior remain unverified in a real browser.
+3. Independent review remains outstanding. No external reviewer has submitted acceptance; no self-review is described as independent.
+4. PR #37 must remain unmerged. Production remains untouched.
+
+Next action after maintainer approval: correct the existing integration trigger root directory to `/`, build the exact updated integration head, complete browser QA, obtain independent review, and only then consider the final PR #37 merge.
+
+
+## Direct source-audit checkpoint — 2026-12-22
+
+This is a fresh pass over the GitHub source and PR metadata within the current assistant session. It is not an independent human review or a second reviewer acceptance.
+
+### Repository and CI evidence
+
+- PR #37 remains open and unmerged, targeting `main`.
+- The current integration head at the time of this entry is `efd87d665ba12728ca7c993eab0acfb0fbc3af51`.
+- GitHub compare against `main`: 108 commits ahead, 0 behind; 39 changed files.
+- Run #276 passed all checks on commit `33bd75ccd8acacda8761c80c376df19b53a32b44`: dependency install, Node tests, TypeScript, theme contrast, internal links, production build and bundle budget.
+- The current head includes additional focused edits after #276; fresh CI for the exact current head must pass before release.
+- Cloudflare build `6ce309e0-dc20-4971-9e3b-a36fc04740a8` succeeded for commit `33bd75c` using the existing preview trigger rooted at `/`. Preview: https://dd24a84e-helmology.alfredpanakkal.workers.dev.
+- A new manual Cloudflare build was queued for `ee403905` but was not yet completed when checked. A build for the latest head must be run after CI.
+- The existing automatic `build/integration` trigger still has `root_directory=helmology.com`; it was not modified. Manual preview uses a separate existing root-`/` trigger. No hosting or DNS settings were changed.
+
+### Focused fixes from the source audit
+
+- Corrected stale Vercel deployment descriptions in `src/data/apps.ts`.
+- Updated `README.md` and `AGENTS.md` to describe Cloudflare Workers as this repository's deployment/preview path and to identify `vercel.json` as legacy configuration.
+- Fixed the theme toggle's initial resolved-theme state: it now derives from the saved preference and system color scheme before the first effect, avoiding a brief incorrect theme action label/state on initial render.
+- Added pure helper coverage for explicit and system theme resolution in `tests/theme-preference.test.mjs`.
+- These changes are confined to existing source, test and documentation files; no dependencies were added.
+
+### Remaining release gates
+
+| Gate | Status | Notes |
+|---|---|---|
+| Automated CI | Pending exact latest head | Run #276 passed on the previous head; rerun for `efd87d6` and any subsequent documentation checkpoint. |
+| Cloudflare preview | Partial | Root-`/` preview trigger works, but a build for the latest head is still required. |
+| Six authentic app screenshots | Incomplete | Five app cards have local screenshots; Helm.Tools has no screenshot and still renders the icon fallback. The approved visual-assets plan requires all six genuine app screenshots. |
+| Responsive/browser QA | Incomplete | No interactive browser context is available; desktop/tablet/mobile screenshots, keyboard/touch walkthrough, and live iframe form/navigation behavior remain unverified. |
+| Independent review | Incomplete | No separate reviewer has submitted a review. This assistant source audit is not represented as independent acceptance. |
+| Production merge/deploy | Not started | PR #37 remains open; `main`, production domains, DNS and production deployment are unchanged. |
+
+Firecrawl browser/scrape requests could not be completed because the connected account exhausted its daily and team credits. The browser connector also requires an originating browser context unavailable in this session. Do not claim runtime browser QA based on source inspection or build success.
+
+
+## 2026-12-23 — autonomous pre-release execution
+
+### User-approved execution scope
+- Continue phases sequentially and autonomously; do not merge any PR or deploy production.
+- Defer the authentic Helm.Tools screenshot until the user uploads it.
+- Defer independent review until the user performs it.
+- Defer formal PR-by-PR code review until the final review stage, after implementation PRs have accumulated.
+- Address the Cloudflare integration trigger now; do not change DNS, production settings, or unrelated Workers.
+
+### Phase 1 — current baseline
+- Repository: `alfredpanakkal/helmology`; default branch `main`.
+- PR #37 remains open, unmerged, and targets `main`; head at baseline: `f8c39e612663af815d0affd4a7fa55eba7af7719`.
+- PR #37 is the only open PR in the repository at this checkpoint.
+- GitHub Actions run #291 passed on the baseline head. Its `verify` job passed dependency installation, Node tests, TypeScript, contrast, internal-link checks, production build and bundle budget.
+- The run is CI evidence; no local shell/npm run is claimed.
+
+### Phase 2 — Cloudflare integration trigger correction
+The failed trigger was identified directly in Cloudflare Workers Builds:
+- Worker tag: `c8f0c2a188fc4914be42cd786fa1f9ba`.
+- Trigger: `5f780b48-6aca-47be-84fa-52dec8f4932d`, named `build/integration`.
+- Before correction: `root_directory=helmology.com`, empty build command, deploy command `npx wrangler preview`.
+- The repository's Vite project, `package.json` and `wrangler.jsonc` are at repository root.
+
+Only the integration trigger was changed:
+- `root_directory=/`.
+- `build_command=npm run build`.
+- Preserved `deploy_command=npx wrangler preview`, the `build/integration` branch filter, path filters, repository connection, build token and cache setting.
+- The trigger remains configured for preview deployment. No production Worker configuration, production build settings, DNS, domains, secrets or environment variables were changed.
+
+Verification:
+- Started exact-commit build `d3e426f1-d67a-4713-addf-61cccfdb76d5` for `f8c39e612663af815d0affd4a7fa55eba7af7719` using the corrected integration trigger.
+- Cloudflare completed dependency installation, `npm run build`, Vite compilation and `npx wrangler preview` successfully.
+- Build outcome: **success**.
+- Preview alias: https://build-integration-helmology.alfredpanakkal.workers.dev
+- Unique deployment URL: https://a67f6d1b-helmology.alfredpanakkal.workers.dev
+- Cloudflare emitted its documented open-beta warning for `wrangler preview`; deployment nevertheless completed successfully.
+- This manual exact-head build verifies the corrected trigger configuration. A push-triggered build from the next progress-ledger commit is still required to verify automatic branch triggering.
+
+### Remaining phases and release gates
+| Area | Status | Notes |
+|---|---|---|
+| Cloudflare trigger root and build command | **Fixed** | Exact-head preview build succeeded with root `/` and `npm run build`. Automatic push-trigger confirmation pending. |
+| GitHub Actions | **Passed at baseline** | Run #291 passed on `f8c39e612663af815d0affd4a7fa55eba7af7719`; this documentation commit will require fresh CI. |
+| Repository/source audit | In progress | Recheck changed source and configuration; keep fixes focused and record findings. |
+| Preview content and route checks | Partial | Build/deploy succeeded. Public web fetch cannot access the workers.dev preview in this session. |
+| Interactive browser QA | Pending | Browser connector requires an originating browser context unavailable here. Do not claim responsive, keyboard, touch or iframe interaction testing. |
+| Helm.Tools screenshot | Deferred by user | Keep the existing icon fallback; do not fabricate an image. |
+| Independent review | Deferred by user | No independent approval claimed. |
+| Formal PR-by-PR review | Deferred to final stage | Review each implementation PR after the implementation work is complete. |
+| Merge / production deployment | Not started | PR #37 remains open; `main` and production remain untouched. |
+
+### Execution notes
+- No application source files were changed during the Cloudflare trigger correction.
+- The successful build's output reported 48 files in `dist`; Vite reported a 350.24 kB JS bundle (107.59 kB gzip) and 42.67 kB CSS (8.91 kB gzip). The build command completed successfully.
+- Cloudflare reported no committed package lockfile and therefore skipped dependency caching. This is a reproducibility/hardening item to assess during the remaining repository audit; it is not a failed build.
+- The previous Firecrawl exhaustion and browser-origin-context limitations remain. Do not use those unavailable paths as a reason to claim browser QA was completed.
+
+
+## 2026-12-23 — automatic Cloudflare trigger verification
+
+### Phase 2 acceptance
+**Status: Complete.** The corrected integration trigger has now passed both manual and automatic build paths.
+
+- Trigger `build/integration` (`5f780b48-6aca-47be-84fa-52dec8f4932d`) is configured with:
+  - Root directory: `/`
+  - Build command: `npm run build`
+  - Deploy command: `npx wrangler preview`
+  - Branch include: `build/integration`
+- Manual exact-head build `d3e426f1-d67a-4713-addf-61cccfdb76d5` succeeded for the pre-documentation PR head `27403344eaee8aa65a630d45b8652458873e29c7`.
+- The documentation commit `27403344eaee8aa65a630d45b8652458873e29c7` then caused a real automatic `push_event` build: `e7852e7e-fd5a-4080-9a67-a70d82ecdf37`.
+- Automatic build outcome: **success**. Logs confirm dependency installation, `npm run build`, Vite output, `npx wrangler preview`, and successful deployment.
+- GitHub check `Workers Builds: helmology` on the same commit completed successfully.
+- Stable preview alias: https://build-integration-helmology.alfredpanakkal.workers.dev
+- Unique preview deployment: https://1f105f70-helmology.alfredpanakkal.workers.dev
+- The corrected trigger is therefore verified for automatic branch pushes, not just manual builds.
+
+### Latest automated verification
+- Current branch/PR #37 head: `27403344eaee8aa65a630d45b8652458873e29c7`.
+- GitHub Actions run #292 passed on this commit for both push and pull-request events. Dependency installation, Node tests, TypeScript, contrast, internal links, production build and bundle-size checks passed.
+- No local npm command is claimed; all automated evidence is from GitHub Actions and Cloudflare Workers Builds.
+
+### Targeted source/configuration audit
+Rechecked the changed homepage and shared implementation areas: app catalogue and six-card rendering, screenshot fallback, image loading/alt text, About and Apps content, theme storage-key consistency across static HTML and React provider, 404 theme bootstrap, iframe sandbox attributes, page metadata/canonical URLs, sitemap/robots policy, and Cloudflare static-asset configuration. No new confirmed application-code defect was found in these targeted checks. This is not the formal PR-by-PR review; that remains deferred to the final review stage per the user's instruction.
+
+### Remaining work
+- Complete the wider repository audit and reconcile any further findings.
+- Interactive browser QA remains unverified: desktop/mobile/tablet layouts, keyboard focus, touch targets, and iframe form/navigation behavior require an available browser context.
+- Helm.Tools authentic screenshot remains deferred until user upload.
+- Independent review and formal review of each PR remain deferred until the final review stage.
+- Do not merge PR #37 or deploy production. `main` remains unchanged.
+
+
+## 2026-12-23 — routing fix and browser-preview verification
+
+### Phase 3 — targeted audit outcome
+A live browser-rendered check of an unknown URL exposed that the branded `public/404.html` was not selected by Cloudflare Workers Static Assets. The HTTP response was 404 but contained no branded page. Cloudflare's documented default for `assets.not_found_handling` is `none`.
+
+Fix committed on the integration branch:
+- Set `assets.not_found_handling: "404-page"` in `wrangler.jsonc`.
+- Added `tests/404-routing.test.mjs` to assert the Cloudflare setting and branded 404 asset are present.
+- The change is part of PR #37; no separate PR was opened.
+
+Verification on commit `b654f7edfca3c4fbcaf8d64b18776e39f2855b8b`:
+- GitHub Actions run #296 (push): **passed**.
+- GitHub Actions run #297 (pull_request): **passed**.
+- Cloudflare automatic push build `ae79fd9b-17ee-4a57-8a8b-fa4ef6b138f7`: **success**.
+- Browser Run request for an unknown path returned HTTP **404**, title `Page not found · Helmology`, and the branded `404.html` content including the expected heading and links.
+
+### Browser-rendered route checks
+| Route | Result |
+|---|---|
+| `/` | HTTP 200; expected homepage title and content |
+| `/apps` | HTTP 200; expected Applications title and six live-app entries |
+| `/about` | HTTP 200; expected About title and content |
+| `/disclaimer` | HTTP 200; expected safety disclaimer title and content |
+| Unknown path | HTTP 404; branded Helmology 404 page served |
+
+### Responsive and accessibility observations
+- Full-page Chromium captures inspected at 390 × 844, 768 × 1024 and 1440 × 900.
+- No obvious horizontal overflow or major layout break was visible at those viewport widths.
+- Lazy-loaded application screenshots and supporting maritime images appeared after scrolling.
+- The homepage accessibility tree exposed a main landmark, heading hierarchy, named theme/navigation controls, named app links and descriptive image alternatives.
+- On `/apps`, all six iframe elements are present and their load events fired in the Browser Run test. However, the Quick Actions screenshot showed blank iframe surfaces and the accessibility tree exposed iframe labels but not nested app content. This does not prove that the live iframe content is visually usable. Keep iframe rendering and interactive form/navigation behavior as pending manual/interactive QA rather than marking them passed.
+
+### Latest state and remaining release gates
+- PR #37 head: `b654f7edfca3c4fbcaf8d64b18776e39f2855b8b`; open and unmerged.
+- Cloudflare integration trigger: root `/`, build command `npm run build`, deploy command `npx wrangler preview`; automatic push builds have succeeded.
+- `main` remains at `3bf11f7fa272dc160242ad1eeebace936fe5809a`.
+- Helm.Tools screenshot remains deferred until the user uploads it.
+- Independent review remains deferred until the user supplies it.
+- Formal PR-by-PR code review remains deferred until implementation work is complete.
+- Keyboard interaction, touch interaction and iframe content/navigation/form behavior remain unverified. Do not merge or deploy production until the final review and required manual checks are complete.
+
+
+## 2026-12-23 — cross-app and final integration checkpoint
+
+### Latest integration checkpoint
+- Current PR #37 head at this checkpoint: `38580101f34a8e8480f524446b07a8fe3b5eb7b3`.
+- GitHub Actions run #298 (push) and #299 (pull_request): **passed**.
+- Cloudflare automatic build `1a7611f8-2042-4ed6-9a9e-bec41455503b`: **success** on this head.
+- The `build/integration` trigger remains corrected and verified: root `/`, build command `npm run build`, deploy command `npx wrangler preview`.
+- The preview's unknown-route check served the branded 404 after the `404-page` configuration was enabled.
+
+### Linked application availability
+Browser-rendered direct URL checks returned HTTP 200 for all six linked applications:
+- `https://navarea.helmology.com/`
+- `https://ports.helmology.com/`
+- `https://almanac.helmology.com/`
+- `https://seatime.helmology.com/`
+- `https://pomodoro.helmology.com/`
+- `https://tools.helmology.com/`
+
+Cross-app metadata note: the Pomodoro URL currently reports the title `Helm.Productivity — Pomodoro timer`, while the Helmology catalogue labels it `Helm.Pomodoro`. This is a non-blocking naming inconsistency in the linked application; no separate application repository was changed.
+
+### Remaining release gates
+- The Helm.Tools screenshot is still deferred until the user uploads an authentic image.
+- The user will supply the independent review later.
+- Formal PR-by-PR code review is deferred until implementation work is complete.
+- Browser screenshots covered mobile/tablet/desktop; clean routes and branded 404 were verified. However, keyboard and touch interaction remain untested.
+- All six iframe load events fired in the preview, but the browser-rendering screenshot showed blank iframe surfaces and the accessibility tree did not expose nested cross-origin app content. The live embedded app content and iframe form/navigation behavior therefore remain **unverified**.
+- Do not merge PR #37 or deploy production. `main` remains unchanged.
+
+
+## 2026-12-23 — interactive browser QA checkpoint
+
+### Playwright browser checks
+A Cloudflare Browser Rendering Playwright run exercised the actual preview in Chromium.
+
+- Homepage: HTTP 200, expected title, no browser console errors reported.
+- Responsive overflow: `document.documentElement.scrollWidth === innerWidth` at 390 × 844, 768 × 1024 and 1440 × 900; no horizontal overflow.
+- Keyboard focus order begins with the skip-to-main-content link, then brand/home, Home, Apps, About, Disclaimer, information control and theme control.
+- Mobile menu opened from touch input, closed with Escape, and returned focus to its trigger.
+- Mobile Apps navigation link navigated to `/apps` and closed the menu.
+- Theme toggle switched to dark mode and the preference persisted after page reload.
+- The branded 404 route returned HTTP 404, title `Page not found · Helmology`, and heading `You've drifted off the chart.`.
+
+### Embedded application previews
+- `/apps` rendered six iframe elements.
+- After scrolling each lazy iframe into view, all six cross-origin frames loaded and exposed non-empty document content.
+- All six iframe elements use the same restrictive sandbox: `allow-scripts allow-same-origin allow-forms`; none grants top-level navigation or popups.
+- A harmless text entry (`Singapore`) in the Ports preview input was accepted, and the parent page remained on `/apps`.
+- No form elements were present in the six embedded documents at the time of inspection; no external form submission or app-specific state mutation was attempted.
+- The earlier full-page screenshot showed blank lazy iframe surfaces because it did not scroll/load each frame first. Playwright scrolling confirmed the embedded documents render; this is not recorded as a product defect.
+
+### Linked app availability
+Browser-rendered direct navigation returned HTTP 200 for all six application domains: NAVAREA, Ports, Almanac, Seatime, Pomodoro and Tools.
+- Cross-app naming note remains: Pomodoro's document title is `Helm.Productivity — Pomodoro timer`, while the Helmology catalogue calls it `Helm.Pomodoro`. No separate app repository was changed.
+
+### QA disposition
+- Responsive, keyboard focus order, mobile menu Escape/focus return, touch activation, theme persistence, clean routes, branded 404, six iframe loads and iframe input isolation: **verified**.
+- App-specific iframe navigation and workflow interactions beyond the harmless Ports input: **not exercised**.
+- Helm.Tools screenshot: deferred until user upload.
+- Independent review: deferred until user supplies it.
+- Formal PR review: final step after implementation is complete.
+- No merge or production deployment. `main` remains unchanged.
+
+
+## 2026-12-23 — final PR #37 review
+
+### Review disposition
+- Reviewed the full PR #37 file list and the source/configuration changes, including the final Cloudflare trigger and 404-routing fixes.
+- Reconciled the review against the current GitHub Actions and Cloudflare build results and the Playwright browser checks.
+- No additional Critical or High application-code defect was confirmed.
+- RV-007 (Cloudflare integration trigger) and RV-008 (custom 404 routing) are fixed and verified.
+- The review is recorded here and in `REVIEW_FINDINGS.md`; no GitHub approval/review submission was created.
+
+### Non-blocking hardening
+- No dependency lockfile is committed. GitHub Actions uses `npm install --no-package-lock`; Cloudflare uses Bun resolution and downloads Wrangler through `npx`. Builds pass, but dependency versions can drift and Cloudflare reports dependency caching is unavailable. Recommended follow-up: commit a lockfile, use a deterministic install in CI, and pin Wrangler. This is not a current build failure.
+- The linked Pomodoro app's document title says `Helm.Productivity — Pomodoro timer`, while the Helmology catalogue calls it `Helm.Pomodoro`. This is an external app naming inconsistency; no separate app repository was changed.
+
+### Release status
+- PR #37 remains open, unmerged and mergeable.
+- The Helm.Tools authentic screenshot and maintainer independent review remain deferred as requested.
+- No merge, production deployment, DNS or production configuration change was made.

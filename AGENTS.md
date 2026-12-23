@@ -32,7 +32,7 @@ Helmology is a small static directory for the Helm series of maritime-first appl
 - It is a static multi-page Vite application with root-level HTML entry points: `index.html`, `apps.html`, `about.html` and `disclaimer.html`.
 - `src/main.tsx` reads the page identifier from the root element's `data-page` attribute. `src/App.tsx` renders the shared shell and selected page.
 - Do not introduce a client-side router or SPA fallback without a demonstrated need.
-- Keep route behavior consistent with `vercel.json` clean-URL settings.
+- Keep route behavior consistent with Cloudflare Workers static-asset routing and the root-level HTML entry points; do not rely on the legacy `vercel.json` file.
 - Static assets and SEO files that must be copied into the production build belong in `public/`. This includes `favicon.svg` and `manifest.webmanifest`, which are referenced by the HTML entry points and served from the site root.
 
 ## Editorial standards
@@ -55,6 +55,7 @@ Follow `docs/writing-guidelines.md` whenever writing or editing public-facing co
 Run these commands after a relevant code change:
 
 ```sh
+npm test
 npm run lint
 npm run check:contrast
 npm run check:links
@@ -62,9 +63,9 @@ npm run build
 npm run check:bundle
 ```
 
-For navigation, routing, responsive layout or interactive UI changes, also inspect affected pages in a browser or Vercel preview at desktop and mobile widths. Check keyboard focus and touch usability where relevant.
+For navigation, routing, responsive layout or interactive UI changes, also inspect affected pages in a browser or Cloudflare preview at desktop and mobile widths. Check keyboard focus and touch usability where relevant.
 
-Do not claim a check passed unless it was actually run. There is no separate unit-test framework configured at present.
+Do not claim a check passed unless it was actually run. The regression suite uses Node's built-in test runner; no third-party test framework is configured.
 
 ## Pull request and release discipline
 
@@ -72,5 +73,5 @@ Do not claim a check passed unless it was actually run. There is no separate uni
 - Explain the reason for the change, scope and verification performed.
 - Keep unrelated work out of the pull request.
 - Do not merge a pull request or deploy production without explicit maintainer approval.
-- Use the Vercel integration for preview inspection. Do not use the Cloudflare connection for preview checks.
+- Use the Cloudflare Workers Builds preview for preview inspection. Do not use the legacy Vercel integration for this repository.
 - If the production hosting path is unclear, report the uncertainty instead of changing provider configuration.

@@ -2,9 +2,9 @@ name: Website checks
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, build/integration]
   push:
-    branches: [main]
+    branches: [main, build/integration]
 
 permissions:
   contents: read
@@ -21,6 +21,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-package-lock --no-audit --no-fund
+      - name: Unit tests
+        run: npm test
       - name: TypeScript check
         run: npm run lint
       - name: Theme contrast check
