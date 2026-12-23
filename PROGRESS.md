@@ -787,3 +787,46 @@ No PR was merged in this checkpoint. The production Worker was not changed. No C
 - The Workers Observability issues endpoint filtered to service `helmology` returned zero detected issues.
 - This means no matching event logs/issues were returned by these queries; it does **not** prove the production site is healthy or that all requests are logged. The deployed Worker has observability enabled, but the production deployment mismatch described above remains the decisive release blocker.
 - The Firecrawl browser attempt was refused before execution due to insufficient connected-app credits. No browser screenshots were captured in this session.
+
+
+## 2026-12-23 — Phase PR #39 complete; final PR #40 opened
+
+### Phase completion
+
+<badge color="success">Phase PR #39 complete</badge>
+
+- PR #39 merged into `build/integration` at merge commit `35243e06e4e94c15b6f82b2a45b4fd2fb7b80076` on 2026-12-23 13:08:17 UTC.
+- The phase delivered the non-redundant hero metrics, regression test, corrected Cloudflare preview guidance, and reconciled progress/review ledgers.
+- CI run #317 passed on the phase PR head `fc755a1`.
+- Cloudflare preview build #28330 passed for commit `1c648b5`, containing the same application source and contributor-guide changes. Preview URL: https://650c17bc-helmology.alfredpanakkal.workers.dev.
+- No phase review comments or requested changes were present. The Cloudflare bot's automatic preview status was skipped because its trigger is restricted to `build/integration`; the manual preview was used.
+- `main` was not modified by this phase merge.
+
+### Final integration review
+
+- Final PR #40 is open from `build/integration` to `main`: https://github.com/alfredpanakkal/helmology/pull/40.
+- It is intentionally not merged. It is the final review vehicle for the changes from PR #39.
+- Integration push CI run #318 and Cloudflare automatic preview build `ea894af5-ebfe-4e89-b91f-f472b9a333d9` were triggered by the merge; their outcomes must be checked before any final release decision.
+- The final whole-codebase review is author-side static review only. A separate reviewer/subagent and `/code-review` / `/security-review` commands are unavailable in this session; do not represent this as independent review.
+- No Critical or Major new application-code defect was confirmed in the source reviewed. The confirmed Major production deployment gap RV-009 remains open.
+
+### Remaining release blockers
+
+1. Production: `helmology.com` still maps to Worker `helmology` version 28 from 2026-12-17, configured with SPA 404 handling; merged `main` uses `404-page`. Production deployment is not complete.
+2. Browser: no fresh responsive screenshots at 1440, 1024, 768 and 390px; Firecrawl denied the request because its connected-app credits are exhausted. Prior 390/768/1440 and interaction checks are historical evidence only.
+3. Independent review: no fresh-context reviewer or security-review command available.
+4. Impeccable: install/init/document/audit/critique/targeted commands/polish have not run; no repository-mounted terminal or outbound package access.
+5. Product assets: authentic Helm.Tools screenshot remains user-deferred; do not synthesize one.
+6. Reproducibility: no package lockfile; F-014 remains open pending package-manager execution and deterministic-install verification.
+
+### Production observability snapshot
+
+- The production Worker domains inventory confirms the `helmology.com` → `helmology` production service mapping.
+- The 24-hour observability query returned zero event rows for service `helmology`; the issue endpoint returned zero detected issues.
+- These empty results are not proof of service health. The deployed runtime configuration mismatch remains confirmed.
+
+### Stop state
+
+- Do not merge PR #40 to `main` until independent review, responsive browser verification and the production deployment gap are resolved.
+- Do not change Cloudflare triggers, deployment commands, DNS, domains, environment settings or secrets in order to bypass the blockers.
+- Keep `build/integration` as the active release candidate and use this log to resume.
