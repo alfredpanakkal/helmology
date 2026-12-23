@@ -33,7 +33,6 @@ export function Home() {
             <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-border pt-6" data-enter="5">
               <div><p className="text-3xl font-medium tracking-tight text-foreground">21</p><p className="mt-1 text-sm text-muted-foreground">NAVAREA regions covered</p></div>
               <div><p className="text-3xl font-medium tracking-tight text-foreground">{apps.length}</p><p className="mt-1 text-sm text-muted-foreground">Live applications</p></div>
-              <div><p className="text-3xl font-medium tracking-tight text-foreground">One</p><p className="mt-1 text-sm text-muted-foreground">Independent product series</p></div>
             </div>
           </div>
           <div data-enter-media>
