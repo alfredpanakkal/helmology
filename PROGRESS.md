@@ -817,7 +817,7 @@ No PR was merged in this checkpoint. The production Worker was not changed. No C
 3. Independent review: no fresh-context reviewer or security-review command available.
 4. Impeccable: install/init/document/audit/critique/targeted commands/polish have not run; no repository-mounted terminal or outbound package access.
 5. Product assets: authentic Helm.Tools screenshot remains user-deferred; do not synthesize one.
-6. Reproducibility: no package lockfile; F-014 remains open pending package-manager execution and deterministic-install verification.
+6. Reproducibility: no package lockfile; F-011 remains open pending package-manager execution and deterministic-install verification.
 
 ### Production observability snapshot
 
@@ -830,3 +830,13 @@ No PR was merged in this checkpoint. The production Worker was not changed. No C
 - Do not merge PR #40 to `main` until independent review, responsive browser verification and the production deployment gap are resolved.
 - Do not change Cloudflare triggers, deployment commands, DNS, domains, environment settings or secrets in order to bypass the blockers.
 - Keep `build/integration` as the active release candidate and use this log to resume.
+
+
+## 2026-12-23 — post-merge ledger correction
+
+- PR #39 is complete and merged to `build/integration`; final PR #40 is open to `main`.
+- CI run #318 passed on the PR #39 merge commit. CI run #317 passed on the final phase-branch head.
+- The production preview build and observability snapshot are recorded above; no production deploy was performed.
+- Review finding IDs are reconciled: F-011 is the canonical dependency-lockfile/reproducibility finding. No duplicate F-014 is retained.
+- F-012 regression is verified red/green in GitHub Actions (#308, #309, #317). F-015 Cloudflare preview documentation is fixed and covered by CI.
+- Current final-release blockers remain RV-005 (independent review), RV-006 (fresh browser verification), RV-009 (production Worker behind main), RV-010 (Impeccable CLI), plus F-013 (Helm.Tools screenshot) and F-011 (lockfile).
