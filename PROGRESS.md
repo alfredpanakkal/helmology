@@ -853,3 +853,34 @@ No PR was merged in this checkpoint. The production Worker was not changed. No C
 - Cloudflare observability returned no event rows for service `helmology` in the last 24 hours and no detected issues. This is not a health guarantee.
 - Final blockers: independent review (RV-005), fresh responsive browser QA (RV-006), production deployment (RV-009), Impeccable CLI (RV-010), genuine Helm.Tools screenshot (F-013), and deterministic lockfile (F-011).
 - Do not merge PR #40 to `main`. No production deployment, hosting setting, DNS, secret, database or environment change was made.
+
+## 2026-12-23 — PR #40 merge and production release reconciliation
+
+This checkpoint supersedes the earlier PR #40 stop-state and production-blocker statements above.
+
+### Current repository state
+
+| Item | Verified state |
+|---|---|
+| main | 7087878c92ee51a4ba75caf2e55b9b167c44e5f8 |
+| PR #40 | Merged to main on 2026-12-23 16:25:13 UTC |
+| Open pull requests | **0** at the time of this checkpoint |
+| Latest GitHub Actions push run | Run #51381241991 — completed successfully on the current main commit |
+| Production Worker | helmology, version 29, receiving 100% traffic |
+| Production domain | helmology.com → Worker helmology, production environment, enabled |
+| Production deployment | 2026-12-23 16:43:52 UTC; version 8937dba0-1c14-403e-9776-901d79794922 |
+| Static asset 404 behavior | Cloudflare runtime metadata confirms assets.not_found_handling: 404-page |
+
+The production Worker deployment closes the previously confirmed version-28 configuration gap. The deployed runtime configuration is verified, but the Cloudflare version metadata does not expose a source commit SHA; this log therefore does not claim byte-for-byte provenance from the main commit.
+
+### Final release disposition
+
+- PR #40 is merged; no open PR remains in alfredpanakkal/helmology.
+- The final main commit has a successful GitHub Actions push run covering the repository's configured verification workflow.
+- Production is deployed at 100% traffic with the branded 404 handling setting enabled.
+- No fresh independent review is claimed. RV-005 remains open/deferred.
+- Fresh responsive/browser QA remains incomplete: historical checks are recorded above, but the 1024px pass and representative app-specific iframe workflows remain unverified (RV-006).
+- The genuine Helm.Tools screenshot remains user-deferred (F-013); keep the existing icon fallback.
+- Dependency lockfile/reproducible-install hardening remains open (F-011).
+- Impeccable CLI workflow remains unexecuted (RV-010); do not claim its commands or generated artifacts exist.
+- No further PR or deployment is required for the merged change set based on the checks recorded here. The remaining items are follow-up quality gates, not open PRs.
