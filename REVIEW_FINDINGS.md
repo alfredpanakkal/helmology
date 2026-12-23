@@ -218,7 +218,6 @@ This is an author-side static review using GitHub source and CI evidence. It is 
 | ID | Severity | File and line | Problem | Fix / required action | Status |
 |---|---|---|---|---|---|
 | F-013 | Minor | `src/data/apps.ts` Helm.Tools entry; `src/pages/Home.tsx` screenshot fallback | Helm.Tools has no authentic local screenshot, so the card still displays an icon fallback rather than a genuine product UI preview. | Add a real, privacy-checked screenshot from the user; do not synthesize a screenshot or use a generic stock image. | Open — user-deferred asset |
-| F-014 | Minor | `package.json`; repository root | No package lockfile is committed. CI uses `npm install --no-package-lock`, so transitive dependency resolution can drift. | Generate the authoritative lockfile with the selected package manager, switch CI to deterministic installation, pin the Wrangler toolchain where applicable, then verify CI and Cloudflare preview. | Open — local package-manager execution unavailable |
 
 ### Remaining review gates
 
