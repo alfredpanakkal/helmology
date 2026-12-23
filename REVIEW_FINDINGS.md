@@ -160,3 +160,9 @@ The remaining deferred gates are RV-004 (authentic Helm.Tools screenshot), RV-00
 - Root, Apps, About and Disclaimer routes returned HTTP 200; unknown routes returned the branded 404 with HTTP 404.
 - Six iframe load events fired on the Apps page, but the browser-rendering screenshot still showed blank iframe surfaces and no nested app content in the accessibility tree. Keep visual iframe rendering and interactive form/navigation behavior pending; do not infer success from load events alone.
 - RV-004 (Helm.Tools screenshot) and RV-005 (independent review) remain deferred at the user's request. RV-006 (interactive browser QA) remains open for keyboard, touch and iframe behavior.
+
+
+## Cross-app availability checkpoint — 2026-12-23
+- Browser-rendered direct navigation returned HTTP 200 for all six linked applications (Warning, Ports, Almanac, Seatime, Pomodoro, Tools).
+- Non-blocking naming mismatch: Pomodoro app document title is `Helm.Productivity — Pomodoro timer`, while the Helmology catalogue calls the app `Helm.Pomodoro`. Left unchanged because this is a separate app and not a confirmed release defect in this repository.
+- Apps-page iframe elements all fired load events, but embedded content was not visually confirmed in the browser-rendering capture. Keep iframe content/navigation/form QA open.

@@ -552,3 +552,32 @@ Verification on commit `b654f7edfca3c4fbcaf8d64b18776e39f2855b8b`:
 - Independent review remains deferred until the user supplies it.
 - Formal PR-by-PR code review remains deferred until implementation work is complete.
 - Keyboard interaction, touch interaction and iframe content/navigation/form behavior remain unverified. Do not merge or deploy production until the final review and required manual checks are complete.
+
+
+## 2026-12-23 — cross-app and final integration checkpoint
+
+### Latest integration checkpoint
+- Current PR #37 head at this checkpoint: `38580101f34a8e8480f524446b07a8fe3b5eb7b3`.
+- GitHub Actions run #298 (push) and #299 (pull_request): **passed**.
+- Cloudflare automatic build `1a7611f8-2042-4ed6-9a9e-bec41455503b`: **success** on this head.
+- The `build/integration` trigger remains corrected and verified: root `/`, build command `npm run build`, deploy command `npx wrangler preview`.
+- The preview's unknown-route check served the branded 404 after the `404-page` configuration was enabled.
+
+### Linked application availability
+Browser-rendered direct URL checks returned HTTP 200 for all six linked applications:
+- `https://navarea.helmology.com/`
+- `https://ports.helmology.com/`
+- `https://almanac.helmology.com/`
+- `https://seatime.helmology.com/`
+- `https://pomodoro.helmology.com/`
+- `https://tools.helmology.com/`
+
+Cross-app metadata note: the Pomodoro URL currently reports the title `Helm.Productivity — Pomodoro timer`, while the Helmology catalogue labels it `Helm.Pomodoro`. This is a non-blocking naming inconsistency in the linked application; no separate application repository was changed.
+
+### Remaining release gates
+- The Helm.Tools screenshot is still deferred until the user uploads an authentic image.
+- The user will supply the independent review later.
+- Formal PR-by-PR code review is deferred until implementation work is complete.
+- Browser screenshots covered mobile/tablet/desktop; clean routes and branded 404 were verified. However, keyboard and touch interaction remain untested.
+- All six iframe load events fired in the preview, but the browser-rendering screenshot showed blank iframe surfaces and the accessibility tree did not expose nested cross-origin app content. The live embedded app content and iframe form/navigation behavior therefore remain **unverified**.
+- Do not merge PR #37 or deploy production. `main` remains unchanged.
