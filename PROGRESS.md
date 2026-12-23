@@ -707,3 +707,38 @@ The separate user request to install and run Impeccable is not represented as co
 - Ruling: do not fabricate the Helm.Tools screenshot; retain the existing icon fallback until an authentic asset is supplied.
 - Ruling: do not generate Impeccable output manually or claim its CLI commands ran; record the tooling limitation and continue with verifiable source-level work.
 - No production data, database, security rules, DNS, secrets, environment variables or hosting settings were changed.
+
+
+## 2026-12-23 — PR #39 verification and production deployment audit
+
+### Test-first and CI evidence
+
+- Run #308 failed exactly at the new homepage-metrics regression test because the old “Independent product series” metric was still present. This is the observed RED state.
+- Run #309 passed after the targeted homepage fix. Its full job passed: dependency install, unit tests, TypeScript, contrast, links, build and bundle budget.
+- Run #311 passed on PR head `2521799013e544dcf60be95dd0072d72853c362b`, including the progress/review documentation updates.
+- The contributor guide's two stale Vercel-preview references were corrected to Cloudflare Workers Builds in `CONTRIBUTING.md`; finding F-015 is recorded as fixed.
+- Runs #312 and #313 were started for the subsequent documentation-only commits; their outcomes are pending at this checkpoint. Do not use run #311 as evidence for commits created after it.
+
+### Cloudflare preview
+
+- Manual preview build `1b50ce36-53ca-4b09-87ba-8ef18456ba3c` was requested for commit `2521799013e544dcf60be95dd0072d72853c362b` using the existing integration trigger's `npx wrangler preview` deploy command.
+- Cloudflare accepted the request but the build remains `queued`; its only log event is `Initializing build environment...`.
+- No preview URL or successful build is claimed. PR #39 must not merge until an exact-head preview succeeds and is inspected.
+
+### Production deployment audit — confirmed blocker
+
+Cloudflare's Worker Domains API confirms:
+- `helmology.com` is enabled in the `production` environment and maps to Worker service `helmology`.
+- The latest deployment record for Worker `helmology` is version 28, 100% traffic, created 2026-12-17 07:53 UTC.
+- Version 28 runtime metadata has `assets.not_found_handling: single-page-application`.
+- Merged `main` at `3b198880` contains `wrangler.jsonc` with `assets.not_found_handling: 404-page`, merged through PR #37 on 2026-12-23.
+
+**Conclusion:** The current production Worker deployment predates PR #37 and does not contain the merged custom-404 routing setting. This is a confirmed production deployment gap, not a source-code test failure. No production deployment was attempted: this environment has no repository-mounted terminal or production build artifact, and the existing Cloudflare build trigger deploys previews rather than production. Do not change its deploy command or upload an improvised Worker version.
+
+### PR #39 current disposition
+
+- PR #39 remains open against `build/integration`; it is not merged.
+- Homepage metric change is implemented and its test passed in CI.
+- Contributor deployment-preview guidance is corrected to Cloudflare.
+- Current PR head is `e1ab6d5`; a fresh CI result and exact-head preview are still required after the latest review-ledger update.
+- The production deployment gap, authentic Helm.Tools screenshot, independent review, 1024px browser check and Impeccable CLI workflow remain open gates.
