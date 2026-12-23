@@ -755,9 +755,12 @@ Cloudflare's Worker Domains API confirms:
 ### Preview status and branch policy
 
 - The Cloudflare trigger inventory shows exactly one preview trigger for this Worker. It includes only `build/integration`, uses `npm run build`, and deploys with `npx wrangler preview`.
-- Two manual attempts to build PR #39 commits were accepted by Cloudflare but remain queued with only the “Initializing build environment...” event. The account has not reached its build-minute limit.
-- No exact-head preview has completed. No preview URL is available for PR #39.
-- Adding feature branches to the Cloudflare trigger or changing its deploy command would change hosting/build settings. No such change was made. Keep PR #39 unmerged until a supported preview path is available.
+- Manual preview build `1b50ce36-53ca-4b09-87ba-8ef18456ba3c` completed successfully for commit `2521799013e544dcf60be95dd0072d72853c362b`; unique URL: https://81050b63-helmology.alfredpanakkal.workers.dev.
+- Manual preview build `28330b0c-7efc-44f8-9283-49194d6cd55b` completed successfully for commit `1c648b5e1209e7ef6c2b1bcc8992e4a3f05a909d`; unique URL: https://650c17bc-helmology.alfredpanakkal.workers.dev.
+- The second preview contains the current homepage source and contributor guidance. The only later changes through PR head `4c0854a` are progress/review-ledger documentation.
+- An exact-current-head build `668621ea-f82a-4d8f-be56-4be3e0254ba6` is queued. The account has not reached its build-minute limit.
+- A live browser inspection was attempted but Firecrawl refused it because the connected account is out of credits. No 1440/1024/768/390 fresh screenshot or visual browser verification is claimed.
+- Adding feature branches to the Cloudflare trigger or changing its deploy command would change hosting/build settings. No such change was made. A source-equivalent preview has deployed successfully, but visual browser inspection remains blocked by the exhausted Firecrawl allowance. Keep PR #39 unmerged until the exact-head build and responsive review are complete.
 
 ### Final gate disposition
 
@@ -768,7 +771,7 @@ Cloudflare's Worker Domains API confirms:
 | PR #39 test-first regression fix | Done; red run #308, green run #309 |
 | Full GitHub CI on latest source commit | Done; run #315 passed |
 | Contributor preview guidance corrected | Done |
-| Exact-head Cloudflare preview | Blocked; manual builds remain queued |
+| Cloudflare preview build | Source-equivalent preview passed; exact-head build queued |
 | Authentic Helm.Tools screenshot | Deferred until user supplies it |
 | Independent fresh-context code/security review | Blocked; no reviewer/subagent or review command available |
 | Impeccable install/init/document/audit/critique/polish | Blocked; no repository terminal or outbound package access |
@@ -776,3 +779,11 @@ Cloudflare's Worker Domains API confirms:
 | Production deploy after PR #37 | Blocked; production Worker remains on version 28 from 2026-12-17, with SPA 404 behavior; merged main uses `404-page` |
 
 No PR was merged in this checkpoint. The production Worker was not changed. No Cloudflare trigger, domain, DNS, environment, secret, database or production data setting was changed.
+
+
+### Production observability log check
+
+- Cloudflare Workers Observability query for `$metadata.service = "helmology"` over the preceding 24 hours returned zero event rows.
+- The Workers Observability issues endpoint filtered to service `helmology` returned zero detected issues.
+- This means no matching event logs/issues were returned by these queries; it does **not** prove the production site is healthy or that all requests are logged. The deployed Worker has observability enabled, but the production deployment mismatch described above remains the decisive release blocker.
+- The Firecrawl browser attempt was refused before execution due to insufficient connected-app credits. No browser screenshots were captured in this session.
