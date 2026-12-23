@@ -31,7 +31,7 @@ npm run build
 npm run check:bundle
 ```
 
-For UI changes, also verify affected pages in a browser at mobile and desktop widths. For routing or deployment changes, inspect the Vercel preview and test known routes and an unknown route.
+For UI changes, also verify affected pages in a browser at mobile and desktop widths. For routing or deployment changes, inspect the Cloudflare Workers Builds preview and test known routes and an unknown route.
 
 ## Content and catalogue changes
 
@@ -54,7 +54,7 @@ Include:
 - What changed and why.
 - Which pages or behavior are affected.
 - Commands actually run and their results.
-- Preview URL for visual or routing changes, when a Vercel preview is available.
+- Cloudflare Workers Builds preview URL for visual or routing changes, when a preview is available.
 - Any known limitation or follow-up.
 
 Do not merge or deploy production as part of the contribution unless the maintainer explicitly authorizes it.

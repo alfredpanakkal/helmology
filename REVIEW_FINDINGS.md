@@ -203,3 +203,45 @@ RV-004 (authentic Helm.Tools screenshot) and RV-005 (independent review) remain 
 - App-specific iframe navigation/workflows were not exhaustively exercised.
 - Helm.Tools screenshot and independent review remain deferred at the user's request.
 - This is the assistant's final code review summary, not an independent reviewer approval or a submitted GitHub approval.
+
+
+## 2026-12-23 — repository takeover source review
+
+### Scope and limitations
+
+Reviewed the repository tree and the current source for the multi-page shell, homepage, Apps/About/Disclaimer pages, app catalogue, ProductPreview iframe, theme provider and preference utilities, shared dialog/button primitives, global CSS tokens, static HTML metadata, branded 404, Cloudflare configuration, Vite/TypeScript configuration, CI workflow, test files, verification scripts, architecture/design guidance, image licence register, README, AGENTS.md and existing review history.
+
+This is an author-side static review using GitHub source and CI evidence. It is not an independent review. No local dependency installation, local test/build command, full browser session, package audit or full production-origin verification was possible in this environment.
+
+### Findings
+
+| ID | Severity | File and line | Problem | Fix / required action | Status |
+|---|---|---|---|---|---|
+| F-012 | Minor | `src/pages/Home.tsx` hero metrics | The third hero metric, “One / Independent product series”, repeated the site identity instead of communicating a useful product fact. | Removed the redundant metric and added `tests/homepage-metrics.test.mjs` to prevent its return. | Fixed in PR #39; RED #308 and GREEN #309/#317 passed |
+| F-013 | Minor | `src/data/apps.ts` Helm.Tools entry; `src/pages/Home.tsx` screenshot fallback | Helm.Tools has no authentic local screenshot, so the card still displays an icon fallback rather than a genuine product UI preview. | Add a real, privacy-checked screenshot from the user; do not synthesize a screenshot or use a generic stock image. | Open — user-deferred asset |
+
+### Remaining review gates
+
+| ID | Severity | Area | Problem | Required action | Status |
+|---|---|---|---|---|---|
+| RV-005 | Major | Repository-wide | No independent reviewer has reviewed the current merged tree or PR #39. | Obtain a fresh-context review from an engineer who did not author the changes. The available session has no subagent dispatch tool or separate reviewer context. | Open |
+| RV-006 | Minor | Browser QA | Previous browser evidence covers 390, 768 and 1440px, keyboard navigation, mobile drawer, Escape/focus return, theme persistence, routes, branded 404, iframe loading and a harmless Ports input. The current session cannot attach to a browser context; 1024px and app-specific iframe workflows are not verified. | Run a fresh Playwright/Chromium pass at 1440, 1024, 768 and 390px, including keyboard, touch and representative app workflows. | Open |
+| RV-009 | Major | Cloudflare production Worker `helmology` / `wrangler.jsonc` | Cloudflare confirms the enabled production custom domain `helmology.com` maps to Worker service `helmology`. Its latest 100%-traffic deployment is version 28, created 2026-12-17 07:53 UTC. That version's runtime metadata has `assets.not_found_handling: single-page-application`, while merged `main` sets `404-page`. The post-PR-#37 main commit is therefore not deployed to this production Worker. | Deploy the reviewed `main` commit through the approved Cloudflare production release path, then verify the branded 404 and primary user flows and inspect logs. This session has no repository terminal/build artifact or production deploy command; do not alter hosting triggers/settings or upload a hand-built Worker version. | Open — confirmed production deployment gap; execution blocked |
+| RV-010 | Minor | Impeccable tooling | The requested Impeccable CLI and command sequence have not run because this environment has no repository-mounted terminal or outbound package access. | Run `npx impeccable install`, init/document/audit/critique, the approved targeted refinements and polish from a terminal attached to this repository; record actual outputs. | Open — execution environment unavailable |
+
+### Review disposition
+
+- No new Critical application-code defect was confirmed in the static source inspected.
+- F-012 was fixed with a narrowly scoped homepage change; RED #308 and GREEN #309/#317 are verified in GitHub Actions.
+- F-013 is intentionally not “fixed” with fabricated imagery; the existing icon fallback is retained until the genuine Helm.Tools screenshot is available.
+- F-011 (dependency installation reproducibility) remains open; do not create a second finding for the same missing lockfile.
+- RV-005 remains open: this author-side review does not satisfy the independent-review requirement.
+- RV-006 remains open because fresh browser screenshots were unavailable. RV-009 is a current, confirmed production deployment gap.
+- RV-010 remains open; no Impeccable command is claimed to have run.
+
+
+### Additional documentation finding — PR #39
+
+| ID | Severity | File and line | Problem | Fix / required action | Status |
+|---|---|---|---|---|---|
+| F-015 | Minor | `CONTRIBUTING.md:34,57` | Contributor guidance still directed UI/routing reviewers to Vercel previews, although this repository's preview workflow uses Cloudflare Workers Builds. | Updated both references to the Cloudflare Workers Builds preview and retained the requirement to test known and unknown routes. | Fixed in PR #39; CI #317 passed |

@@ -634,3 +634,222 @@ Browser-rendered direct navigation returned HTTP 200 for all six application dom
 - PR #37 remains open, unmerged and mergeable.
 - The Helm.Tools authentic screenshot and maintainer independent review remain deferred as requested.
 - No merge, production deployment, DNS or production configuration change was made.
+
+
+## 2026-12-23 — repository takeover and Step 0 reconciliation
+
+This section supersedes earlier point-in-time statements that PR #37 was open or that the integration branch was not yet merged. Those statements were accurate when written but are no longer current.
+
+### Repository state at takeover
+
+| Item | Current state | Evidence |
+|---|---|---|
+| `main` | `3b1988805cb7d4ed51f5f7772e96b27e2f88bf09` | GitHub main commit; merge commit for PR #37 |
+| `build/integration` | Fast-forwarded to `3b1988805cb7d4ed51f5f7772e96b27e2f88bf09` | GitHub ref update succeeded without force; previous head was its first parent `adf30ac` |
+| PR #37 | Merged | 2026-12-23 12:47:45 UTC |
+| PR #38 | Merged into `build/integration` | 2026-12-22 16:54:05 UTC |
+| Open PRs before this reconciliation | None | GitHub `pulls?state=open` returned an empty list |
+| Existing progress / review ledgers | Present | `PROGRESS.md`, `REVIEW_FINDINGS.md` |
+| Repository instructions | `AGENTS.md` present; `CLAUDE.md` absent | Recursive repository tree |
+| Approved plan | Five-phase homepage visual-assets plan recorded above | The original user attachment is not a repository file; no `PLAN.md` exists |
+
+A focused follow-up PR (#39) is now open from `phase/step0-release-ledger-reconciliation` into `build/integration`. It removes one non-informative hero metric and reconciles this ledger. No duplicate phase branch or PR was created.
+
+### Baseline verification
+
+GitHub Actions run #305 was the latest PR verification on the pre-merge integration head `adf30ac84afbaa6898aa0cf35f4723dbd20ed294`. Its single `verify` job completed successfully:
+
+- Dependency installation — passed
+- Node test suite — passed
+- TypeScript check — passed
+- Theme contrast check — passed
+- Internal link check — passed
+- Production build — passed
+- Bundle-size budget — passed
+
+GitHub Actions runs #306 (main push) and #307 (integration push after fast-forward) also completed successfully on merge commit `3b198880`. These are CI results; no local npm install or local shell test run is claimed. A repository checkout could not be cloned in this execution environment because outbound DNS/network access is unavailable.
+
+### Approved five-phase plan status
+
+| Phase | Status | Evidence and remaining acceptance work |
+|---|---|---|
+| 1. Brand and hero photography | **Done** | Five individually sourced/licensed maritime photographs and local WebP assets are committed; provenance and generated metadata are recorded in `docs/image-licences.md`. |
+| 2. Real application screenshots | **Partial** | Five genuine local app screenshots exist for Warning, Ports, Almanac, Seatime and Pomodoro. Helm.Tools has no authentic screenshot; keep its icon fallback until the user supplies one. |
+| 3. Homepage product cards | **Partial** | Six application cards render from the shared `src/data/apps.ts` catalogue. Five use authentic screenshots; Helm.Tools still uses the icon fallback because Phase 2 is incomplete. |
+| 4. Supporting maritime imagery | **Done** | Supporting local images are used in the homepage story and About page, with source and licence details documented. |
+| 5. Performance and quality verification | **Partial** | The complete website CI suite passed on the current merged tree. Historical Playwright QA covered 390, 768 and 1440px plus keyboard, touch-menu, theme persistence, routes, 404 and iframe loading. A 1024px check, app-specific iframe workflow checks and a fresh browser session remain outstanding. |
+
+### Additional requested Impeccable workflow
+
+The separate user request to install and run Impeccable is not represented as completed. This environment has GitHub and Cloudflare API access but no repository-mounted terminal or outbound network access. Therefore these commands have **not** been run: `npx impeccable install`, `/impeccable init`, `/impeccable document`, `/impeccable audit`, `/impeccable critique`, targeted refinement commands, or `/impeccable polish`. No generated `PRODUCT.md` is claimed. The existing `DESIGN.md` and `docs/HELM-DESIGN-STANDARD.md` remain the design references.
+
+### Current findings and gates
+
+- RV-007 (Cloudflare integration trigger root directory) — fixed; manual and automatic integration builds were previously verified.
+- RV-008 (Cloudflare branded 404 routing) — fixed; regression test and browser HTTP 404 verification were previously recorded.
+- F-011 (dependency installation reproducibility) — Minor, open. No lockfile is committed; fixing this safely requires a real package-manager run and verification.
+- RV-004 (authentic Helm.Tools screenshot) — open, deferred until the user uploads the genuine screenshot.
+- RV-005 (independent code/security review) — open. No separate reviewer/subagent is available in this session; author review is not independent acceptance.
+- RV-006 (browser QA) — prior interaction checks are recorded above, but no fresh browser context is available now; 1024px and broader app-specific iframe workflows remain unverified.
+- Production deployment after PR #37 merge — unverified. Cloudflare's Worker API lists the `helmology` script's latest 100%-traffic deployment as version 28, created 2026-12-17. The available API inventory did not establish that this script is the current `helmology.com` origin, so no conclusion about the domain's deployed commit is drawn. No production deployment or hosting setting was changed.
+
+### Current PR #39 scope
+
+- Added `tests/homepage-metrics.test.mjs` before changing the page.
+- Removed the redundant “One / Independent product series” metric from the hero. The two remaining figures describe concrete product facts.
+- This is a deliberately small refinement; theme, layout system, font family and app catalogue are unchanged.
+- The regression test has not yet been observed running in a local test process. The PR's GitHub Actions result must be checked before merging.
+- The branch must remain separate until its CI and preview evidence are available. Do not merge on the basis of the earlier baseline run.
+
+### Environment and safety decisions
+
+- Ruling: treat the five-phase visual-assets plan above as the approved plan because no separate plan file exists in the repository; preserve its scope and constraints.
+- Ruling: do not fabricate the Helm.Tools screenshot; retain the existing icon fallback until an authentic asset is supplied.
+- Ruling: do not generate Impeccable output manually or claim its CLI commands ran; record the tooling limitation and continue with verifiable source-level work.
+- No production data, database, security rules, DNS, secrets, environment variables or hosting settings were changed.
+
+
+## 2026-12-23 — PR #39 verification and production deployment audit
+
+### Test-first and CI evidence
+
+- Run #308 failed exactly at the new homepage-metrics regression test because the old “Independent product series” metric was still present. This is the observed RED state.
+- Run #309 passed after the targeted homepage fix. Its full job passed: dependency install, unit tests, TypeScript, contrast, links, build and bundle budget.
+- Run #311 passed on PR head `2521799013e544dcf60be95dd0072d72853c362b`, including the progress/review documentation updates.
+- The contributor guide's two stale Vercel-preview references were corrected to Cloudflare Workers Builds in `CONTRIBUTING.md`; finding F-015 is recorded as fixed.
+- Runs #312 and #313 were started for the subsequent documentation-only commits; their outcomes are pending at this checkpoint. Do not use run #311 as evidence for commits created after it.
+
+### Cloudflare preview
+
+- Manual preview build `1b50ce36-53ca-4b09-87ba-8ef18456ba3c` was requested for commit `2521799013e544dcf60be95dd0072d72853c362b` using the existing integration trigger's `npx wrangler preview` deploy command.
+- Cloudflare accepted the request but the build remains `queued`; its only log event is `Initializing build environment...`.
+- No preview URL or successful build is claimed. PR #39 must not merge until an exact-head preview succeeds and is inspected.
+
+### Production deployment audit — confirmed blocker
+
+Cloudflare's Worker Domains API confirms:
+- `helmology.com` is enabled in the `production` environment and maps to Worker service `helmology`.
+- The latest deployment record for Worker `helmology` is version 28, 100% traffic, created 2026-12-17 07:53 UTC.
+- Version 28 runtime metadata has `assets.not_found_handling: single-page-application`.
+- Merged `main` at `3b198880` contains `wrangler.jsonc` with `assets.not_found_handling: 404-page`, merged through PR #37 on 2026-12-23.
+
+**Conclusion:** The current production Worker deployment predates PR #37 and does not contain the merged custom-404 routing setting. This is a confirmed production deployment gap, not a source-code test failure. No production deployment was attempted: this environment has no repository-mounted terminal or production build artifact, and the existing Cloudflare build trigger deploys previews rather than production. Do not change its deploy command or upload an improvised Worker version.
+
+### PR #39 current disposition
+
+- PR #39 remains open against `build/integration`; it is not merged.
+- Homepage metric change is implemented and its test passed in CI.
+- Contributor deployment-preview guidance is corrected to Cloudflare.
+- Current PR head is `e1ab6d5`; a fresh CI result and exact-head preview are still required after the latest review-ledger update.
+- The production deployment gap, authentic Helm.Tools screenshot, independent review, 1024px browser check and Impeccable CLI workflow remain open gates.
+
+
+## 2026-12-23 — final PR #39 checkpoint
+
+- Latest source-and-test commit before this documentation checkpoint: `1c648b5e1209e7ef6c2b1bcc8992e4a3f05a909d`.
+- GitHub Actions run #315 passed on that commit: dependency installation, unit tests, TypeScript, contrast, internal links, production build and bundle-size budget.
+- Runs #312 and #313 also passed on the earlier contributor-guide and review-ledger commits.
+- This final checkpoint changes only `PROGRESS.md`; it does not change application code. A new GitHub Actions run is expected for the updated documentation head.
+- PR #39 remains open and unmerged.
+
+### Preview status and branch policy
+
+- The Cloudflare trigger inventory shows exactly one preview trigger for this Worker. It includes only `build/integration`, uses `npm run build`, and deploys with `npx wrangler preview`.
+- Manual preview build `1b50ce36-53ca-4b09-87ba-8ef18456ba3c` completed successfully for commit `2521799013e544dcf60be95dd0072d72853c362b`; unique URL: https://81050b63-helmology.alfredpanakkal.workers.dev.
+- Manual preview build `28330b0c-7efc-44f8-9283-49194d6cd55b` completed successfully for commit `1c648b5e1209e7ef6c2b1bcc8992e4a3f05a909d`; unique URL: https://650c17bc-helmology.alfredpanakkal.workers.dev.
+- The second preview contains the current homepage source and contributor guidance. The only later changes through PR head `4c0854a` are progress/review-ledger documentation.
+- An exact-current-head build `668621ea-f82a-4d8f-be56-4be3e0254ba6` is queued. The account has not reached its build-minute limit.
+- A live browser inspection was attempted but Firecrawl refused it because the connected account is out of credits. No 1440/1024/768/390 fresh screenshot or visual browser verification is claimed.
+- Adding feature branches to the Cloudflare trigger or changing its deploy command would change hosting/build settings. No such change was made. A source-equivalent preview has deployed successfully, but visual browser inspection remains blocked by the exhausted Firecrawl allowance. Keep PR #39 unmerged until the exact-head build and responsive review are complete.
+
+### Final gate disposition
+
+| Gate | Status |
+|---|---|
+| PR #37 merged into main | Done |
+| build/integration fast-forwarded to main | Done |
+| PR #39 test-first regression fix | Done; red run #308, green run #309 |
+| Full GitHub CI on latest source commit | Done; run #315 passed |
+| Contributor preview guidance corrected | Done |
+| Cloudflare preview build | Source-equivalent preview passed; exact-head build queued |
+| Authentic Helm.Tools screenshot | Deferred until user supplies it |
+| Independent fresh-context code/security review | Blocked; no reviewer/subagent or review command available |
+| Impeccable install/init/document/audit/critique/polish | Blocked; no repository terminal or outbound package access |
+| 1024px fresh browser verification | Blocked; no originating browser context |
+| Production deploy after PR #37 | Blocked; production Worker remains on version 28 from 2026-12-17, with SPA 404 behavior; merged main uses `404-page` |
+
+No PR was merged in this checkpoint. The production Worker was not changed. No Cloudflare trigger, domain, DNS, environment, secret, database or production data setting was changed.
+
+
+### Production observability log check
+
+- Cloudflare Workers Observability query for `$metadata.service = "helmology"` over the preceding 24 hours returned zero event rows.
+- The Workers Observability issues endpoint filtered to service `helmology` returned zero detected issues.
+- This means no matching event logs/issues were returned by these queries; it does **not** prove the production site is healthy or that all requests are logged. The deployed Worker has observability enabled, but the production deployment mismatch described above remains the decisive release blocker.
+- The Firecrawl browser attempt was refused before execution due to insufficient connected-app credits. No browser screenshots were captured in this session.
+
+
+## 2026-12-23 — Phase PR #39 complete; final PR #40 opened
+
+### Phase completion
+
+**Phase PR #39 complete**
+
+- PR #39 merged into `build/integration` at merge commit `35243e06e4e94c15b6f82b2a45b4fd2fb7b80076` on 2026-12-23 13:08:17 UTC.
+- The phase delivered the non-redundant hero metrics, regression test, corrected Cloudflare preview guidance, and reconciled progress/review ledgers.
+- CI run #317 passed on the phase PR head `fc755a1`.
+- Cloudflare preview build #28330 passed for commit `1c648b5`, containing the same application source and contributor-guide changes. Preview URL: https://650c17bc-helmology.alfredpanakkal.workers.dev.
+- No phase review comments or requested changes were present. The Cloudflare bot's automatic preview status was skipped because its trigger is restricted to `build/integration`; the manual preview was used.
+- `main` was not modified by this phase merge.
+
+### Final integration review
+
+- Final PR #40 is open from `build/integration` to `main`: https://github.com/alfredpanakkal/helmology/pull/40.
+- It is intentionally not merged. It is the final review vehicle for the changes from PR #39.
+- Integration push CI run #318 and Cloudflare automatic preview build `ea894af5-ebfe-4e89-b91f-f472b9a333d9` were triggered by the merge; their outcomes must be checked before any final release decision.
+- The final whole-codebase review is author-side static review only. A separate reviewer/subagent and `/code-review` / `/security-review` commands are unavailable in this session; do not represent this as independent review.
+- No Critical or Major new application-code defect was confirmed in the source reviewed. The confirmed Major production deployment gap RV-009 remains open.
+
+### Remaining release blockers
+
+1. Production: `helmology.com` still maps to Worker `helmology` version 28 from 2026-12-17, configured with SPA 404 handling; merged `main` uses `404-page`. Production deployment is not complete.
+2. Browser: no fresh responsive screenshots at 1440, 1024, 768 and 390px; Firecrawl denied the request because its connected-app credits are exhausted. Prior 390/768/1440 and interaction checks are historical evidence only.
+3. Independent review: no fresh-context reviewer or security-review command available.
+4. Impeccable: install/init/document/audit/critique/targeted commands/polish have not run; no repository-mounted terminal or outbound package access.
+5. Product assets: authentic Helm.Tools screenshot remains user-deferred; do not synthesize one.
+6. Reproducibility: no package lockfile; F-011 remains open pending package-manager execution and deterministic-install verification.
+
+### Production observability snapshot
+
+- The production Worker domains inventory confirms the `helmology.com` → `helmology` production service mapping.
+- The 24-hour observability query returned zero event rows for service `helmology`; the issue endpoint returned zero detected issues.
+- These empty results are not proof of service health. The deployed runtime configuration mismatch remains confirmed.
+
+### Stop state
+
+- Do not merge PR #40 to `main` until independent review, responsive browser verification and the production deployment gap are resolved.
+- Do not change Cloudflare triggers, deployment commands, DNS, domains, environment settings or secrets in order to bypass the blockers.
+- Keep `build/integration` as the active release candidate and use this log to resume.
+
+
+## 2026-12-23 — post-merge ledger correction
+
+- PR #39 is complete and merged to `build/integration`; final PR #40 is open to `main`.
+- CI run #318 passed on the PR #39 merge commit. CI run #317 passed on the final phase-branch head.
+- The production preview build and observability snapshot are recorded above; no production deploy was performed.
+- Review finding IDs are reconciled: F-011 is the canonical dependency-lockfile/reproducibility finding. No duplicate F-014 is retained.
+- F-012 regression is verified red/green in GitHub Actions (#308, #309, #317). F-015 Cloudflare preview documentation is fixed and covered by CI.
+- Current final-release blockers remain RV-005 (independent review), RV-006 (fresh browser verification), RV-009 (production Worker behind main), RV-010 (Impeccable CLI), plus F-013 (Helm.Tools screenshot) and F-011 (lockfile).
+
+
+## 2026-12-23 — final integration head verification
+
+- Current `build/integration` head before this log-only commit: `ae5aa493d69506fac4659a0684b8b388a462cb1b`.
+- Final PR #40 remains open from `build/integration` to `main`; it is not merged.
+- GitHub Actions run #329 passed on that head with all verify steps successful: dependency installation, unit tests, TypeScript, contrast, links, production build and bundle budget. Push run #328 also passed.
+- Cloudflare automatic integration preview build `b2024949-93eb-4bb8-99c9-0ec960f6a9dc` is queued. The earlier manual preview #28330 succeeded for the same application source. Do not claim the current automatic preview passed until its build outcome is success.
+- The current PR's only remaining changes beyond the tested source are review/progress documentation; no application code changed after the successful preview source commit.
+- Production remains on Worker version 28 from 2026-12-17 with SPA 404 handling. Main's merged `wrangler.jsonc` uses `404-page`; production deployment is not complete.
+- Cloudflare observability returned no event rows for service `helmology` in the last 24 hours and no detected issues. This is not a health guarantee.
+- Final blockers: independent review (RV-005), fresh responsive browser QA (RV-006), production deployment (RV-009), Impeccable CLI (RV-010), genuine Helm.Tools screenshot (F-013), and deterministic lockfile (F-011).
+- Do not merge PR #40 to `main`. No production deployment, hosting setting, DNS, secret, database or environment change was made.
