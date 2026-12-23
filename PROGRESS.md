@@ -634,3 +634,76 @@ Browser-rendered direct navigation returned HTTP 200 for all six application dom
 - PR #37 remains open, unmerged and mergeable.
 - The Helm.Tools authentic screenshot and maintainer independent review remain deferred as requested.
 - No merge, production deployment, DNS or production configuration change was made.
+
+
+## 2026-12-23 — repository takeover and Step 0 reconciliation
+
+This section supersedes earlier point-in-time statements that PR #37 was open or that the integration branch was not yet merged. Those statements were accurate when written but are no longer current.
+
+### Repository state at takeover
+
+| Item | Current state | Evidence |
+|---|---|---|
+| `main` | `3b1988805cb7d4ed51f5f7772e96b27e2f88bf09` | GitHub main commit; merge commit for PR #37 |
+| `build/integration` | Fast-forwarded to `3b1988805cb7d4ed51f5f7772e96b27e2f88bf09` | GitHub ref update succeeded without force; previous head was its first parent `adf30ac` |
+| PR #37 | Merged | 2026-12-23 12:47:45 UTC |
+| PR #38 | Merged into `build/integration` | 2026-12-22 16:54:05 UTC |
+| Open PRs before this reconciliation | None | GitHub `pulls?state=open` returned an empty list |
+| Existing progress / review ledgers | Present | `PROGRESS.md`, `REVIEW_FINDINGS.md` |
+| Repository instructions | `AGENTS.md` present; `CLAUDE.md` absent | Recursive repository tree |
+| Approved plan | Five-phase homepage visual-assets plan recorded above | The original user attachment is not a repository file; no `PLAN.md` exists |
+
+A focused follow-up PR (#39) is now open from `phase/step0-release-ledger-reconciliation` into `build/integration`. It removes one non-informative hero metric and reconciles this ledger. No duplicate phase branch or PR was created.
+
+### Baseline verification
+
+GitHub Actions run #305 was the latest PR verification on the pre-merge integration head `adf30ac84afbaa6898aa0cf35f4723dbd20ed294`. Its single `verify` job completed successfully:
+
+- Dependency installation — passed
+- Node test suite — passed
+- TypeScript check — passed
+- Theme contrast check — passed
+- Internal link check — passed
+- Production build — passed
+- Bundle-size budget — passed
+
+GitHub Actions runs #306 (main push) and #307 (integration push after fast-forward) also completed successfully on merge commit `3b198880`. These are CI results; no local npm install or local shell test run is claimed. A repository checkout could not be cloned in this execution environment because outbound DNS/network access is unavailable.
+
+### Approved five-phase plan status
+
+| Phase | Status | Evidence and remaining acceptance work |
+|---|---|---|
+| 1. Brand and hero photography | **Done** | Five individually sourced/licensed maritime photographs and local WebP assets are committed; provenance and generated metadata are recorded in `docs/image-licences.md`. |
+| 2. Real application screenshots | **Partial** | Five genuine local app screenshots exist for Warning, Ports, Almanac, Seatime and Pomodoro. Helm.Tools has no authentic screenshot; keep its icon fallback until the user supplies one. |
+| 3. Homepage product cards | **Partial** | Six application cards render from the shared `src/data/apps.ts` catalogue. Five use authentic screenshots; Helm.Tools still uses the icon fallback because Phase 2 is incomplete. |
+| 4. Supporting maritime imagery | **Done** | Supporting local images are used in the homepage story and About page, with source and licence details documented. |
+| 5. Performance and quality verification | **Partial** | The complete website CI suite passed on the current merged tree. Historical Playwright QA covered 390, 768 and 1440px plus keyboard, touch-menu, theme persistence, routes, 404 and iframe loading. A 1024px check, app-specific iframe workflow checks and a fresh browser session remain outstanding. |
+
+### Additional requested Impeccable workflow
+
+The separate user request to install and run Impeccable is not represented as completed. This environment has GitHub and Cloudflare API access but no repository-mounted terminal or outbound network access. Therefore these commands have **not** been run: `npx impeccable install`, `/impeccable init`, `/impeccable document`, `/impeccable audit`, `/impeccable critique`, targeted refinement commands, or `/impeccable polish`. No generated `PRODUCT.md` is claimed. The existing `DESIGN.md` and `docs/HELM-DESIGN-STANDARD.md` remain the design references.
+
+### Current findings and gates
+
+- RV-007 (Cloudflare integration trigger root directory) — fixed; manual and automatic integration builds were previously verified.
+- RV-008 (Cloudflare branded 404 routing) — fixed; regression test and browser HTTP 404 verification were previously recorded.
+- F-011 (dependency installation reproducibility) — Minor, open. No lockfile is committed; fixing this safely requires a real package-manager run and verification.
+- RV-004 (authentic Helm.Tools screenshot) — open, deferred until the user uploads the genuine screenshot.
+- RV-005 (independent code/security review) — open. No separate reviewer/subagent is available in this session; author review is not independent acceptance.
+- RV-006 (browser QA) — prior interaction checks are recorded above, but no fresh browser context is available now; 1024px and broader app-specific iframe workflows remain unverified.
+- Production deployment after PR #37 merge — unverified. Cloudflare's Worker API lists the `helmology` script's latest 100%-traffic deployment as version 28, created 2026-12-17. The available API inventory did not establish that this script is the current `helmology.com` origin, so no conclusion about the domain's deployed commit is drawn. No production deployment or hosting setting was changed.
+
+### Current PR #39 scope
+
+- Added `tests/homepage-metrics.test.mjs` before changing the page.
+- Removed the redundant “One / Independent product series” metric from the hero. The two remaining figures describe concrete product facts.
+- This is a deliberately small refinement; theme, layout system, font family and app catalogue are unchanged.
+- The regression test has not yet been observed running in a local test process. The PR's GitHub Actions result must be checked before merging.
+- The branch must remain separate until its CI and preview evidence are available. Do not merge on the basis of the earlier baseline run.
+
+### Environment and safety decisions
+
+- Ruling: treat the five-phase visual-assets plan above as the approved plan because no separate plan file exists in the repository; preserve its scope and constraints.
+- Ruling: do not fabricate the Helm.Tools screenshot; retain the existing icon fallback until an authentic asset is supplied.
+- Ruling: do not generate Impeccable output manually or claim its CLI commands ran; record the tooling limitation and continue with verifiable source-level work.
+- No production data, database, security rules, DNS, secrets, environment variables or hosting settings were changed.
