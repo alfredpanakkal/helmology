@@ -115,3 +115,20 @@ This is an additional source review performed in the current assistant session u
 - No confirmed Critical application-code defect was found in the files reviewed.
 - The iframe source uses `sandbox="allow-scripts allow-same-origin allow-forms"`. Current app targets are separate subdomains from `helmology.com`, so the same-origin token does not currently give the embedded apps access to the parent origin. Keep app preview URLs on separate origins; do not add same-origin app paths without a new sandbox review.
 - No merge to `main` or production deployment is approved by this review checkpoint.
+
+
+## 2026-12-23 — pre-release execution update
+
+### RV-007 — Cloudflare integration trigger root directory
+**Status: Fixed; exact-head preview build passed.**
+- Trigger `build/integration` (`5f780b48-6aca-47be-84fa-52dec8f4932d`) previously ran from `helmology.com`, a directory absent from the repository.
+- Updated only this trigger to `root_directory=/` and `build_command=npm run build`; retained `npx wrangler preview` as its deploy command and preserved branch/path filters and credentials.
+- Exact baseline PR #37 head `f8c39e612663af815d0affd4a7fa55eba7af7719` built and deployed successfully as Cloudflare build `d3e426f1-d67a-4713-addf-61cccfdb76d5`.
+- Preview alias: https://build-integration-helmology.alfredpanakkal.workers.dev
+- Automatic push-trigger confirmation is pending the next branch update. No production configuration or DNS was changed.
+
+### Current deferred release gates
+- **RV-004 — Helm.Tools screenshot:** Deferred at the user's request. Keep the icon fallback until an authentic screenshot is supplied.
+- **RV-005 — independent review:** Deferred at the user's request. No independent acceptance is claimed.
+- **RV-006 — interactive browser QA:** Still open. Responsive viewport, keyboard/focus, touch and iframe navigation/form behavior were not exercised because the connected browser requires an originating browser context. Build success is not browser QA.
+- Formal PR-by-PR code review is deferred until the implementation PRs are complete, as requested. This document remains an author-side findings ledger, not a submitted GitHub review.

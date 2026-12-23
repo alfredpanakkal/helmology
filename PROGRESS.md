@@ -418,3 +418,61 @@ This is a fresh pass over the GitHub source and PR metadata within the current a
 | Production merge/deploy | Not started | PR #37 remains open; `main`, production domains, DNS and production deployment are unchanged. |
 
 Firecrawl browser/scrape requests could not be completed because the connected account exhausted its daily and team credits. The browser connector also requires an originating browser context unavailable in this session. Do not claim runtime browser QA based on source inspection or build success.
+
+
+## 2026-12-23 — autonomous pre-release execution
+
+### User-approved execution scope
+- Continue phases sequentially and autonomously; do not merge any PR or deploy production.
+- Defer the authentic Helm.Tools screenshot until the user uploads it.
+- Defer independent review until the user performs it.
+- Defer formal PR-by-PR code review until the final review stage, after implementation PRs have accumulated.
+- Address the Cloudflare integration trigger now; do not change DNS, production settings, or unrelated Workers.
+
+### Phase 1 — current baseline
+- Repository: `alfredpanakkal/helmology`; default branch `main`.
+- PR #37 remains open, unmerged, and targets `main`; head at baseline: `f8c39e612663af815d0affd4a7fa55eba7af7719`.
+- PR #37 is the only open PR in the repository at this checkpoint.
+- GitHub Actions run #291 passed on the baseline head. Its `verify` job passed dependency installation, Node tests, TypeScript, contrast, internal-link checks, production build and bundle budget.
+- The run is CI evidence; no local shell/npm run is claimed.
+
+### Phase 2 — Cloudflare integration trigger correction
+The failed trigger was identified directly in Cloudflare Workers Builds:
+- Worker tag: `c8f0c2a188fc4914be42cd786fa1f9ba`.
+- Trigger: `5f780b48-6aca-47be-84fa-52dec8f4932d`, named `build/integration`.
+- Before correction: `root_directory=helmology.com`, empty build command, deploy command `npx wrangler preview`.
+- The repository's Vite project, `package.json` and `wrangler.jsonc` are at repository root.
+
+Only the integration trigger was changed:
+- `root_directory=/`.
+- `build_command=npm run build`.
+- Preserved `deploy_command=npx wrangler preview`, the `build/integration` branch filter, path filters, repository connection, build token and cache setting.
+- The trigger remains configured for preview deployment. No production Worker configuration, production build settings, DNS, domains, secrets or environment variables were changed.
+
+Verification:
+- Started exact-commit build `d3e426f1-d67a-4713-addf-61cccfdb76d5` for `f8c39e612663af815d0affd4a7fa55eba7af7719` using the corrected integration trigger.
+- Cloudflare completed dependency installation, `npm run build`, Vite compilation and `npx wrangler preview` successfully.
+- Build outcome: **success**.
+- Preview alias: https://build-integration-helmology.alfredpanakkal.workers.dev
+- Unique deployment URL: https://a67f6d1b-helmology.alfredpanakkal.workers.dev
+- Cloudflare emitted its documented open-beta warning for `wrangler preview`; deployment nevertheless completed successfully.
+- This manual exact-head build verifies the corrected trigger configuration. A push-triggered build from the next progress-ledger commit is still required to verify automatic branch triggering.
+
+### Remaining phases and release gates
+| Area | Status | Notes |
+|---|---|---|
+| Cloudflare trigger root and build command | **Fixed** | Exact-head preview build succeeded with root `/` and `npm run build`. Automatic push-trigger confirmation pending. |
+| GitHub Actions | **Passed at baseline** | Run #291 passed on `f8c39e612663af815d0affd4a7fa55eba7af7719`; this documentation commit will require fresh CI. |
+| Repository/source audit | In progress | Recheck changed source and configuration; keep fixes focused and record findings. |
+| Preview content and route checks | Partial | Build/deploy succeeded. Public web fetch cannot access the workers.dev preview in this session. |
+| Interactive browser QA | Pending | Browser connector requires an originating browser context unavailable here. Do not claim responsive, keyboard, touch or iframe interaction testing. |
+| Helm.Tools screenshot | Deferred by user | Keep the existing icon fallback; do not fabricate an image. |
+| Independent review | Deferred by user | No independent approval claimed. |
+| Formal PR-by-PR review | Deferred to final stage | Review each implementation PR after the implementation work is complete. |
+| Merge / production deployment | Not started | PR #37 remains open; `main` and production remain untouched. |
+
+### Execution notes
+- No application source files were changed during the Cloudflare trigger correction.
+- The successful build's output reported 48 files in `dist`; Vite reported a 350.24 kB JS bundle (107.59 kB gzip) and 42.67 kB CSS (8.91 kB gzip). The build command completed successfully.
+- Cloudflare reported no committed package lockfile and therefore skipped dependency caching. This is a reproducibility/hardening item to assess during the remaining repository audit; it is not a failed build.
+- The previous Firecrawl exhaustion and browser-origin-context limitations remain. Do not use those unavailable paths as a reason to claim browser QA was completed.
