@@ -840,3 +840,16 @@ No PR was merged in this checkpoint. The production Worker was not changed. No C
 - Review finding IDs are reconciled: F-011 is the canonical dependency-lockfile/reproducibility finding. No duplicate F-014 is retained.
 - F-012 regression is verified red/green in GitHub Actions (#308, #309, #317). F-015 Cloudflare preview documentation is fixed and covered by CI.
 - Current final-release blockers remain RV-005 (independent review), RV-006 (fresh browser verification), RV-009 (production Worker behind main), RV-010 (Impeccable CLI), plus F-013 (Helm.Tools screenshot) and F-011 (lockfile).
+
+
+## 2026-12-23 — final integration head verification
+
+- Current `build/integration` head before this log-only commit: `ae5aa493d69506fac4659a0684b8b388a462cb1b`.
+- Final PR #40 remains open from `build/integration` to `main`; it is not merged.
+- GitHub Actions run #329 passed on that head with all verify steps successful: dependency installation, unit tests, TypeScript, contrast, links, production build and bundle budget. Push run #328 also passed.
+- Cloudflare automatic integration preview build `b2024949-93eb-4bb8-99c9-0ec960f6a9dc` is queued. The earlier manual preview #28330 succeeded for the same application source. Do not claim the current automatic preview passed until its build outcome is success.
+- The current PR's only remaining changes beyond the tested source are review/progress documentation; no application code changed after the successful preview source commit.
+- Production remains on Worker version 28 from 2026-12-17 with SPA 404 handling. Main's merged `wrangler.jsonc` uses `404-page`; production deployment is not complete.
+- Cloudflare observability returned no event rows for service `helmology` in the last 24 hours and no detected issues. This is not a health guarantee.
+- Final blockers: independent review (RV-005), fresh responsive browser QA (RV-006), production deployment (RV-009), Impeccable CLI (RV-010), genuine Helm.Tools screenshot (F-013), and deterministic lockfile (F-011).
+- Do not merge PR #40 to `main`. No production deployment, hosting setting, DNS, secret, database or environment change was made.
