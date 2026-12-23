@@ -180,3 +180,26 @@ The remaining deferred gates are RV-004 (authentic Helm.Tools screenshot), RV-00
 - No browser console errors were reported in the tested homepage session.
 
 RV-004 (authentic Helm.Tools screenshot) and RV-005 (independent review) remain deferred at the user's request. RV-007 (Cloudflare integration trigger) and RV-008 (custom 404 routing) remain fixed and verified.
+
+
+## 2026-12-23 — final PR #37 review disposition
+
+**Scope:** Full PR file list, source/configuration changes, tests, Cloudflare build trigger, static 404 routing, and browser-rendered/Playwright QA.
+
+**Result:** No additional Critical or High application-code defect confirmed. The two release defects found during execution were fixed:
+- RV-007 — incorrect Cloudflare integration trigger root/build command: fixed; manual and automatic builds succeeded.
+- RV-008 — custom 404 page not selected by Workers Static Assets: fixed; regression test and live 404 verification passed.
+
+### F-011 — dependency installation is not fully reproducible
+**Severity: Minor; non-blocking hardening. Status: Open for follow-up.**
+- No lockfile is committed.
+- GitHub Actions installs with `npm install --no-package-lock`; Cloudflare resolves dependencies with Bun and obtains Wrangler via `npx`.
+- Current CI and preview builds pass, but dependency versions can drift and Cloudflare reports dependency caching is unavailable.
+- Suggested follow-up: commit one authoritative lockfile, use a deterministic CI install, and pin Wrangler. Not changed in this release pass to avoid widening scope.
+
+### Final disposition
+- No merge-blocking Critical/High code finding remains in the reviewed PR diff.
+- Browser QA verified responsive overflow, keyboard focus order, mobile touch menu, Escape/focus return, theme persistence, clean routes, branded 404, all six iframe contents, and a harmless embedded input interaction.
+- App-specific iframe navigation/workflows were not exhaustively exercised.
+- Helm.Tools screenshot and independent review remain deferred at the user's request.
+- This is the assistant's final code review summary, not an independent reviewer approval or a submitted GitHub approval.

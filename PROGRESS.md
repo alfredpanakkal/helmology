@@ -615,3 +615,22 @@ Browser-rendered direct navigation returned HTTP 200 for all six application dom
 - Independent review: deferred until user supplies it.
 - Formal PR review: final step after implementation is complete.
 - No merge or production deployment. `main` remains unchanged.
+
+
+## 2026-12-23 — final PR #37 review
+
+### Review disposition
+- Reviewed the full PR #37 file list and the source/configuration changes, including the final Cloudflare trigger and 404-routing fixes.
+- Reconciled the review against the current GitHub Actions and Cloudflare build results and the Playwright browser checks.
+- No additional Critical or High application-code defect was confirmed.
+- RV-007 (Cloudflare integration trigger) and RV-008 (custom 404 routing) are fixed and verified.
+- The review is recorded here and in `REVIEW_FINDINGS.md`; no GitHub approval/review submission was created.
+
+### Non-blocking hardening
+- No dependency lockfile is committed. GitHub Actions uses `npm install --no-package-lock`; Cloudflare uses Bun resolution and downloads Wrangler through `npx`. Builds pass, but dependency versions can drift and Cloudflare reports dependency caching is unavailable. Recommended follow-up: commit a lockfile, use a deterministic install in CI, and pin Wrangler. This is not a current build failure.
+- The linked Pomodoro app's document title says `Helm.Productivity — Pomodoro timer`, while the Helmology catalogue calls it `Helm.Pomodoro`. This is an external app naming inconsistency; no separate app repository was changed.
+
+### Release status
+- PR #37 remains open, unmerged and mergeable.
+- The Helm.Tools authentic screenshot and maintainer independent review remain deferred as requested.
+- No merge, production deployment, DNS or production configuration change was made.
