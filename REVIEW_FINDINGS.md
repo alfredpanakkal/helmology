@@ -144,3 +144,19 @@ This is an additional source review performed in the current assistant session u
 - No production build configuration, DNS, domain, secret or environment setting was changed.
 
 The remaining deferred gates are RV-004 (authentic Helm.Tools screenshot), RV-005 (independent review), and RV-006 (interactive browser QA). The user has asked to defer the screenshot and independent review; browser QA remains pending because the browser context is unavailable. Formal per-PR review will be done at the final review stage.
+
+
+## RV-008 — Cloudflare custom 404 routing was not enabled
+**Severity: Major release behavior defect. Status: Fixed and verified.**
+- `public/404.html` existed and had been tested for saved theme and contrast, but `wrangler.jsonc` did not set `assets.not_found_handling`.
+- Cloudflare Workers Static Assets defaults this setting to `none`; an unknown URL therefore returned a bare 404 instead of the branded page.
+- Fixed by setting `assets.not_found_handling = "404-page"` and adding `tests/404-routing.test.mjs`.
+- GitHub Actions runs #296 (push) and #297 (pull_request) passed on commit `b654f7edfca3c4fbcaf8d64b18776e39f2855b8b`.
+- Cloudflare automatic build `ae79fd9b-17ee-4a57-8a8b-fa4ef6b138f7` succeeded.
+- Browser-rendered unknown-route check returned HTTP 404 with title `Page not found · Helmology` and the branded 404 HTML/links.
+
+### Updated browser QA disposition
+- Responsive visual captures at mobile (390), tablet (768) and desktop (1440) showed no obvious horizontal overflow.
+- Root, Apps, About and Disclaimer routes returned HTTP 200; unknown routes returned the branded 404 with HTTP 404.
+- Six iframe load events fired on the Apps page, but the browser-rendering screenshot still showed blank iframe surfaces and no nested app content in the accessibility tree. Keep visual iframe rendering and interactive form/navigation behavior pending; do not infer success from load events alone.
+- RV-004 (Helm.Tools screenshot) and RV-005 (independent review) remain deferred at the user's request. RV-006 (interactive browser QA) remains open for keyboard, touch and iframe behavior.

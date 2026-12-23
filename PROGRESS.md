@@ -510,3 +510,45 @@ Rechecked the changed homepage and shared implementation areas: app catalogue an
 - Helm.Tools authentic screenshot remains deferred until user upload.
 - Independent review and formal review of each PR remain deferred until the final review stage.
 - Do not merge PR #37 or deploy production. `main` remains unchanged.
+
+
+## 2026-12-23 — routing fix and browser-preview verification
+
+### Phase 3 — targeted audit outcome
+A live browser-rendered check of an unknown URL exposed that the branded `public/404.html` was not selected by Cloudflare Workers Static Assets. The HTTP response was 404 but contained no branded page. Cloudflare's documented default for `assets.not_found_handling` is `none`.
+
+Fix committed on the integration branch:
+- Set `assets.not_found_handling: "404-page"` in `wrangler.jsonc`.
+- Added `tests/404-routing.test.mjs` to assert the Cloudflare setting and branded 404 asset are present.
+- The change is part of PR #37; no separate PR was opened.
+
+Verification on commit `b654f7edfca3c4fbcaf8d64b18776e39f2855b8b`:
+- GitHub Actions run #296 (push): **passed**.
+- GitHub Actions run #297 (pull_request): **passed**.
+- Cloudflare automatic push build `ae79fd9b-17ee-4a57-8a8b-fa4ef6b138f7`: **success**.
+- Browser Run request for an unknown path returned HTTP **404**, title `Page not found · Helmology`, and the branded `404.html` content including the expected heading and links.
+
+### Browser-rendered route checks
+| Route | Result |
+|---|---|
+| `/` | HTTP 200; expected homepage title and content |
+| `/apps` | HTTP 200; expected Applications title and six live-app entries |
+| `/about` | HTTP 200; expected About title and content |
+| `/disclaimer` | HTTP 200; expected safety disclaimer title and content |
+| Unknown path | HTTP 404; branded Helmology 404 page served |
+
+### Responsive and accessibility observations
+- Full-page Chromium captures inspected at 390 × 844, 768 × 1024 and 1440 × 900.
+- No obvious horizontal overflow or major layout break was visible at those viewport widths.
+- Lazy-loaded application screenshots and supporting maritime images appeared after scrolling.
+- The homepage accessibility tree exposed a main landmark, heading hierarchy, named theme/navigation controls, named app links and descriptive image alternatives.
+- On `/apps`, all six iframe elements are present and their load events fired in the Browser Run test. However, the Quick Actions screenshot showed blank iframe surfaces and the accessibility tree exposed iframe labels but not nested app content. This does not prove that the live iframe content is visually usable. Keep iframe rendering and interactive form/navigation behavior as pending manual/interactive QA rather than marking them passed.
+
+### Latest state and remaining release gates
+- PR #37 head: `b654f7edfca3c4fbcaf8d64b18776e39f2855b8b`; open and unmerged.
+- Cloudflare integration trigger: root `/`, build command `npm run build`, deploy command `npx wrangler preview`; automatic push builds have succeeded.
+- `main` remains at `3bf11f7fa272dc160242ad1eeebace936fe5809a`.
+- Helm.Tools screenshot remains deferred until the user uploads it.
+- Independent review remains deferred until the user supplies it.
+- Formal PR-by-PR code review remains deferred until implementation work is complete.
+- Keyboard interaction, touch interaction and iframe content/navigation/form behavior remain unverified. Do not merge or deploy production until the final review and required manual checks are complete.
