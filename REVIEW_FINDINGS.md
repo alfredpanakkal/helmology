@@ -226,7 +226,7 @@ This is an author-side static review using GitHub source and CI evidence. It is 
 |---|---|---|---|---|---|
 | RV-005 | Major | Repository-wide | No independent reviewer has reviewed the current merged tree or PR #39. | Obtain a fresh-context review from an engineer who did not author the changes. The available session has no subagent dispatch tool or separate reviewer context. | Open |
 | RV-006 | Minor | Browser QA | Previous browser evidence covers 390, 768 and 1440px, keyboard navigation, mobile drawer, Escape/focus return, theme persistence, routes, branded 404, iframe loading and a harmless Ports input. The current session cannot attach to a browser context; 1024px and app-specific iframe workflows are not verified. | Run a fresh Playwright/Chromium pass at 1440, 1024, 768 and 390px, including keyboard, touch and representative app workflows. | Open |
-| RV-009 | Major | Cloudflare production Worker `helmology` / `wrangler.jsonc` | Cloudflare confirms the enabled production custom domain `helmology.com` maps to Worker service `helmology`. Its latest 100%-traffic deployment is version 28, created 2026-12-17 07:53 UTC. That version's runtime metadata has `assets.not_found_handling: single-page-application`, while merged `main` sets `404-page`. The post-PR-#37 main commit is therefore not deployed to this production Worker. | Deploy the reviewed `main` commit through the approved Cloudflare production release path, then verify the branded 404 and primary user flows and inspect logs. This session has no repository terminal/build artifact or production deploy command; do not alter hosting triggers/settings or upload a hand-built Worker version. | Open — confirmed production deployment gap; execution blocked |
+| RV-009 | Major | Cloudflare production Worker `helmology` / `wrangler.jsonc` | The earlier version-28 deployment was behind merged `main` and used SPA 404 handling. | Production deployment completed 2026-12-23 16:43:52 UTC. Worker version 29 is receiving 100% traffic; its runtime metadata confirms `assets.not_found_handling: 404-page`, and `helmology.com` is enabled on the production Worker domain. Cloudflare version metadata does not expose a source commit SHA, so exact source provenance is not asserted. | Fixed — runtime configuration verified; fresh browser smoke test still recommended |
 | RV-010 | Minor | Impeccable tooling | The requested Impeccable CLI and command sequence have not run because this environment has no repository-mounted terminal or outbound package access. | Run `npx impeccable install`, init/document/audit/critique, the approved targeted refinements and polish from a terminal attached to this repository; record actual outputs. | Open — execution environment unavailable |
 
 ### Review disposition
@@ -245,3 +245,14 @@ This is an author-side static review using GitHub source and CI evidence. It is 
 | ID | Severity | File and line | Problem | Fix / required action | Status |
 |---|---|---|---|---|---|
 | F-015 | Minor | `CONTRIBUTING.md:34,57` | Contributor guidance still directed UI/routing reviewers to Vercel previews, although this repository's preview workflow uses Cloudflare Workers Builds. | Updated both references to the Cloudflare Workers Builds preview and retained the requirement to test known and unknown routes. | Fixed in PR #39; CI #317 passed |
+
+## 2026-12-23 — PR #40 merge and production deployment update
+
+- PR #40 merged into main at commit 7087878c92ee51a4ba75caf2e55b9b167c44e5f8 on 2026-12-23 16:25:13 UTC.
+- GitHub Actions push run 51381241991 completed successfully for that exact main commit.
+- GitHub reports zero open pull requests for this repository at this checkpoint.
+- Cloudflare deployment 57fa4556-c83a-493b-9001-4a9ab3ee5998 was created at 2026-12-23 16:43:52 UTC. Version 8937dba0-1c14-403e-9776-901d79794922 (version 29) receives 100% traffic.
+- The enabled production Worker domain helmology.com maps to service helmology. Version 29 runtime metadata confirms assets.not_found_handling: 404-page.
+- RV-009 is closed for the deployment/configuration gap. A fresh browser smoke test of the live production site is still recommended; deployment metadata alone is not a complete user-flow verification.
+- RV-005 (independent review), RV-006 (fresh browser QA including 1024px and app-specific iframe workflows), RV-010 (Impeccable CLI execution), F-013 (authentic Helm.Tools screenshot) and F-011 (deterministic dependency lockfile) remain open/deferred as recorded. These are not open pull requests.
+- No further production configuration, DNS, secrets, database or environment changes were made in this documentation checkpoint.
