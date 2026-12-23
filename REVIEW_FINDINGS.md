@@ -217,6 +217,7 @@ This is an author-side static review using GitHub source and CI evidence. It is 
 
 | ID | Severity | File and line | Problem | Fix / required action | Status |
 |---|---|---|---|---|---|
+| F-012 | Minor | `src/pages/Home.tsx` hero metrics | The third hero metric, “One / Independent product series”, repeated the site identity instead of communicating a useful product fact. | Removed the redundant metric and added `tests/homepage-metrics.test.mjs` to prevent its return. | Fixed in PR #39; RED #308 and GREEN #309/#317 passed |
 | F-013 | Minor | `src/data/apps.ts` Helm.Tools entry; `src/pages/Home.tsx` screenshot fallback | Helm.Tools has no authentic local screenshot, so the card still displays an icon fallback rather than a genuine product UI preview. | Add a real, privacy-checked screenshot from the user; do not synthesize a screenshot or use a generic stock image. | Open — user-deferred asset |
 
 ### Remaining review gates
